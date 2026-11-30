@@ -1416,7 +1416,7 @@
 
   <main id="top">
     <section class="portfolio-gallery" id="explore" aria-labelledby="gallery-title">
-      <div class="studio-stage" data-place="entrance">
+      <div id="threshold" class="studio-stage" data-place="entrance">
         <img class="studio-poster" src="assets/3d/portfolio-gallery-preview.webp" alt="" fetchpriority="high">
         <canvas class="studio-canvas" tabindex="-1" aria-label="3D studio"></canvas>
         <div class="studio-shade"></div>
@@ -1424,7 +1424,7 @@
           <p class="studio-byline">Maythas Bodkennari</p>
           <h1 id="gallery-title"><span class="en">Come on <em>in.</em></span><span class="th">เชิญเข้า<em>บ้านครับ</em></span></h1>
           <p class="studio-description"><span class="en">I’m Maythas. Step inside my studio and I’ll show you the systems, experiments and tools I work on.</span><span class="th">ผมเมธัสครับ เข้ามาในสตูดิโอสิ เดี๋ยวผมพาไปดูระบบที่สร้าง งานที่ทดลอง และเครื่องมือที่ใช้</span></p>
-          <div class="studio-actions"><a class="studio-primary" href="#profile"><span class="en">Enter the studio</span><span class="th">เปิดประตูเข้าบ้าน</span></a><a class="studio-secondary" href="#systems"><span class="en">Browse work</span><span class="th">ดูผลงานทั้งหมด</span></a></div>
+          <div class="studio-actions"><a class="studio-primary" href="#profile"><span class="en">Enter the studio</span><span class="th">เปิดประตูเข้าบ้าน</span></a><a class="studio-secondary" href="#selected-work"><span class="en">Browse work</span><span class="th">ดูผลงานทั้งหมด</span></a></div>
         </div>
         <button type="button" class="studio-hotspot" hidden></button>
         <p class="studio-controls" hidden><span class="en">Drag to look · WASD to walk</span><span class="th">ลากเพื่อมองรอบห้อง · WASD เพื่อเดิน</span></p>
@@ -1444,115 +1444,31 @@
       </dialog>
     </section>
 
-    <!-- HERO -->
-    <section class="hero" id="profile">
+    <section class="selected-work" id="selected-work" aria-labelledby="selected-title">
       <div class="container">
-        <div class="hero-layout">
-          <div class="reveal visible">
-            <div class="status-pill">
-              <span class="status-dot"></span>
-              <span class="en">MARKETING DATA SPECIALIST &amp; FULL-STACK SYSTEMS ENGINEER</span>
-              <span class="th">MARKETING DATA SPECIALIST &amp; วิศวกรระบบข้อมูลและซอฟต์แวร์</span>
+        <h2 id="selected-title"><span class="en">Selected work</span><span class="th">ผลงานเด่น</span></h2>
+        <div class="selected-grid">
+          <a class="selected-card selected-lead" href="#case-mustherd">
+            <div class="selected-copy">
+              <span class="selected-type"><span class="en">Creator intelligence</span><span class="th">ข้อมูลครีเอเตอร์</span></span>
+              <h3>Mustherd</h3>
+              <p class="en">From six social networks to one campaign workspace.</p>
+              <p class="th">รวมข้อมูลจากหกแพลตฟอร์ม ให้ทีมเลือกครีเอเตอร์และบริหารแคมเปญได้ในที่เดียว</p>
+              <div class="selected-metric"><strong>140,810</strong><span class="en">influencers in the working set · 30 Nov 2026</span><span class="th">อินฟลูเอนเซอร์ในชุดข้อมูลใช้งาน · 30 พ.ย. 2569</span></div>
+              <span class="selected-more"><span class="en">Explore the platform</span><span class="th">ดูเบื้องหลังแพลตฟอร์ม</span></span>
             </div>
-            <h2>
-              Maythas Bodkennari<br>
-              <span class="accent en">Building systems that run real operations.</span>
-              <span class="accent th">สร้างซอฟต์แวร์และระบบข้อมูลที่ขับเคลื่อนธุรกิจจริง</span>
-            </h2>
-            <p class="hero-summary en">
-              I connect <strong>marketing data analytics, full-stack software engineering, and AI workflow automation</strong> to turn manual team bottlenecks into scalable production web platforms. Over 1.5 years at Growfox Co., Ltd., I have designed, deployed, and maintained <strong>6+ core organizational platforms and 26+ specialized production modules</strong> end to end—from database architecture and multi-engine scraping to cloud cost governance and client delivery.
-            </p>
-            <p class="hero-summary th">
-              ผมเชื่อมโยง <strong>การวิเคราะห์ข้อมูลการตลาด (Marketing Analytics), วิศวกรรมซอฟต์แวร์แบบ Full-Stack และระบบอัตโนมัติด้วย AI</strong> เข้าด้วยกัน เพื่อเปลี่ยนงานแมนนวลที่ซับซ้อนของทีมให้กลายเป็นเว็บแพลตฟอร์มที่รันอยู่จริง ตลอด 1 ปี 6 เดือนที่ Growfox ผมออกแบบ พัฒนา และดูแล <strong>ระบบหลักขององค์กรกว่า 6 แพลตฟอร์ม และโมดูลเฉพาะทางรวมกว่า 26 ระบบ</strong> ด้วยตัวเองตั้งแต่ฐานข้อมูล ระบบดึงข้อมูล ไปจนถึงการคุมงบคลาวด์และส่งมอบรายงานลูกค้า
-            </p>
-
-            <div class="exec-points glow-card">
-              <div class="exec-point">
-                <span class="exec-point-tag">MUSTHERD</span>
-                <span class="en"><strong>70,091 catalog creators</strong> in production (<strong>76,538</strong> platform profiles across 6 networks, scaling toward <strong>200,000</strong>) with AQS scoring, Gemini Vision OCR, and e-commerce GMV attribution.</span>
-                <span class="th"><strong>70,091 ครีเอเตอร์ในแคตตาล็อก</strong> บนระบบจริง (<strong>76,538</strong> โปรไฟล์ข้าม 6 แพลตฟอร์ม มุ่งสู่เป้า <strong>200,000</strong>) พร้อมคะแนน AQS, อ่านเรทการ์ดด้วย AI OCR และวัดยอดขาย GMV</span>
-              </div>
-              <div class="exec-point">
-                <span class="exec-point-tag">DENCRM</span>
-                <span class="en"><strong>Lead → ClickUp Task</strong> — genuine website and Mustherd leads are deduplicated, then opened as ClickUp tasks for intake and sales assignment so the team works from the same task list.</span>
-                <span class="th"><strong>Lead ขึ้นเป็น ClickUp Task</strong> — รับ Lead จากเว็บและ Mustherd คัดกรองซ้ำ/สแปม แล้วสร้าง Task ใน ClickUp ให้ทีมรับงานและจ่ายเซลส์จากรายการงานเดียวกัน</span>
-              </div>
-              <div class="exec-point">
-                <span class="exec-point-tag">AI CHAT &amp; FINOPS</span>
-                <span class="en"><strong>AI Chat</strong> (Growfox Marketing) for staff work. Multi-model chat with live pages/posts/ads/AI SEO tools, image create &amp; edit, and video via Veo / Omni / OpenRouter, plus <strong>−73% Gemini API cost</strong> (฿3,937.72 → ฿1,068.57 verified).</span>
-                <span class="th"><strong>AI Chat</strong> (Growfox Marketing) สำหรับงานพนักงาน แชทหลายโมเดลพร้อมเครื่องมือดูเพจ/โพสต์/โฆษณา/AI SEO สร้างและแก้ภาพ และวิดีโอผ่าน Veo / Omni / OpenRouter พร้อม <strong>ลดต้นทุน Gemini API ลง 73%</strong> (฿3,937.72 เหลือ ฿1,068.57)</span>
-              </div>
-              <div class="exec-point">
-                <span class="exec-point-tag">SNOOPLENS</span>
-                <span class="en"><strong>#1 Google Organic Rank &amp; Cited in Google AI Overview (AI Mode)</strong> — built <a href="https://snooplens.com" target="_blank" rel="noopener" style="color:var(--mint);text-decoration:underline;">snooplens.com</a> from scratch (Google, YouTube, Bing &amp; Pantip AI Search), achieving top rank and AI Mode citation.</span>
-                <span class="th"><strong>ติดอันดับ 1 Google SEO &amp; ได้รับเลือกขึ้น Google AI Overview (AI Mode)</strong> — พัฒนาเว็บ <a href="https://snooplens.com" target="_blank" rel="noopener" style="color:var(--mint);text-decoration:underline;">snooplens.com</a> ของตัวเอง (สรุปกระแสคำถามจาก Google, YouTube, Bing และ Pantip) จนติดหน้าแรกอันดับ 1 และ AI แนะนำเป็นอันดับแรก</span>
-              </div>
-            </div>
-
-            <div class="hero-cta">
-              <a class="btn primary" href="#systems"><i class="fa-solid fa-layer-group"></i><span class="en">Explore 11+ Systems</span><span class="th">ดูสรุประบบโปรดักชันทั้งหมด</span></a>
-              <a class="btn" href="#engineering"><i class="fa-solid fa-code-branch"></i><span class="en">Engineering Case Studies</span><span class="th">วิธีคิดแก้ปัญหาเชิงระบบ</span></a>
-              <a class="btn" href="#stack"><i class="fa-solid fa-microchip"></i><span class="en">140+ Verified Skills</span><span class="th">ทักษะครบ 10 ด้าน (140+)</span></a>
-              <a class="btn" href="#journey"><i class="fa-solid fa-award"></i><span class="en">Journey &amp; 20+ Certs</span><span class="th">เส้นทางเติบโต &amp; ใบรับรอง</span></a>
-              <a class="btn" href="https://github.com/l3lackl3ook" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
-            </div>
-          </div>
-
-          <!-- Clean 3D Model Card (Interactive 3D GLB & Real Photo) -->
-          <div class="model-card glow-card reveal visible">
-            <div class="model-bar">
-              <span><strong>Custom 3D Model</strong> · Meshy.ai + Three.js</span>
-              <span class="en"><i class="fa-solid fa-arrows-left-right"></i> Drag 360°</span>
-              <span class="th"><i class="fa-solid fa-arrows-left-right"></i> ลากหมุนได้ 360°</span>
-            </div>
-            <div class="model-stage">
-              <canvas id="charCanvas"></canvas>
-              <img id="charFallbackImg" src="assets/3d/maythas-3d-preview.png" alt="Maythas 3D Model" loading="lazy">
-            </div>
-            <div class="model-footer">
-              <div class="model-tabs" id="charControls">
-                <button class="model-tab active" data-mode="model" type="button"><i class="fa-solid fa-cube"></i> <span class="en">3D Model</span><span class="th">โมเดล 3D</span></button>
-                <button class="model-tab" data-mode="real" type="button"><i class="fa-solid fa-camera"></i> <span class="en">Real Photo</span><span class="th">รูปถ่ายจริง</span></button>
-              </div>
-              <span class="model-note" id="charStatusNote">Interactive 3D GLB</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4 Executive KPI Cards -->
-        <div class="kpi-grid">
-          <div class="kpi-card glow-card reveal">
-            <div class="kpi-head">
-              <span class="kpi-value">70,091</span>
-              <span class="kpi-pill amber">GOAL: 200,000</span>
-            </div>
-            <p class="kpi-label en">Mustherd catalog creators (distinct people; 76,538 platform profiles across 6 networks)</p>
-            <p class="kpi-label th">ครีเอเตอร์ในแคตตาล็อก Mustherd (นับคนไม่ซ้ำ; 76,538 โปรไฟล์ข้าม 6 แพลตฟอร์ม)</p>
-          </div>
-          <div class="kpi-card glow-card reveal">
-            <div class="kpi-head">
-              <span class="kpi-value">ClickUp</span>
-              <span class="kpi-pill">LEAD TASK MIRROR</span>
-            </div>
-            <p class="kpi-label en">Genuine inbound leads open as ClickUp tasks for intake, then reassign to sales when DenCRM assigns the owner</p>
-            <p class="kpi-label th">Lead จริงถูกสร้างเป็น ClickUp Task ให้ทีมรับงาน และอัปเดตผู้รับผิดชอบใน ClickUp เมื่อจ่ายเซลส์จาก DenCRM</p>
-          </div>
-          <div class="kpi-card glow-card reveal">
-            <div class="kpi-head">
-              <span class="kpi-value">−73%</span>
-              <span class="kpi-pill">GCP BILLING VERIFIED</span>
-            </div>
-            <p class="kpi-label en">Gemini API cost reduction (฿3,937.72 → ฿1,068.57) via tighter response schemas, schedule alignment, and skip-unchanged content checks</p>
-            <p class="kpi-label th">ลดค่าใช้จ่าย Gemini API ลง 73% จากบิลจริง ด้วยการบีบขนาดคำตอบ จัดรอบงานใหม่ และข้ามข้อมูลที่ไม่เปลี่ยนแปลง</p>
-          </div>
-          <div class="kpi-card glow-card reveal">
-            <div class="kpi-head">
-              <span class="kpi-value">26+ Modules</span>
-              <span class="kpi-pill">92 APIs · 64 MODELS</span>
-            </div>
-            <p class="kpi-label en">6 core production platforms &amp; 20+ specialized microservices, scrapers, and dashboards shipped solo</p>
-            <p class="kpi-label th">6 แพลตฟอร์มหลักและกว่า 20 โมดูลอัตโนมัติ/แดชบอร์ดที่ออกแบบ พัฒนา และดูแลการใช้งานจริงครบวงจร</p>
-          </div>
+            <div class="selected-screen"><img loading="lazy" decoding="async" src="assets/story/mustherd-home.webp" alt="Mustherd campaign dashboard" width="1272" height="646"></div>
+          </a>
+          <a class="selected-card selected-search" href="#case-snooplens">
+            <div class="selected-copy"><span class="selected-type"><span class="en">Independent project</span><span class="th">โปรเจกต์ส่วนตัว</span></span>
+              <h3>SnoopLens</h3><p class="en">One Thai search across multiple answer engines.</p><p class="th">ค้นหาคำถามภาษาไทยครั้งเดียว แล้วเทียบคำตอบจากหลายระบบ</p></div>
+            <div class="selected-screen"><img loading="lazy" decoding="async" src="assets/story/snooplens-search.webp" alt="SnoopLens search results" width="1272" height="646"></div>
+          </a>
+          <a class="selected-card selected-client" href="#tigermala">
+            <div class="selected-copy"><span class="selected-type"><span class="en">Client work</span><span class="th">งานลูกค้า</span></span>
+              <h3>Tiger MALA</h3><p class="en">From a guest’s first LINE message to the staff floor.</p><p class="th">ตั้งแต่แชทแรกของลูกค้าใน LINE จนถึงหน้าจอจัดการห้องของพนักงาน</p></div>
+            <div class="selected-screen"><img loading="lazy" decoding="async" src="assets/story/tigermala-rooms.webp" alt="Tiger MALA staff room board" width="1272" height="646"></div>
+          </a>
         </div>
       </div>
     </section>
@@ -1576,15 +1492,15 @@
 
         <div class="sys-ledger">
           <!-- System 01: Mustherd -->
-          <article class="sys-card glow-card reveal">
+          <article id="case-mustherd" class="sys-card glow-card reveal">
             <div class="sys-header">
               <div class="sys-title-wrap">
                 <span class="sys-num">SYS 01</span>
                 <h3 class="sys-title">Mustherd — Multi-Platform Influencer Intelligence &amp; Campaign Platform</h3>
               </div>
               <div class="sys-badges">
-                <span class="sys-badge highlight">70,091 Catalog Creators</span>
-                <span class="sys-badge amber">76,538 Platform Profiles · Target 200K</span>
+                <span class="sys-badge highlight">140,810 working set</span>
+                <span class="sys-badge amber">70,091 catalog · 76,538 profiles</span>
                 <span class="sys-badge">92 APIs · 64 Models</span>
                 <span class="sys-badge">Mustherd</span>
               </div>
@@ -1626,7 +1542,32 @@
                 <p class="th">วัดผล Engagement Rate (ER) รายโพสต์และยอดขายจริงจาก <strong>TikTok Shop, Shopee, Lazada</strong> มีโมดูล <strong>ระบบบัญชีและภาษี (Chart of Accounts)</strong> ในตัว, ระบบ <strong>Facebook Group Intelligence</strong> ตรวจจับการพูดถึงแบรนด์ในกลุ่ม, หน้า <strong>My Office</strong> ติดตามงาน AI Agent ซิงค์กับ ClickUp และส่งต่อลูกค้าที่ติดต่อจากหน้าเว็บเข้าสู่ DenCRM อัตโนมัติ</p>
               </div>
             </div>
-            <div class="sys-footer">
+            <div class="case-evidence">
+<div class="update-row">
+<span class="update-chip">Live 30 Nov 2026</span>
+<span class="update-chip">140,810 in the brand home</span>
+<span class="update-chip">173,292 platform accounts</span>
+</div>
+<p class="en">The brand home that evening showed 5 campaigns in progress, 14 campaigns in total, an average engagement rate of 3.99%, and a 30-day trending board across TikTok, Instagram, YouTube, Facebook, Lemon8, and X. The 70,091 figure above is still the catalog filter. The home counts the working set.</p>
+<p class="th">หน้าแรกของแบรนด์เย็นวันนั้นแสดงแคมเปญที่กำลังทำ 5 รายการ, แคมเปญทั้งหมด 14 รายการ, ER เฉลี่ย 3.99% และบอร์ดอินฟลูมาแรง 30 วันจาก TikTok, Instagram, YouTube, Facebook, Lemon8 และ X ตัวเลข 70,091 ด้านบนยังเป็นนิยามแคตตาล็อก หน้าแรกนับชุดที่กำลังใช้งาน</p>
+<p class="en">The 27 Nov build also opens Guest Explore as a masked six-card preview, and discover runs now keep X profiles on the page.</p>
+<p class="th">งานวันที่ 27 พ.ย. เปิด Guest Explore เป็นตัวอย่าง 6 การ์ดที่ปิดรายละเอียดไว้ และหน้ารันค้นหายังโชว์โปรไฟล์ X</p>
+<div class="shot-rail">
+<button class="shot-frame cert-card" data-cert="assets/story/mustherd-home.webp" data-issuer="mustherd.com/app/brand · 30 Nov 2026" data-title="Mustherd brand home" type="button">
+
+<img alt="Mustherd brand home with campaign counts, reach, and average engagement rate" decoding="async" height="646" loading="lazy" src="assets/story/mustherd-home.webp" width="1272"/>
+<span class="en">Brand home. Five live campaigns and the working-set counts.</span>
+<span class="th">หน้าแรกแบรนด์ แคมเปญที่กำลังทำ 5 รายการ และจำนวนชุดที่ใช้งาน</span>
+</button>
+<button class="shot-frame cert-card" data-cert="assets/story/mustherd-trending.webp" data-issuer="Engagement rate ranking · six networks" data-title="Mustherd 30-day trending influencers" type="button">
+
+<img alt="Thirty-day trending influencer cards with followers, reach, and engagement rate" decoding="async" height="646" loading="lazy" src="assets/story/mustherd-trending.webp" width="1272"/>
+<span class="en">Trending board. Real engagement rate, every size from nano to mega.</span>
+<span class="th">บอร์ดมาแรง 30 วัน จัดจาก ER จริง ครบทุกขนาด</span>
+</button>
+</div>
+</div>
+<div class="sys-footer">
               <div class="stack-row">
                 <span class="stack-pill">Next.js 15</span><span class="stack-pill">React 19</span><span class="stack-pill">Prisma 6</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">Python FastAPI</span><span class="stack-pill">Playwright &amp; Selenium</span><span class="stack-pill">Bright Data &amp; Apify</span><span class="stack-pill">Brave Search API</span><span class="stack-pill">Gemini Multimodal OCR</span><span class="stack-pill">AQS Scoring</span><span class="stack-pill">ExcelJS</span><span class="stack-pill">Railway</span>
               </div>
@@ -1684,7 +1625,36 @@
                 <p class="th">ติดตามสถานะ NEW → CONTACTED → QUOTED → WON / LOST พร้อมประวัติการทำงาน ตรวจเลขผู้เสียภาษี แจ้งเตือนนัดติดตาม และการแบ่งสิทธิ์ Admin / Manager / Sales รวมถึงดึงประกาศจัดซื้อจัดจ้างจาก <strong>e-GP / Process5</strong> ให้ทีมขายคัดกรองโอกาสภาครัฐใน CRM ได้โดยตรง</p>
               </div>
             </div>
-            <div class="sys-footer">
+            <div class="case-evidence">
+<div class="update-row">
+<span class="update-chip">127 leads</span>
+<span class="update-chip">82 in progress</span>
+<span class="update-chip">491 e-GP rows</span>
+</div>
+<p class="en">On 30 Nov 2026 the sales home read 127 leads, 36 new in November, 29 still unassigned, and 2 won. Reports put 82 deals in progress at a 7% close rate. The procurement desk holds 491 ประชาสัมพันธ์ projects from e-GP via Process5, refreshed four times on weekdays, Bangkok only.</p>
+<p class="th">วันที่ 30 พ.ย. 2026 หน้าขายอ่านได้ 127 Lead, ใหม่ในเดือนนี้ 36, ยังไม่จ่ายเซลส์ 29, ปิดการขาย 2 หน้ารายงานมีดีลที่กำลังทำ 82 รายการ อัตราปิด 7% โต๊ะจัดซื้อมีโครงการประชาสัมพันธ์ 491 รายการจาก e-GP ผ่าน Process5 อัปเดตวันธรรมดา 4 รอบ เฉพาะกรุงเทพ</p>
+<div class="shot-rail">
+<button class="shot-frame cert-card" data-cert="assets/story/dencrm-dashboard.webp" data-issuer="dencrm.growfox.co · 30 Nov 2026" data-title="DenCRM sales home" type="button">
+
+<img alt="DenCRM sales overview with lead totals and a six-month trend" decoding="async" height="646" loading="lazy" src="assets/story/dencrm-dashboard.webp" width="1272"/>
+<span class="en">Sales home. Totals and the six-month lead trend.</span>
+<span class="th">หน้าขาย ยอดรวมและแนวโน้มหกเดือน</span>
+</button>
+<button class="shot-frame cert-card" data-cert="assets/story/dencrm-reports.webp" data-issuer="82 in progress · 7% close rate" data-title="DenCRM reports" type="button">
+
+<img alt="DenCRM reports with lead trend and status mix" decoding="async" height="646" loading="lazy" src="assets/story/dencrm-reports.webp" width="1272"/>
+<span class="en">Reports. Status mix without customer names.</span>
+<span class="th">รายงาน สัดส่วนสถานะ ไม่มีชื่อลูกค้า</span>
+</button>
+<button class="shot-frame cert-card" data-cert="assets/story/dencrm-egp.webp" data-issuer="491 projects · Process5" data-title="DenCRM e-GP procurement desk" type="button">
+
+<img alt="Public procurement list for publicity projects in Bangkok" decoding="async" height="646" loading="lazy" src="assets/story/dencrm-egp.webp" width="1272"/>
+<span class="en">Procurement desk. Public announcements, not private leads.</span>
+<span class="th">โต๊ะจัดซื้อ ประกาศสาธารณะ ไม่ใช่ลีดส่วนตัว</span>
+</button>
+</div>
+</div>
+<div class="sys-footer">
               <div class="stack-row">
                 <span class="stack-pill">Next.js 16</span><span class="stack-pill">React 19</span><span class="stack-pill">Prisma 7</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">ClickUp API</span><span class="stack-pill">e-GP / Process5</span><span class="stack-pill">Lead Webhooks</span><span class="stack-pill">In-app Alerts</span><span class="stack-pill">Railway</span>
               </div>
@@ -1740,7 +1710,32 @@
                 <p class="th">ระบบคุมงบบีบขนาดคำตอบ Gemini จัดรอบงาน Celery Beat / APScheduler และข้ามข้อมูลที่ไม่เปลี่ยนก่อนประมวลผลซ้ำ บิล GCP จริงลดจาก <strong>฿3,937.72 เหลือ ฿1,068.57 (−73%)</strong> พร้อมจำกัด Rate Limit และบล็อก IP ที่ขอบระบบด้วย Redis</p>
               </div>
             </div>
-            <div class="sys-footer">
+            <div class="case-evidence">
+<div class="update-row">
+<span class="update-chip">AI home</span>
+<span class="update-chip">Gemini 3.6 Flash chat</span>
+<span class="update-chip">27 page campaigns</span>
+</div>
+<p class="en">The marketing home now opens on an AI assistant with ready jobs, then the internal scoreboard fed by GA4. The sidebar that evening listed 27 page campaigns, 14 post campaigns, and 6 hashtag sets. AI Chat was set to Gemini 3.6 Flash, with project folders and prompt cards for captions, briefs, and page data.</p>
+<p class="th">หน้าแรกการตลาดเปิดด้วยผู้ช่วย AI พร้อมงานที่กดได้ แล้วตามด้วยกระดานคะแนนภายในที่ดึงจาก GA4 แถบข้างเย็นวันนั้นมีแคมเปญเพจ 27, แคมเปญโพสต์ 14, และชุดแฮชแท็ก 6 AI Chat ตั้งที่ Gemini 3.6 Flash มีโฟลเดอร์โปรเจกต์และการ์ดพรอมป์สำหรับแคปชัน บรีฟ และข้อมูลเพจ</p>
+<p class="en">The 27 Nov analytics pass adds Product Focus by brand and month, a seasonal Bubble Radar, and a redesigned Share of Interaction.</p>
+<p class="th">รอบวิเคราะห์วันที่ 27 พ.ย. เพิ่ม Product Focus แยกแบรนด์และเดือน, Bubble Radar ตามฤดู, และ Share of Interaction ที่จัดเลย์เอาต์ใหม่</p>
+<div class="shot-rail">
+<button class="shot-frame cert-card" data-cert="assets/story/growfox-home.webp" data-issuer="marketing.growfox.co · 30 Nov 2026" data-title="Growfox marketing home" type="button">
+
+<img alt="Growfox marketing home with the AI assistant and internal scoreboard" decoding="async" height="646" loading="lazy" src="assets/story/growfox-home.webp" width="1272"/>
+<span class="en">Marketing home. Assistant first, scoreboard under it.</span>
+<span class="th">หน้าแรกการตลาด ผู้ช่วยอยู่บน กระดานคะแนนอยู่ล่าง</span>
+</button>
+<button class="shot-frame cert-card" data-cert="assets/story/growfox-aichat.webp" data-issuer="Gemini 3.6 Flash" data-title="Growfox AI Chat" type="button">
+
+<img alt="Growfox AI Chat with Gemini 3.6 Flash and prompt cards" decoding="async" height="646" loading="lazy" src="assets/story/growfox-aichat.webp" width="1272"/>
+<span class="en">AI Chat. New thread, projects, and prompt cards.</span>
+<span class="th">AI Chat แชทใหม่ โปรเจกต์ และการ์ดพรอมป์</span>
+</button>
+</div>
+</div>
+<div class="sys-footer">
               <div class="stack-row">
                 <span class="stack-pill">Django 5.2</span><span class="stack-pill">Celery Beat &amp; APScheduler</span><span class="stack-pill">AI Chat</span><span class="stack-pill">Veo / Omni / OpenRouter</span><span class="stack-pill">MobileSAM &amp; Local 4K Upscale</span><span class="stack-pill">Magnific Still Images</span><span class="stack-pill">Meta / TikTok / Google Ads API</span><span class="stack-pill">R2 Media</span><span class="stack-pill">Looker Studio</span><span class="stack-pill">ClickUp API</span>
               </div>
@@ -1796,7 +1791,31 @@
                 <p class="th">พัฒนาโมดูลเชื่อมต่อ ClickUp API และ Make.com Webhook แบบสองทาง ทันทีที่มีการอนุมัติ แก้ไข หรือยกเลิกใบลา ระบบจะสร้าง จับคู่ หรือลบการ์ดงานบนปฏิทิน ClickUp ของทีมทันที ทำให้ตารางคิวงานและข้อมูลฝ่ายบุคคลตรงกัน 100%</p>
               </div>
             </div>
-            <div class="sys-footer">
+            <div class="case-evidence">
+<div class="update-row">
+<span class="update-chip">30 Nov 2026</span>
+<span class="update-chip">24 people on the board</span>
+</div>
+<p class="en">The leave home that night showed the day's attendance, the office map, and the balance bars, with vacation mode on the card. The attendance board read 24 employees, 2 present, 22 absent, 0 late. Names and email addresses are not in the picture.</p>
+<p class="th">หน้าลางานคืนนั้นแสดงการเข้างานของวัน แผนที่ออฟฟิศ และแถบวันลาคงเหลือ พร้อมโหมดลาพักร้อนบนการ์ด กระดานเข้างานอ่านได้ 24 คน, มา 2, ขาด 22, สาย 0 ชื่อและอีเมลไม่ได้อยู่ในภาพ</p>
+<p class="en">November leave work also resolves a Thai address on work-from-home check-in, and the mascot changes with the leave type.</p>
+<p class="th">งานลาระหว่างเดือนพฤศจิกายนยังแปลงที่อยู่ภาษาไทยตอนเช็คอินงานที่บ้าน และมาสคอตเปลี่ยนตามประเภทการลา</p>
+<div class="shot-rail">
+<button class="shot-frame cert-card" data-cert="assets/story/leave-dashboard.webp" data-issuer="leave.growfox.co · 30 Nov 2026" data-title="Leave.Growfox home" type="button">
+
+<img alt="Leave home with today's attendance and leave balances" decoding="async" height="646" loading="lazy" src="assets/story/leave-dashboard.webp" width="1272"/>
+<span class="en">Leave home. One person's day, balances beside it.</span>
+<span class="th">หน้าลา วันของคนหนึ่ง และวันลาคงเหลืออยู่ข้างกัน</span>
+</button>
+<button class="shot-frame cert-card" data-cert="assets/story/leave-attendance.webp" data-issuer="Staff rows cropped out" data-title="Leave attendance summary" type="button">
+
+<img alt="Attendance summary cards for 24 employees on 30 November 2026" decoding="async" height="414" loading="lazy" src="assets/story/leave-attendance.webp" width="1272"/>
+<span class="en">Attendance summary. The name rows are cropped out.</span>
+<span class="th">สรุปเข้างาน ตัดแถวชื่อออกแล้ว</span>
+</button>
+</div>
+</div>
+<div class="sys-footer">
               <div class="stack-row">
                 <span class="stack-pill">Django 5.2</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">Door Fingerprint API</span><span class="stack-pill">HTML5 GPS Geolocation</span><span class="stack-pill">ClickUp API &amp; Webhooks</span><span class="stack-pill">Google Contacts OAuth</span><span class="stack-pill">Make.com</span><span class="stack-pill">Slack Data Migration</span>
               </div>
@@ -2070,7 +2089,7 @@
 
         <div class="projects-grid">
           <!-- 1. SnoopLens Flagship Card (#1 Google SEO + Cited in Google AI Overview) -->
-          <div class="project-card flagship glow-card reveal">
+          <div id="case-snooplens" class="project-card flagship glow-card reveal">
             <div>
               <div class="sys-badges" style="margin-bottom:10px;">
                 <span class="sys-badge highlight"><i class="fa-solid fa-trophy"></i> #1 Google Organic Rank</span>
@@ -2092,7 +2111,25 @@
               <p class="th" style="margin-bottom:14px;">
                 <strong>ทำไมถึงติดอันดับ 1 SEO และได้รับเลือกขึ้น Google AI Overview:</strong> ออกแบบโครงสร้าง Semantic HTML, คำอธิบาย Entity ที่ชัดเจนสำหรับโมเดลภาษา, โค้ด JSON-LD Schema และการทดสอบอัตโนมัติกว่า 133 ชุดด้วย Vitest ส่งผลให้เมื่อค้นหาคำว่า <code>"ai search ใครถามเหมือนคุณ"</code> บน Google ระบบ <strong>AI Overview (AI Mode) เลือกแนะนำ SnoopLens เป็นคำตอบแรกพร้อมแนบลิงก์อ้างอิง</strong> และติด <strong>อันดับ 1 บนหน้าผลการค้นหา (Organic Search)</strong>
               </p>
-              <div class="stack-row" style="margin-bottom:14px;">
+              <div class="case-evidence">
+<div class="update-row">
+<span class="update-chip">Live search</span>
+<span class="update-chip">Gemini · ChatGPT · Perplexity</span>
+</div>
+<p class="en">The open search for การเงิน was answering from Gemini and ChatGPT, with Perplexity still running, and a source checklist above the summary. The date window on screen was 21–28 Nov.</p>
+<p class="th">หน้าค้นหาที่เปิดไว้คำว่า การเงิน กำลังตอบจาก Gemini และ ChatGPT โดย Perplexity ยังทำงานอยู่ และมีรายการแหล่งข้อมูลอยู่เหนือบทสรุป ช่วงวันที่บนจอคือ 21–28 พ.ย.</p>
+<p class="en">The 15 Nov build adds a pulse page with four boards, single-stock quotes, and live fuel prices from OR and Bangchak.</p>
+<p class="th">งานวันที่ 15 พ.ย. เพิ่มหน้า pulse สี่บอร์ด, ราคาหุ้นรายตัว, และราคาน้ำมันสดจาก OR กับบางจาก</p>
+<div class="shot-rail">
+<button class="shot-frame cert-card" data-cert="assets/story/snooplens-search.webp" data-issuer="snooplens.com · query การเงิน" data-title="SnoopLens live search" type="button">
+
+<img alt="SnoopLens search results comparing Gemini, ChatGPT, and Perplexity" decoding="async" height="646" loading="lazy" src="assets/story/snooplens-search.webp" width="1272"/>
+<span class="en">Live search. Three answer engines on one query.</span>
+<span class="th">ค้นหาจริง สามเครื่องตอบในคำถามเดียว</span>
+</button>
+</div>
+</div>
+<div class="stack-row" style="margin-bottom:14px;">
                 <span class="stack-pill">Next.js 15</span><span class="stack-pill">React 19</span><span class="stack-pill">TypeScript 5</span><span class="stack-pill">Google / YouTube / Bing / Pantip</span><span class="stack-pill">GEO &amp; AI Overview SEO</span><span class="stack-pill">Gemini API</span><span class="stack-pill">Vitest (133 Tests)</span><span class="stack-pill">Railway</span>
               </div>
               <div class="proof-actions">
@@ -2212,16 +2249,38 @@
               <span class="sys-badge">Socket.io · Thailand Research Expo 2024</span>
               <h3>Cloudbar Realtime Platform &amp; Hospital AI Chatbot</h3>
               <p class="en">
-                <strong>Cloudbar:</strong> Full-stack Next.js 16 + React 19 + Prisma online bar platform featuring 32 Thai craft beverages, real-time <strong>Socket.io</strong> order syncing, and JWT authentication. <strong>Healthcare AI Chatbot:</strong> Senior research project designing a hospital patient-triage chatbot architecture and UX/UI prototype, exhibited nationally at <strong>Thailand Research Expo 2024</strong>.
+<strong>Cloudbar:</strong> Full-stack Next.js 16 + React 19 + Prisma online bar with 32 Thai craft beverages, real-time <strong>Socket.io</strong> orders, <strong>LiveKit</strong> video rooms, and JWT authentication. The July 2026 pass added bar hours, quests, and a public landing page. <strong>Healthcare AI Chatbot:</strong> Senior research project designing a hospital patient-triage chatbot architecture and UX/UI prototype, exhibited nationally at <strong>Thailand Research Expo 2024</strong>.
               </p>
               <p class="th">
-                <strong>Cloudbar:</strong> เว็บแพลตฟอร์มสั่งเครื่องดื่มออนไลน์แบบเรียลไทม์ (Next.js 16, Prisma, <strong>Socket.io</strong>, JWT Auth) รองรับเมนูเครื่องดื่มไทย 32 รายการ และ <strong>งานวิจัยแอปพลิเคชันแชทบอท AI สำหรับโรงพยาบาล:</strong> ออกแบบสถาปัตยกรรมระบบคัดกรองผู้ป่วยและ UX/UI Prototype ซึ่งได้รับคัดเลือกให้นำเสนอในงาน <strong>มหกรรมงานวิจัยแห่งชาติ (Thailand Research Expo 2024)</strong>
-              </p>
+<strong>Cloudbar:</strong> เว็บแพลตฟอร์มสั่งเครื่องดื่มออนไลน์แบบเรียลไทม์ (Next.js 16, Prisma, <strong>Socket.io</strong>, ห้องวิดีโอ <strong>LiveKit</strong>, JWT Auth) รองรับเมนูเครื่องดื่มไทย 32 รายการ รอบเดือนกรกฎาคม 2026 เพิ่มเวลาเปิดร้าน เควส และหน้าแลนดิ้ง และ <strong>งานวิจัยแอปพลิเคชันแชทบอท AI สำหรับโรงพยาบาล:</strong> ออกแบบสถาปัตยกรรมระบบคัดกรองผู้ป่วยและ UX/UI Prototype ซึ่งได้รับคัดเลือกให้นำเสนอในงาน <strong>มหกรรมงานวิจัยแห่งชาติ (Thailand Research Expo 2024)</strong>
+</p>
             </div>
             <div class="stack-row">
               <span class="stack-pill">Next.js 16</span><span class="stack-pill">Socket.io</span><span class="stack-pill">Prisma</span><span class="stack-pill">Chatbot Architecture</span><span class="stack-pill">Figma UX/UI</span>
             </div>
           </div>
+<div class="project-card glow-card reveal">
+<div>
+<span class="sys-badge">Local TV browser · 28 Oct 2026</span>
+<h3>Smart TV Dashboard</h3>
+<p class="en">One local page for a television browser. It opens Thai TV shortcuts for Channel 3, TrueID, YouTube, and Netflix, plus a Xiaomi air-purifier tile, Windy weather and dust, and a Thai holiday calendar.</p>
+<p class="th">หน้าเดียวสำหรับเปิดบนเบราว์เซอร์ทีวี มีทางลัดช่อง 3, TrueID, YouTube และ Netflix พร้อมไทล์เครื่องฟอกอากาศ Xiaomi, สภาพอากาศและฝุ่นจาก Windy, และปฏิทินวันหยุดไทย</p>
+</div>
+<div class="stack-row">
+<span class="stack-pill">Single HTML page</span><span class="stack-pill">TV browser</span>
+</div>
+</div>
+<div class="project-card glow-card reveal">
+<div>
+<span class="sys-badge">Browser game · Jun 2026</span>
+<h3>Aquaworld</h3>
+<p class="en">A browser fishing game. You cast, play a reel minigame, keep a backpack, and collect gold. The June 2026 files are the whole game. There is no commit history.</p>
+<p class="th">เกมตกปลาบนเบราว์เซอร์ โยนเบ็ด เล่นมินิเกมม้วนสาย เก็บของในกระเป๋า และสะสมทอง ไฟล์เดือนมิถุนายน 2026 คือตัวเกมทั้งก้อน ยังไม่มีประวัติ commit</p>
+</div>
+<div class="stack-row">
+<span class="stack-pill">Vite</span><span class="stack-pill">Vanilla JavaScript</span>
+</div>
+</div>
         </div>
       </div>
     </section>
@@ -2234,7 +2293,48 @@
           <h2>Tiger MALA, the clip and the bot that answers it.</h2>
           <p class="tm-lead en">Two live surfaces for one restaurant. Grokbot directs the TikTok voiceover through ElevenLabs, and the LINE Official Account answers in Thai, English, and Chinese from the menu, hours, phones, and five branches.</p>
           <p class="tm-lead th">สองหน้าจอที่ร้านใช้จริง เสียงในคลิป TikTok สั่งผ่าน Grokbot แล้วพากย์ด้วย ElevenLabs และไลน์ทางการตอบไทย อังกฤษ จีนจากเมนู เวลาเปิด เบอร์โทร และ 5 สาขา</p>
-          <div class="tm-layout">
+          <div class="case-evidence">
+<div class="update-row">
+<span class="update-chip">ใหม่ · แอปพนักงานหน้าร้าน</span>
+</div>
+<p class="en">The staff floor is live at the admin app. It covers the room board, the booking and deposit queue, and checkout with a room reset. The board on 29 Nov 2026 shows Pak Kret, RCA, and Bowin. Guest names and phone numbers are not shown here.</p>
+<p class="th">แอปพนักงานหน้าร้านใช้งานจริงแล้ว มีภาพรวมห้อง คิวจองพร้อมมัดจำ และเช็คเอาต์ที่รีเซ็ตห้อง บอร์ดวันที่ 29 พ.ย. 2026 แสดงสาขาปากเกร็ด RCA และบ่อวิน ชื่อแขกและเบอร์โทรไม่ถูกนำมาแสดงในหน้านี้</p>
+<p class="en">A separate HR app in the same repo was updated 27–29 Nov 2026. It covers Timemark check-in, mileage, leave, and payroll by department. That screen is not in the gallery.</p>
+<p class="th">แอป HR อีกตัวในรีโปเดียวกันอัปเดตวันที่ 27–29 พ.ย. 2026 ครอบคลุมเช็คอิน Timemark, ระยะทาง, การลา, และเงินเดือนแยกแผนก หน้าจอนั้นไม่ได้อยู่ในแกลเลอรี</p>
+<div class="shot-rail">
+<button class="shot-frame cert-card" data-cert="assets/story/tigermala-entry.webp" data-issuer="LINE login and installable staff app" data-title="Tiger MALA staff entry" type="button">
+
+<img alt="Tiger MALA staff entry with LINE login and an install button" decoding="async" height="646" loading="lazy" src="assets/story/tigermala-entry.webp" width="1272"/>
+<span class="en">Staff entry. LINE login, and a button to install the floor app.</span>
+<span class="th">ทางเข้าพนักงาน ล็อกอินด้วย LINE และปุ่มติดตั้งแอป</span>
+</button>
+<button class="shot-frame cert-card" data-cert="assets/story/tigermala-rooms.webp" data-issuer="Pak Kret, RCA, and Bowin · 29 Nov 2026" data-title="Tiger MALA staff floor — room board" type="button">
+
+<img alt="Tiger MALA room board with empty VIP rooms at Pak Kret, RCA, and Bowin" decoding="async" height="646" loading="lazy" src="assets/story/tigermala-rooms.webp" width="1272"/>
+<span class="en">Room board. Empty VIP rooms across three branches.</span>
+<span class="th">ภาพรวมห้อง ห้อง VIP ว่างทั้งสามสาขา</span>
+</button>
+<button class="shot-frame cert-card" data-cert="assets/story/tigermala-queue.webp" data-issuer="Guest names and phones redacted" data-title="Tiger MALA staff floor — booking and deposit queue" type="button">
+
+<img alt="Booking and deposit queue with guest details hidden" decoding="async" height="646" loading="lazy" src="assets/story/tigermala-queue.webp" width="1272"/>
+<span class="en">Booking queue. Four parties waiting to check out. Names and phones are hidden.</span>
+<span class="th">คิวจอง มี 4 คิวรอเช็คเอาต์ ชื่อและเบอร์ถูกปิดไว้</span>
+</button>
+<button class="shot-frame cert-card" data-cert="assets/story/tigermala-checkout.webp" data-issuer="Empty state · 29 Nov 2026" data-title="Tiger MALA staff floor — checkout and room reset" type="button">
+
+<img alt="Checkout and room reset screen with no rooms waiting" decoding="async" height="646" loading="lazy" src="assets/story/tigermala-checkout.webp" width="1272"/>
+<span class="en">Checkout and reset. Nothing waiting on this date.</span>
+<span class="th">เช็คเอาต์และรีเซ็ตห้อง วันนี้ไม่มีห้องที่ต้องปิด</span>
+</button>
+<button class="shot-frame cert-card" data-cert="assets/story/tigermala-hours.webp" data-issuer="Pak Kret, RCA, Bowin" data-title="Tiger MALA staff floor — branch hours" type="button">
+
+<img alt="Branch hour settings for Pak Kret, RCA, and Bowin" decoding="async" height="646" loading="lazy" src="assets/story/tigermala-hours.webp" width="1272"/>
+<span class="en">Hours. Pak Kret 17:00–03:00, RCA 17:00–04:00, Bowin 17:00–02:00.</span>
+<span class="th">เวลาเปิด ปากเกร็ด 17:00–03:00, RCA 17:00–04:00, บ่อวิน 17:00–02:00</span>
+</button>
+</div>
+</div>
+<div class="tm-layout">
             <div class="tm-shots">
               <figure class="tm-shot">
                 <img src="assets/projects/tiger-mala-dishes.jpg" alt="Tiger MALA TikTok showing mala dishes, peanuts, and the line ไม่ร้อนๆ หอมพริก เผ็ดชา ฟินสุดๆ" width="960" height="540">
@@ -2301,6 +2401,119 @@
 
 
     <!-- 04 / COMPREHENSIVE 10-CATEGORY VERIFIED TECHNICAL STACK -->
+    <!-- HERO -->
+    <section class="hero" id="profile">
+      <div class="container">
+        <div class="hero-layout">
+          <div class="reveal visible">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span class="en">MARKETING DATA SPECIALIST &amp; FULL-STACK SYSTEMS ENGINEER</span>
+              <span class="th">MARKETING DATA SPECIALIST &amp; วิศวกรระบบข้อมูลและซอฟต์แวร์</span>
+            </div>
+            <h2>
+              Maythas Bodkennari<br>
+              <span class="accent en">Building systems that run real operations.</span>
+              <span class="accent th">สร้างซอฟต์แวร์และระบบข้อมูลที่ขับเคลื่อนธุรกิจจริง</span>
+            </h2>
+            <p class="hero-summary en">
+              I connect <strong>marketing data analytics, full-stack software engineering, and AI workflow automation</strong> to turn manual team bottlenecks into scalable production web platforms. Over 1.5 years at Growfox Co., Ltd., I have designed, deployed, and maintained <strong>6+ core organizational platforms and 26+ specialized production modules</strong> end to end—from database architecture and multi-engine scraping to cloud cost governance and client delivery.
+            </p>
+            <p class="hero-summary th">
+              ผมเชื่อมโยง <strong>การวิเคราะห์ข้อมูลการตลาด (Marketing Analytics), วิศวกรรมซอฟต์แวร์แบบ Full-Stack และระบบอัตโนมัติด้วย AI</strong> เข้าด้วยกัน เพื่อเปลี่ยนงานแมนนวลที่ซับซ้อนของทีมให้กลายเป็นเว็บแพลตฟอร์มที่รันอยู่จริง ตลอด 1 ปี 6 เดือนที่ Growfox ผมออกแบบ พัฒนา และดูแล <strong>ระบบหลักขององค์กรกว่า 6 แพลตฟอร์ม และโมดูลเฉพาะทางรวมกว่า 26 ระบบ</strong> ด้วยตัวเองตั้งแต่ฐานข้อมูล ระบบดึงข้อมูล ไปจนถึงการคุมงบคลาวด์และส่งมอบรายงานลูกค้า
+            </p>
+
+            <div class="exec-points glow-card">
+              <div class="exec-point">
+<span class="exec-point-tag">MUSTHERD</span>
+<span class="en"><strong>140,810 influencers</strong> in the working set on 30 Nov 2026 (<strong>173,292</strong> platform accounts, ER 3.99%, 5 campaigns in progress). The stricter catalog filter is still <strong>70,091</strong> people and <strong>76,538</strong> profiles.</span>
+<span class="th"><strong>140,810 อินฟลู</strong> ในชุดที่ใช้งาน วันที่ 30 พ.ย. 2026 (<strong>173,292</strong> บัญชี, ER 3.99%, แคมเปญที่กำลังทำ 5 รายการ) ตัวกรองแคตตาล็อกที่เข้มกว่ายังอยู่ที่ <strong>70,091</strong> คน และ <strong>76,538</strong> โปรไฟล์</span>
+</div>
+              <div class="exec-point">
+                <span class="exec-point-tag">DENCRM</span>
+                <span class="en"><strong>Lead → ClickUp Task</strong> — genuine website and Mustherd leads are deduplicated, then opened as ClickUp tasks for intake and sales assignment so the team works from the same task list.</span>
+                <span class="th"><strong>Lead ขึ้นเป็น ClickUp Task</strong> — รับ Lead จากเว็บและ Mustherd คัดกรองซ้ำ/สแปม แล้วสร้าง Task ใน ClickUp ให้ทีมรับงานและจ่ายเซลส์จากรายการงานเดียวกัน</span>
+              </div>
+              <div class="exec-point">
+                <span class="exec-point-tag">AI CHAT &amp; FINOPS</span>
+                <span class="en"><strong>AI Chat</strong> (Growfox Marketing) for staff work. Multi-model chat with live pages/posts/ads/AI SEO tools, image create &amp; edit, and video via Veo / Omni / OpenRouter, plus <strong>−73% Gemini API cost</strong> (฿3,937.72 → ฿1,068.57 verified).</span>
+                <span class="th"><strong>AI Chat</strong> (Growfox Marketing) สำหรับงานพนักงาน แชทหลายโมเดลพร้อมเครื่องมือดูเพจ/โพสต์/โฆษณา/AI SEO สร้างและแก้ภาพ และวิดีโอผ่าน Veo / Omni / OpenRouter พร้อม <strong>ลดต้นทุน Gemini API ลง 73%</strong> (฿3,937.72 เหลือ ฿1,068.57)</span>
+              </div>
+              <div class="exec-point">
+                <span class="exec-point-tag">SNOOPLENS</span>
+                <span class="en"><strong>#1 Google Organic Rank &amp; Cited in Google AI Overview (AI Mode)</strong> — built <a href="https://snooplens.com" target="_blank" rel="noopener" style="color:var(--mint);text-decoration:underline;">snooplens.com</a> from scratch (Google, YouTube, Bing &amp; Pantip AI Search), achieving top rank and AI Mode citation.</span>
+                <span class="th"><strong>ติดอันดับ 1 Google SEO &amp; ได้รับเลือกขึ้น Google AI Overview (AI Mode)</strong> — พัฒนาเว็บ <a href="https://snooplens.com" target="_blank" rel="noopener" style="color:var(--mint);text-decoration:underline;">snooplens.com</a> ของตัวเอง (สรุปกระแสคำถามจาก Google, YouTube, Bing และ Pantip) จนติดหน้าแรกอันดับ 1 และ AI แนะนำเป็นอันดับแรก</span>
+              </div>
+            </div>
+
+            <div class="hero-cta">
+              <a class="btn primary" href="#systems"><i class="fa-solid fa-layer-group"></i><span class="en">Explore 11+ Systems</span><span class="th">ดูสรุประบบโปรดักชันทั้งหมด</span></a>
+              <a class="btn" href="#engineering"><i class="fa-solid fa-code-branch"></i><span class="en">Engineering Case Studies</span><span class="th">วิธีคิดแก้ปัญหาเชิงระบบ</span></a>
+              <a class="btn" href="#stack"><i class="fa-solid fa-microchip"></i><span class="en">140+ Verified Skills</span><span class="th">ทักษะครบ 10 ด้าน (140+)</span></a>
+              <a class="btn" href="#journey"><i class="fa-solid fa-award"></i><span class="en">Journey &amp; 20+ Certs</span><span class="th">เส้นทางเติบโต &amp; ใบรับรอง</span></a>
+              <a class="btn" href="https://github.com/l3lackl3ook" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
+            </div>
+          </div>
+
+          <!-- Clean 3D Model Card (Interactive 3D GLB & Real Photo) -->
+          <div class="model-card glow-card reveal visible">
+            <div class="model-bar">
+              <span><strong>Custom 3D Model</strong> · Meshy.ai + Three.js</span>
+              <span class="en"><i class="fa-solid fa-arrows-left-right"></i> Drag 360°</span>
+              <span class="th"><i class="fa-solid fa-arrows-left-right"></i> ลากหมุนได้ 360°</span>
+            </div>
+            <div class="model-stage">
+              <canvas id="charCanvas"></canvas>
+              <img id="charFallbackImg" src="assets/3d/maythas-3d-preview.png" alt="Maythas 3D Model" loading="lazy">
+            </div>
+            <div class="model-footer">
+              <div class="model-tabs" id="charControls">
+                <button class="model-tab active" data-mode="model" type="button"><i class="fa-solid fa-cube"></i> <span class="en">3D Model</span><span class="th">โมเดล 3D</span></button>
+                <button class="model-tab" data-mode="real" type="button"><i class="fa-solid fa-camera"></i> <span class="en">Real Photo</span><span class="th">รูปถ่ายจริง</span></button>
+              </div>
+              <span class="model-note" id="charStatusNote">Interactive 3D GLB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Executive KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card glow-card reveal">
+<div class="kpi-head">
+<span class="kpi-value">140,810</span>
+<span class="kpi-pill amber">30 NOV 2026</span>
+</div>
+<p class="kpi-label en">Influencers in the Mustherd working set (173,292 accounts). Catalog filter remains 70,091 people.</p>
+<p class="kpi-label th">อินฟลูในชุดที่ Mustherd ใช้งานอยู่ (173,292 บัญชี) ตัวกรองแคตตาล็อกยังเป็น 70,091 คน</p>
+</div>
+          <div class="kpi-card glow-card reveal">
+            <div class="kpi-head">
+              <span class="kpi-value">ClickUp</span>
+              <span class="kpi-pill">LEAD TASK MIRROR</span>
+            </div>
+            <p class="kpi-label en">Genuine inbound leads open as ClickUp tasks for intake, then reassign to sales when DenCRM assigns the owner</p>
+            <p class="kpi-label th">Lead จริงถูกสร้างเป็น ClickUp Task ให้ทีมรับงาน และอัปเดตผู้รับผิดชอบใน ClickUp เมื่อจ่ายเซลส์จาก DenCRM</p>
+          </div>
+          <div class="kpi-card glow-card reveal">
+            <div class="kpi-head">
+              <span class="kpi-value">−73%</span>
+              <span class="kpi-pill">GCP BILLING VERIFIED</span>
+            </div>
+            <p class="kpi-label en">Gemini API cost reduction (฿3,937.72 → ฿1,068.57) via tighter response schemas, schedule alignment, and skip-unchanged content checks</p>
+            <p class="kpi-label th">ลดค่าใช้จ่าย Gemini API ลง 73% จากบิลจริง ด้วยการบีบขนาดคำตอบ จัดรอบงานใหม่ และข้ามข้อมูลที่ไม่เปลี่ยนแปลง</p>
+          </div>
+          <div class="kpi-card glow-card reveal">
+            <div class="kpi-head">
+              <span class="kpi-value">26+ Modules</span>
+              <span class="kpi-pill">92 APIs · 64 MODELS</span>
+            </div>
+            <p class="kpi-label en">6 core production platforms &amp; 20+ specialized microservices, scrapers, and dashboards shipped solo</p>
+            <p class="kpi-label th">6 แพลตฟอร์มหลักและกว่า 20 โมดูลอัตโนมัติ/แดชบอร์ดที่ออกแบบ พัฒนา และดูแลการใช้งานจริงครบวงจร</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="stack">
       <div class="container">
         <div class="section-header reveal">
@@ -2523,10 +2736,10 @@
             <h3 class="en">Marketing Data Specialist (Full-Stack Systems &amp; Data Engineering) · Growfox Co., Ltd.</h3>
             <h3 class="th">Marketing Data Specialist (รับผิดชอบระบบเว็บโปรดักชันและวิศวกรรมข้อมูลองค์กร) · Growfox Co., Ltd.</h3>
             <p class="en">
-              Single-handedly architected, deployed, and maintain <strong>6+ core organizational platforms and 26+ production modules</strong>: (1) <strong>Mustherd</strong> influencer intelligence platform (70,091 catalog creators / 76,538 platform profiles scaling toward 200K people across 6 platforms, 92 API routes, 64 Prisma models, AQS radar scoring, Gemini OCR, Accounting &amp; FB Group Intelligence), (2) <strong>DenCRM</strong> sales pipeline that mirrors genuine leads as ClickUp tasks for intake and sales assignment, plus e-GP / Process5 procurement listings, (3) <strong>Marketing.Growfox</strong> central Django 5.2 hub (6-platform page/post analytics, Paid Ads digests, company <strong>AI Chat</strong> for staff with image/video tools, and FinOps), (4) <strong>Leave.Growfox</strong> standalone HR attendance microservice (door fingerprint API scraper, WFH GPS check-in, Slack history migration, bi-directional ClickUp sync, and staff onboarding/training), (5) <strong>Technical AI SEO &amp; Lighthouse Schema Patch Engine</strong> deployed for enterprise clients (including <strong>UOB</strong>) + <strong>13-site WordPress SEO network</strong> &amp; client WooCommerce/GTM management (<em>Rusty</em>), and (6) <strong>Cloud FinOps governance</strong> cutting recurring Gemini API billing by <strong>−73%</strong>, alongside monthly <strong>Competitor Analysis presentations</strong> for 4 active client brands (<em>Baking Club, Naturel Living, Hartbeat, AGS</em>).
+              Single-handedly architected, deployed, and maintain <strong>6+ core organizational platforms and 26+ production modules</strong>: (1) <strong>Mustherd</strong> influencer intelligence platform (140,810 in the working set, 173,292 accounts, catalog filter 70,091 / 76,538 profiles across 6 platforms, 92 API routes, 64 Prisma models, AQS radar scoring, Gemini OCR, Accounting &amp; FB Group Intelligence), (2) <strong>DenCRM</strong> sales pipeline that mirrors genuine leads as ClickUp tasks for intake and sales assignment, plus e-GP / Process5 procurement listings, (3) <strong>Marketing.Growfox</strong> central Django 5.2 hub (6-platform page/post analytics, Paid Ads digests, company <strong>AI Chat</strong> for staff with image/video tools, and FinOps), (4) <strong>Leave.Growfox</strong> standalone HR attendance microservice (door fingerprint API scraper, WFH GPS check-in, Slack history migration, bi-directional ClickUp sync, and staff onboarding/training), (5) <strong>Technical AI SEO &amp; Lighthouse Schema Patch Engine</strong> deployed for enterprise clients (including <strong>UOB</strong>) + <strong>13-site WordPress SEO network</strong> &amp; client WooCommerce/GTM management (<em>Rusty</em>), and (6) <strong>Cloud FinOps governance</strong> cutting recurring Gemini API billing by <strong>−73%</strong>, alongside monthly <strong>Competitor Analysis presentations</strong> for 4 active client brands (<em>Baking Club, Naturel Living, Hartbeat, AGS</em>).
             </p>
             <p class="th">
-              รับผิดชอบการออกแบบ พัฒนา Deploy และดูแล <strong>แพลตฟอร์มหลักขององค์กรกว่า 6 ระบบ และโมดูลย่อยรวมกว่า 26 ชิ้นงาน</strong> ด้วยตัวเองครบวงจร: (1) แพลตฟอร์มอินฟลูเอนเซอร์ <strong>Mustherd</strong> (70,091 ครีเอเตอร์ / 76,538 โปรไฟล์ มุ่งสู่เป้า 200K คน ใน 6 แพลตฟอร์ม, 92 APIs, 64 Prisma Models, คะแนน AQS, Gemini OCR, ระบบบัญชี และวิเคราะห์กลุ่ม FB), (2) ระบบบริหารงานขาย <strong>DenCRM</strong> ที่สร้าง ClickUp Task จาก Lead จริงให้ทีมรับงานและจ่ายเซลส์ พร้อมติดตามประกาศ e-GP / Process5, (3) ศูนย์กลางข้อมูลการตลาด <strong>Marketing.Growfox</strong> (วิเคราะห์เพจ/โพสต์ 6 แพลตฟอร์ม, สรุปโฆษณาเข้า ClickUp, <strong>AI Chat</strong> สำหรับพนักงานพร้อมเครื่องมือภาพ/วิดีโอ และ FinOps), (4) ระบบลางานและลงเวลา <strong>Leave.Growfox</strong> (ซิงค์เครื่องสแกนนิ้วหน้าประตู, เช็กอิน WFH ด้วยพิกัด GPS, ย้ายข้อมูลจาก Slack, ซิงค์ปฏิทิน ClickUp สองทาง และดูแลการสอนทีมงานใช้งาน), (5) เอนจิน <strong>AI SEO &amp; Lighthouse JSON-LD Code Patcher</strong> ที่บริษัทใช้ดูแลลูกค้าองค์กร (เช่น <strong>UOB</strong>) พร้อมดูแล <strong>เครือข่าย WordPress 13 เว็บ</strong> และ GTM/WooCommerce ของลูกค้า (เช่น <em>Rusty</em>) และ (6) ระบบ <strong>Cloud FinOps ลดค่าใช้จ่าย Gemini API ลง 73%</strong> ควบคู่กับการทำ <strong>รายงานวิเคราะห์คู่แข่งรายเดือนและนำเสนอในที่ประชุมลูกค้า</strong> 4 แบรนด์หลัก (<em>Baking Club, Naturel Living, Hartbeat, AGS</em>)
+              รับผิดชอบการออกแบบ พัฒนา Deploy และดูแล <strong>แพลตฟอร์มหลักขององค์กรกว่า 6 ระบบ และโมดูลย่อยรวมกว่า 26 ชิ้นงาน</strong> ด้วยตัวเองครบวงจร: (1) แพลตฟอร์มอินฟลูเอนเซอร์ <strong>Mustherd</strong> (140,810 ในชุดที่ใช้งาน, 173,292 บัญชี, ตัวกรองแคตตาล็อก 70,091 / 76,538 โปรไฟล์ ใน 6 แพลตฟอร์ม, 92 APIs, 64 Prisma Models, คะแนน AQS, Gemini OCR, ระบบบัญชี และวิเคราะห์กลุ่ม FB), (2) ระบบบริหารงานขาย <strong>DenCRM</strong> ที่สร้าง ClickUp Task จาก Lead จริงให้ทีมรับงานและจ่ายเซลส์ พร้อมติดตามประกาศ e-GP / Process5, (3) ศูนย์กลางข้อมูลการตลาด <strong>Marketing.Growfox</strong> (วิเคราะห์เพจ/โพสต์ 6 แพลตฟอร์ม, สรุปโฆษณาเข้า ClickUp, <strong>AI Chat</strong> สำหรับพนักงานพร้อมเครื่องมือภาพ/วิดีโอ และ FinOps), (4) ระบบลางานและลงเวลา <strong>Leave.Growfox</strong> (ซิงค์เครื่องสแกนนิ้วหน้าประตู, เช็กอิน WFH ด้วยพิกัด GPS, ย้ายข้อมูลจาก Slack, ซิงค์ปฏิทิน ClickUp สองทาง และดูแลการสอนทีมงานใช้งาน), (5) เอนจิน <strong>AI SEO &amp; Lighthouse JSON-LD Code Patcher</strong> ที่บริษัทใช้ดูแลลูกค้าองค์กร (เช่น <strong>UOB</strong>) พร้อมดูแล <strong>เครือข่าย WordPress 13 เว็บ</strong> และ GTM/WooCommerce ของลูกค้า (เช่น <em>Rusty</em>) และ (6) ระบบ <strong>Cloud FinOps ลดค่าใช้จ่าย Gemini API ลง 73%</strong> ควบคู่กับการทำ <strong>รายงานวิเคราะห์คู่แข่งรายเดือนและนำเสนอในที่ประชุมลูกค้า</strong> 4 แบรนด์หลัก (<em>Baking Club, Naturel Living, Hartbeat, AGS</em>)
             </p>
           </div>
         </div>
@@ -2803,18 +3016,22 @@
     const certModalIssuer = document.getElementById('certModalIssuer');
     const certModalClose = document.getElementById('certModalClose');
 
+    let viewerOpener;
     document.querySelectorAll('.cert-card').forEach(card => {
       card.addEventListener('click', () => {
+        viewerOpener = card;
         certModalImg.src = card.dataset.cert || '';
         certModalTitle.textContent = card.dataset.title || '';
         certModalIssuer.textContent = card.dataset.issuer || '';
         certModal.classList.add('active');
+        certModalClose.focus({ preventScroll: true });
         document.body.style.overflow = 'hidden';
       });
     });
 
     function closeCertModal() {
       certModal.classList.remove('active');
+      viewerOpener?.focus({ preventScroll: true });
       document.body.style.overflow = '';
     }
     certModalClose.addEventListener('click', closeCertModal);
