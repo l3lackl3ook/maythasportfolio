@@ -13,7 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"systems":13, "projects":8, "tigermala":1}
+CATEGORIES = {"systems":13, "projects":8, "tigermala":1, "university":5}
 
 
 @contextmanager
@@ -39,7 +39,10 @@ def check_pages(browser, url):
     page.goto(url, wait_until="domcontentloaded")
     expect(page.locator("#cover h1")).to_be_visible()
     page.locator('[data-slide="1"]').click()
-    page.locator(".feature-slide:visible").click()
+    page.locator('[data-slide="1"]').press("ArrowRight")
+    expect(page.locator('[data-slide="2"]')).to_be_focused()
+    page.locator('[data-slide="2"]').press("ArrowLeft")
+    page.locator('.feature-slide[data-depth="front"]').click()
     expect(page.locator("#case-dencrm h1")).to_have_text("DenCRM")
     expect(page.locator("#case-dencrm details")).not_to_have_attribute("open", "")
     page.locator("#case-dencrm summary").click()
@@ -67,6 +70,23 @@ def check_pages(browser, url):
     for path in ("mustherd","snooplens","dencrm","leave","growfox","marketing","blogeveryday"):
         response = page.request.get(url + f"assets/live/{path}-public.webp")
         assert response.ok and response.body()[8:12] == b"WEBP"
+    page.goto(url + "#case-marketing")
+    page.locator("#case-marketing .module-link").click()
+    expect(page.locator("#case-marketing-modules h2")).to_be_in_viewport()
+    expect(page.locator("#case-marketing .system-map dt")).to_have_count(12)
+    expect(page.locator("#case-marketing .work-origin")).to_be_visible()
+    page.goto(url + "#case-storytelling")
+    for clip in page.locator(".film-choices a").all():
+        clip.click()
+        video = page.locator(".film-player video")
+        expect(video.locator('source[type="video/mp4"]')).to_have_attribute("src", re.compile(re.escape(clip.get_attribute("href")) + "$"))
+        expect(video.locator('source[type="video/webm"]')).to_have_attribute("src", re.compile(re.escape(clip.get_attribute("data-webm")) + "$"))
+        video.evaluate("""v => new Promise((resolve, reject) => {
+            v.onloadedmetadata = () => resolve(true);
+            v.onerror = () => reject(new Error(v.error?.message || 'Cannot load clip'));
+            v.load();
+        })""")
+        assert 14 < video.evaluate("v => v.duration") < 16
     assert not errors, errors
     page.close()
 
@@ -74,10 +94,12 @@ def check_pages(browser, url):
 def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
-    for key, count in [("case-mustherd",3), ("case-dencrm",4), ("case-marketing",3),
+    for key, count in [("case-mustherd",3), ("case-dencrm",4), ("case-marketing",7),
                        ("case-leave",3), ("case-snooplens",4), ("case-coins",1),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
-                       ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
+                       ("case-ootd",4), ("case-cloudbar",2), ("case-health-research",4), ("case-tiger-booking",4),
+                       ("case-search",2), ("case-arena",2), ("case-media",1), ("case-graphics",6),
+                       ("case-storytelling",5), ("case-iot",5), ("case-qoder",1), ("case-intern-film",1), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
         entry = page.locator("#" + key)
         if count > 1 and key != "journey-credentials":
@@ -145,4 +167,4 @@ if __name__ == "__main__":
             check_mobile(chromium, base)
         finally:
             chromium.close()
-    print("Passed 22 projects, public captures, galleries, legacy links, Thai mobile and no-JS evidence.")
+    print("Passed project routes, module descriptions, five original film excerpts, galleries, Thai mobile and no-JS evidence.")
