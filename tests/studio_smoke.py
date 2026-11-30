@@ -79,8 +79,13 @@ def check_pages(browser, url):
     for clip in page.locator(".film-choices a").all():
         clip.click()
         video = page.locator(".film-player video")
-        expect(video).to_have_attribute("src", re.compile(re.escape(clip.get_attribute("href")) + "$"))
-        video.evaluate("v => new Promise((resolve,reject) => { v.onloadedmetadata=resolve; v.onerror=reject; v.load() })")
+        expect(video.locator('source[type="video/mp4"]')).to_have_attribute("src", re.compile(re.escape(clip.get_attribute("href")) + "$"))
+        expect(video.locator('source[type="video/webm"]')).to_have_attribute("src", re.compile(re.escape(clip.get_attribute("data-webm")) + "$"))
+        video.evaluate("""v => new Promise((resolve, reject) => {
+            v.onloadedmetadata = () => resolve(true);
+            v.onerror = () => reject(new Error(v.error?.message || 'Cannot load clip'));
+            v.load();
+        })""")
         assert 14 < video.evaluate("v => v.duration") < 16
     assert not errors, errors
     page.close()

@@ -153,7 +153,9 @@
       event.preventDefault();
       video.pause();
       video.poster = clip.dataset.poster;
-      video.src = clip.href;
+      video.querySelector('[type="video/webm"]').src = clip.dataset.webm;
+      video.querySelector('[type="video/mp4"]').src = clip.href;
+      video.load();
       video.setAttribute('aria-label',clip.textContent);
       for (const choice of clips) choice.removeAttribute('aria-current');
       clip.setAttribute('aria-current','true');
