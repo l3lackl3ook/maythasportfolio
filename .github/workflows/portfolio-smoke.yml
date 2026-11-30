@@ -1,0 +1,42 @@
+name: Portfolio smoke test
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Test the checkout
+        run: python tests/studio_smoke.py
+      - name: Wait for the portfolio release on the custom domain
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          files=(index.html assets/portfolio-reader.js assets/portfolio-reader.css assets/tiger-menu.js assets/live/dencrm-public.webp)
+          for attempt in {1..48}; do
+            matched=true
+            for file in "${files[@]}"; do
+              if ! curl -fsS --max-time 12 "https://maythas.tech/$file" -o /tmp/release-file || ! cmp -s "$file" /tmp/release-file; then
+                matched=false
+                break
+              fi
+            done
+            if [[ "$matched" == true ]]; then exit 0; fi
+            sleep 10
+          done
+          echo "The release files did not appear on maythas.tech in time."
+          exit 1
+      - name: Test maythas.tech
+        if: github.ref == 'refs/heads/main'
+        run: python tests/studio_smoke.py https://maythas.tech/

@@ -1,0 +1,148 @@
+"""Exercise the portfolio in Chromium. Pass a URL to check a running deployment."""
+
+import argparse
+import functools
+import os
+import re
+from contextlib import contextmanager
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CATEGORIES = {"systems":13, "projects":8, "tigermala":1}
+
+
+@contextmanager
+def site_url(url):
+    if url:
+        yield url.rstrip("/") + "/"
+        return
+    handler = functools.partial(SimpleHTTPRequestHandler, directory=ROOT)
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+def check_pages(browser, url):
+    page = browser.new_page(viewport={"width": 1360, "height": 850}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(url, wait_until="domcontentloaded")
+    expect(page.locator("#cover h1")).to_be_visible()
+    page.locator('[data-slide="1"]').click()
+    page.locator(".feature-slide:visible").click()
+    expect(page.locator("#case-dencrm h1")).to_have_text("DenCRM")
+    expect(page.locator("#case-dencrm details")).not_to_have_attribute("open", "")
+    page.locator("#case-dencrm summary").click()
+    expect(page.locator("#case-dencrm .sys-cols")).to_be_visible()
+    page.locator(".brand").click()
+    page.locator("#cover .primary").click()
+    expect(page.locator(".project-item:visible")).to_have_count(sum(CATEGORIES.values()))
+    for key, count in CATEGORIES.items():
+        page.locator(f'.filters a[href="#{key}"]').click()
+        links = page.locator("#directory .project-item:visible")
+        expect(links).to_have_count(count)
+        for target in links.evaluate_all("links => links.map(a => a.hash)"):
+            links.locator(f'xpath=self::a[@href="{target}"]').click()
+            expect(page.locator(target + " h1")).to_be_visible()
+            page.go_back()
+            expect(page.locator("#directory")).to_be_visible()
+    page.goto(url + "#studio-systems")
+    expect(page.locator("#directory .project-item:visible")).to_have_count(13)
+    for key in ("engineering", "stack", "journey"):
+        page.goto(url + "#" + key, wait_until="domcontentloaded")
+        for target in page.locator(".notes-index:visible a").evaluate_all("links => links.map(a => a.hash)"):
+            page.locator(f'.notes-index:visible a[href="{target}"]').click()
+            expect(page.locator(target)).to_be_visible()
+            page.go_back()
+    for path in ("mustherd","snooplens","dencrm","leave","growfox","marketing","blogeveryday"):
+        response = page.request.get(url + f"assets/live/{path}-public.webp")
+        assert response.ok and response.body()[8:12] == b"WEBP"
+    assert not errors, errors
+    page.close()
+
+
+def check_galleries(browser, url):
+    page = browser.new_page(reduced_motion="reduce")
+    page.goto(url, wait_until="domcontentloaded")
+    for key, count in [("case-mustherd",3), ("case-dencrm",4), ("case-marketing",3),
+                       ("case-leave",3), ("case-snooplens",4), ("case-coins",1),
+                       ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
+                       ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
+        page.goto(url + "#" + key, wait_until="domcontentloaded")
+        entry = page.locator("#" + key)
+        if count > 1 and key != "journey-credentials":
+            entry.locator(".gallery-selector button").last.click()
+            expect(entry.locator(".shot-frame:visible")).to_have_count(1)
+        opener = entry.locator("[data-cert]:visible").first
+        opener.click()
+        viewer = page.locator("#evidenceViewer")
+        expect(viewer).to_be_visible()
+        thumbs = viewer.locator(".viewer-strip button")
+        expect(thumbs).to_have_count(count)
+        for i in range(count):
+            if count > 1:
+                thumbs.nth(i).click()
+            viewer.locator("img#evidenceImage").evaluate("image => image.decode()")
+            expect(viewer.locator(".viewer-position")).to_have_text(f"{i+1} / {count}")
+        if count > 1:
+            page.keyboard.press("ArrowRight")
+            expect(viewer.locator(".viewer-position")).to_have_text(f"1 / {count}")
+        page.keyboard.press("Escape")
+        expect(opener).to_be_focused()
+    page.goto(url + "#case-tiger")
+    page.locator('#case-tiger a[href="#case-tiger-line"]').click()
+    page.locator('[data-tm-lang="en"]').click()
+    page.locator('[data-tm-ask="hours"]').click()
+    expect(page.locator('[data-tm-log]')).to_contain_text("17:00")
+    page.close()
+
+
+def check_mobile(browser, url):
+    page = browser.new_page(viewport={"width": 320, "height": 780}, locale="th-TH", is_mobile=True, has_touch=True)
+    page.goto(url + "#case-dencrm", wait_until="domcontentloaded")
+    expect(page.locator("html")).to_have_attribute("lang","th")
+    expect(page.locator("#case-dencrm .case-intro")).to_contain_text("ฝ่ายขาย")
+    expect(page.locator("#case-dencrm .shot-frame:visible img")).to_be_in_viewport()
+    expect(page.locator("#case-dencrm .deep-body")).to_be_hidden()
+    page.locator("#case-dencrm .gallery-selector button").last.tap()
+    page.locator("#case-dencrm .shot-frame:visible").tap()
+    expect(page.locator("#evidenceCaption")).to_contain_text("เข้าสู่ระบบ")
+    page.locator("[data-close]").tap()
+    page.locator('[data-lang="en"]').tap()
+    page.reload()
+    expect(page.locator("html")).to_have_attribute("lang","en")
+    for target in ("directory","case-dencrm","case-marketing","case-tiger-line","case-search","profile","contact"):
+        page.goto(url+"#"+target,wait_until="domcontentloaded")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), target
+    page.close()
+    plain = browser.new_page(java_script_enabled=False)
+    plain.goto(url + "#case-dencrm", wait_until="domcontentloaded")
+    plain.locator("#case-dencrm .shot-frame").first.focus()
+    plain.keyboard.press("Enter")
+    expect(plain).to_have_url(re.compile(r"/dencrm-dashboard.webp$"))
+    plain.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("url", nargs="?")
+    args = parser.parse_args()
+    with site_url(args.url) as base, sync_playwright() as playwright:
+        chromium = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+        try:
+            check_pages(chromium, base)
+            check_galleries(chromium, base)
+            check_mobile(chromium, base)
+        finally:
+            chromium.close()
+    print("Passed 22 projects, public captures, galleries, legacy links, Thai mobile and no-JS evidence.")
