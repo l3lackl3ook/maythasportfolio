@@ -22,13 +22,9 @@ jobs:
           from PIL import Image
           from playwright.async_api import async_playwright
           urls = {
-              'mustherd-public':'https://mustherd.com/',
-              'snooplens-public':'https://snooplens.com/',
-              'growfox-public':'https://growfox.co/',
-              'blogeveryday-public':'https://blogeverydayth.com/',
-              'dencrm-public':'https://dencrm.growfox.co/',
-              'marketing-public':'https://marketing.growfox.co/',
-              'leave-public':'https://leave.growfox.co/'
+              'tiger-customer-public':'https://tigermala-web.bookmaythas.workers.dev/',
+              'tiger-reservations-public':'https://tigermala-web.bookmaythas.workers.dev/booking/branches',
+              'yadee-prototype':'https://www.figma.com/proto/N8bLQ3rTY7wPgU0JPgq9D9/YadeeAssistant?node-id=1-2&starting-point-node-id=1%3A2'
           }
           async def main():
               async with async_playwright() as pw:
@@ -38,7 +34,7 @@ jobs:
                       try:
                           response = await page.goto(url,wait_until='domcontentloaded',timeout=50000)
                           if not response or not response.ok: return
-                          await page.wait_for_timeout(2800)
+                          await page.wait_for_timeout(9500)
                           await page.evaluate("Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,3000))])")
                           title = await page.title()
                           if any(s in title.lower() for s in ['bad gateway','just a moment','access denied','application error']):return
