@@ -22,10 +22,8 @@ jobs:
           from PIL import Image
           from playwright.async_api import async_playwright
           urls = {
-              'genially-intro':'https://cutt.ly/pro2-3_031',
-              'genially-menu':'https://cutt.ly/pro2-3_031',
-              'reference-itom':'https://itomdev.com/',
-              'reference-award':'https://www.awwwards.com/sites/bruno-simon-portfolio'
+              'qoder-workshop':'https://luma.com/6oawm2tb',
+              'genially-course':'https://cutt.ly/pro2-3_031'
           }
           async def main():
               async with async_playwright() as pw:
@@ -38,13 +36,19 @@ jobs:
                           await page.wait_for_timeout(9500)
                           await page.evaluate("Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,3000))])")
                           if name.startswith('genially'):
-                              decline=page.get_by_role('button',name='Reject all',exact=True)
-                              if await decline.count(): await decline.first.click(timeout=5000)
-                              if name.endswith('menu'):
-                                  start=page.get_by_text('Start',exact=True)
-                                  if await start.count(): await start.first.click(timeout=5000)
-                              await page.wait_for_timeout(2200)
-                          if name == 'reference-itom': await page.wait_for_timeout(16000)
+                              import re
+                              for frame in page.frames:
+                                  buttons=frame.get_by_text(re.compile('^(reject all|reject|decline|refuse|deny all)$', re.I))
+                                  if await buttons.count():
+                                      try: await buttons.first.click(timeout=1500)
+                                      except Exception: pass
+                              await page.wait_for_timeout(1000)
+                          if name == 'qoder-workshop':
+                              url=await page.locator('meta[property="og:image"]').first.get_attribute('content')
+                              if url:
+                                  img=await page.request.get(url)
+                                  if img.ok:
+                                      Image.open(BytesIO(await img.body())).convert('RGB').save('screens/qoder-poster.webp',quality=90)
                           title = await page.title()
                           if any(s in title.lower() for s in ['bad gateway','just a moment','access denied','application error']):return
                           data=await page.screenshot(animations='disabled',timeout=18000)
