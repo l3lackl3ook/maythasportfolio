@@ -1,23 +1,59 @@
-name: Capture public portfolio screenshots for the studio release
+name: Capture public project homepages
 on:
   push:
     branches: [ci/portfolio-public-media]
 permissions: {}
 jobs:
   capture:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - name: Validate and retain the screenshots from the production portfolio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 pillow && python -m playwright install --with-deps chromium
+      - name: Photograph deployed public pages with Chromium
         shell: bash
         run: |
-          mkdir story
-          for name in mustherd-home mustherd-trending dencrm-dashboard dencrm-reports dencrm-egp growfox-home growfox-aichat leave-attendance leave-dashboard snooplens-search tigermala-checkout tigermala-entry tigermala-hours tigermala-queue tigermala-rooms; do
-            curl --fail --show-error --silent --retry 2 --max-time 25 "https://maythas.tech/assets/story/$name.webp" --output "story/$name.webp"
-            test "$(file -b --mime-type "story/$name.webp")" = image/webp
-          done
-          sha256sum story/*.webp
+          mkdir screens
+          python - <<'PY'
+          import asyncio, json
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          from playwright.async_api import async_playwright
+          urls = {
+              'mustherd-public':'https://mustherd.com/',
+              'snooplens-public':'https://snooplens.com/',
+              'growfox-public':'https://growfox.co/',
+              'blogeveryday-public':'https://blogeverydayth.com/',
+              'dencrm-public':'https://dencrm.growfox.co/',
+              'marketing-public':'https://marketing.growfox.co/',
+              'leave-public':'https://leave.growfox.co/'
+          }
+          async def main():
+              async with async_playwright() as pw:
+                  browser = await pw.chromium.launch()
+                  async def capture(name,url):
+                      page = await browser.new_page(viewport={'width':1440,'height':900},locale='th-TH',reduced_motion='reduce')
+                      try:
+                          response = await page.goto(url,wait_until='domcontentloaded',timeout=50000)
+                          if not response or not response.ok: return
+                          await page.wait_for_timeout(2800)
+                          await page.evaluate("Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,3000))])")
+                          title = await page.title()
+                          if any(s in title.lower() for s in ['bad gateway','just a moment','access denied','application error']):return
+                          data=await page.screenshot(animations='disabled',timeout=18000)
+                          Image.open(BytesIO(data)).convert('RGB').save('screens/'+name+'.webp',quality=88)
+                          print(name,response.status,page.url,title[:100],flush=True)
+                      except Exception as e: print(name,type(e).__name__,flush=True)
+                      finally: await page.close()
+                  await asyncio.gather(*(capture(k,v) for k,v in urls.items()))
+                  await browser.close()
+          asyncio.run(main())
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: public-portfolio-screens
-          path: story/
+          name: public-project-homepages
+          path: screens/*.webp
+          if-no-files-found: error
           retention-days: 2
