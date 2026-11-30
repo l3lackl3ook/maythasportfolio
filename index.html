@@ -43,11 +43,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/portfolio-gallery.css">
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+        "three": "./assets/vendor/three/three.module.min.js",
+        "three/addons/": "./assets/vendor/three/addons/"
       }
     }
   </script>
@@ -218,15 +219,6 @@
       letter-spacing: -0.02em;
     }
     .brand-text span { color: var(--mint); }
-    .brand-badge {
-      font: 600 0.72rem 'JetBrains Mono', monospace;
-      color: var(--mint);
-      padding: 3px 9px;
-      border-radius: 99px;
-      border: 1px solid var(--border-strong);
-      background: var(--emerald-soft);
-    }
-
     .nav-links {
       display: flex;
       align-items: center;
@@ -360,7 +352,7 @@
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.25); opacity: 0.75; }
     }
-    .hero h1 {
+    .hero h2 {
       font-size: clamp(2.55rem, 4.8vw, 3.95rem);
       line-height: 1.06;
       margin-bottom: 16px;
@@ -478,7 +470,7 @@
       height: 100%;
       object-fit: contain;
       padding: 16px;
-      display: none;
+      display: block;
     }
     .model-footer {
       padding: 10px 14px;
@@ -1135,7 +1127,6 @@
       .kpi-grid, .sub-systems-grid, .cert-grid { grid-template-columns: 1fr; }
       .case-row { grid-template-columns: 1fr; gap: 4px; }
       .tm-layout, .tm-shots { grid-template-columns: 1fr; }
-      .brand-badge { display: none; }
     }
     /* TIGER MALA — live TikTok + trilingual LINE bot */
     .tm {
@@ -1332,7 +1323,7 @@
     .sys-cols .sys-col { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1), border-color .25s; transition-delay: calc(var(--i, 0) * .12s); }
     .reveal.visible .sys-col, .sys-cols.visible .sys-col { opacity: 1; transform: none; }
     .sys-col:hover { border-color: rgba(110, 231, 183, .4); }
-    .hero h1 .accent { background-image: linear-gradient(90deg, var(--mint), var(--amber)); background-repeat: no-repeat; background-size: 0% 2px; background-position: 0 100%; padding-bottom: 4px; animation: drawLine 1.4s .5s cubic-bezier(.22,1,.36,1) forwards; }
+    .hero h2 .accent { background-image: linear-gradient(90deg, var(--mint), var(--amber)); background-repeat: no-repeat; background-size: 0% 2px; background-position: 0 100%; padding-bottom: 4px; animation: drawLine 1.4s .5s cubic-bezier(.22,1,.36,1) forwards; }
     @keyframes drawLine { to { background-size: 100% 2px; } }
     .mascot { position: fixed; left: 18px; bottom: 18px; width: 64px; height: 64px; z-index: 40; cursor: pointer; animation: mascotBob 3.4s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
     .mascot .lid { transform-origin: center; transform-box: fill-box; animation: blink 4.5s infinite; }
@@ -1394,23 +1385,23 @@
     ]
   }
   </script>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
-<body>
+<body class="studio-portfolio">
   <div id="scrollProgress"></div>
   <header>
     <div class="container nav-bar">
       <a class="brand" href="#top">
         <img class="brand-icon" src="assets/icon-192.png?v=7" alt="Maythas.tech 3D M icon" width="38" height="38">
         <div class="brand-text">maythas<span>.tech</span></div>
-        <span class="brand-badge">data &amp; systems engineer</span>
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#systems"><span class="en">01. Production Systems</span><span class="th">01. ระบบโปรดักชัน</span></a></li>
-        <li><a href="#engineering"><span class="en">02. Engineering</span><span class="th">02. การแก้ปัญหา</span></a></li>
-        <li><a href="#projects"><span class="en">03. Side Projects</span><span class="th">03. โปรเจกต์ &amp; งานวิจัย</span></a></li>
+        <li><a href="#systems"><span class="en">Production Systems</span><span class="th">ระบบโปรดักชัน</span></a></li>
+        <li><a href="#engineering"><span class="en">Engineering</span><span class="th">การแก้ปัญหา</span></a></li>
+        <li><a href="#projects"><span class="en">Side Projects</span><span class="th">โปรเจกต์ &amp; งานวิจัย</span></a></li>
         <li><a href="#tigermala"><span class="en">Client work</span><span class="th">งานลูกค้า</span></a></li>
-        <li><a href="#stack"><span class="en">04. Full Stack (10)</span><span class="th">04. ทักษะครบวงจร (10)</span></a></li>
-        <li><a href="#journey"><span class="en">05. Journey &amp; Certs</span><span class="th">05. เส้นทาง &amp; ใบรับรอง</span></a></li>
+        <li><a href="#stack"><span class="en">Tech Stack</span><span class="th">ทักษะครบวงจร</span></a></li>
+        <li><a href="#journey"><span class="en">Journey &amp; Certs</span><span class="th">เส้นทาง &amp; ใบรับรอง</span></a></li>
       </ul>
       <div class="nav-actions">
         <div class="lang-switch" aria-label="Language">
@@ -1418,14 +1409,43 @@
           <button class="lang-btn" data-lang="th" type="button">TH</button>
         </div>
         <a class="btn-sm" href="Maythas_Bodkennari_Portfolio_2026.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i> PDF</a>
-        <button class="menu-toggle" id="menuBtn" type="button" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <button class="menu-toggle" id="menuBtn" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span class="menu-glyph" aria-hidden="true"></span></button>
       </div>
     </div>
   </header>
 
   <main id="top">
+    <section class="portfolio-gallery" id="explore" aria-labelledby="gallery-title">
+      <div class="studio-stage" data-place="entrance">
+        <img class="studio-poster" src="assets/3d/portfolio-gallery-preview.webp" alt="" fetchpriority="high">
+        <canvas class="studio-canvas" tabindex="-1" aria-label="3D studio"></canvas>
+        <div class="studio-shade"></div>
+        <div class="studio-intro">
+          <p class="studio-byline">Maythas Bodkennari</p>
+          <h1 id="gallery-title"><span class="en">Come on <em>in.</em></span><span class="th">เชิญเข้า<em>บ้านครับ</em></span></h1>
+          <p class="studio-description"><span class="en">I’m Maythas. Step inside my studio and I’ll show you the systems, experiments and tools I work on.</span><span class="th">ผมเมธัสครับ เข้ามาในสตูดิโอสิ เดี๋ยวผมพาไปดูระบบที่สร้าง งานที่ทดลอง และเครื่องมือที่ใช้</span></p>
+          <div class="studio-actions"><a class="studio-primary" href="#profile"><span class="en">Enter the studio</span><span class="th">เปิดประตูเข้าบ้าน</span></a><a class="studio-secondary" href="#systems"><span class="en">Browse work</span><span class="th">ดูผลงานทั้งหมด</span></a></div>
+        </div>
+        <button type="button" class="studio-hotspot" hidden></button>
+        <p class="studio-controls" hidden><span class="en">Drag to look · WASD to walk</span><span class="th">ลากเพื่อมองรอบห้อง · WASD เพื่อเดิน</span></p>
+      </div>
+      <nav class="studio-rooms" aria-label="Studio rooms">
+          <a href="#systems"><span class="en">Systems</span><span class="th">ระบบงาน</span></a>
+          <a href="#engineering"><span class="en">Engineering</span><span class="th">วิศวกรรม</span></a>
+          <a href="#projects"><span class="en">Side projects</span><span class="th">โปรเจกต์</span></a>
+          <a href="#tigermala"><span class="en">Client work</span><span class="th">งานลูกค้า</span></a>
+          <a href="#stack"><span class="en">Toolbox</span><span class="th">เครื่องมือ</span></a>
+          <a href="#journey"><span class="en">Journey</span><span class="th">เส้นทาง</span></a>
+      </nav>
+      <dialog class="studio-exhibit">
+        <button type="button" class="studio-close" autofocus><span class="en">Close ×</span><span class="th">ปิด ×</span></button>
+        <img alt="" class="exhibit-image" hidden><div class="exhibit-body"><h2 id="exhibit-title"></h2><p></p>
+        <a class="studio-primary" href="#systems"><span class="en">See full work</span><span class="th">ดูผลงานฉบับเต็ม</span></a></div>
+      </dialog>
+    </section>
+
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="profile">
       <div class="container">
         <div class="hero-layout">
           <div class="reveal visible">
@@ -1434,11 +1454,11 @@
               <span class="en">MARKETING DATA SPECIALIST &amp; FULL-STACK SYSTEMS ENGINEER</span>
               <span class="th">MARKETING DATA SPECIALIST &amp; วิศวกรระบบข้อมูลและซอฟต์แวร์</span>
             </div>
-            <h1>
+            <h2>
               Maythas Bodkennari<br>
               <span class="accent en">Building systems that run real operations.</span>
               <span class="accent th">สร้างซอฟต์แวร์และระบบข้อมูลที่ขับเคลื่อนธุรกิจจริง</span>
-            </h1>
+            </h2>
             <p class="hero-summary en">
               I connect <strong>marketing data analytics, full-stack software engineering, and AI workflow automation</strong> to turn manual team bottlenecks into scalable production web platforms. Over 1.5 years at Growfox Co., Ltd., I have designed, deployed, and maintained <strong>6+ core organizational platforms and 26+ specialized production modules</strong> end to end—from database architecture and multi-engine scraping to cloud cost governance and client delivery.
             </p>
@@ -1487,7 +1507,7 @@
             </div>
             <div class="model-stage">
               <canvas id="charCanvas"></canvas>
-              <img id="charFallbackImg" src="assets/3d/maythas-3d-preview.png" alt="Maythas 3D Model">
+              <img id="charFallbackImg" src="assets/3d/maythas-3d-preview.png" alt="Maythas 3D Model" loading="lazy">
             </div>
             <div class="model-footer">
               <div class="model-tabs" id="charControls">
@@ -2000,7 +2020,7 @@
             </div>
           </div>
 
-          <div class="case-card glow-card reveal">
+          <div class="case-card glow-card reveal" id="studio-case-finops">
             <span class="case-tag">CASE 04 · METRIC ACCURACY &amp; CLOUD FINOPS</span>
             <h3 class="en">Cross-Platform ER Normalization &amp; −73% Gemini Token FinOps</h3>
             <h3 class="th">การปรับมาตรฐานสูตรคำนวณ ER ข้ามแพลตฟอร์ม &amp; การลดต้นทุน AI ลง 73%</h3>
@@ -2740,8 +2760,11 @@
     /* Mobile Menu */
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', navLinks.classList.toggle('open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
 
     /* Scroll Progress Bar */
     const progressBar = document.getElementById('scrollProgress');
@@ -2799,6 +2822,8 @@
     window.addEventListener('keydown', e => { if (e.key === 'Escape' && certModal.classList.contains('active')) closeCertModal(); });
   </script>
 
+  <script type="module" src="assets/portfolio-gallery.js"></script>
+
   <!-- Clean 3D Model Viewer (Real Meshy.ai Rigged Model & Real Photo) -->
   <script type="module">
     const canvas = document.getElementById('charCanvas');
@@ -2807,7 +2832,7 @@
     const modeBtns = document.querySelectorAll('#charControls .model-tab');
 
     const MODELS = {
-      model: { url: 'assets/3d/maythas-rigged.glb', label: 'Interactive 3D GLB' },
+      model: { url: 'assets/3d/maythas-rigged.glb', preview: 'assets/3d/maythas-3d-preview.png', label: 'Interactive 3D GLB' },
       real:  { img: 'Maythas Bodkennari My Picture.png', label: 'Real Portrait' }
     };
 
@@ -2818,10 +2843,34 @@
       statusNote.textContent = label;
     }
 
-    Promise.all([
+    let activeMode = 'model';
+    let showModel = () => showImage(MODELS.model.preview, '3D Preview');
+    let isModelVisible = false;
+    let startRendering = () => {};
+    const modelStage = canvas.parentElement;
+    const whenVisible = new Promise(resolve => {
+      new IntersectionObserver(([entry]) => {
+        isModelVisible = entry.isIntersecting;
+        if (isModelVisible) {
+          resolve();
+          startRendering();
+        }
+      }).observe(modelStage);
+    });
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeMode = btn.dataset.mode;
+        modeBtns.forEach(b => b.classList.toggle('active', b === btn));
+        if (activeMode === 'model') showModel();
+        else showImage(MODELS.real.img, MODELS.real.label);
+      });
+    });
+
+    whenVisible.then(() => Promise.all([
       import('three'),
       import('three/addons/loaders/GLTFLoader.js')
-    ]).then(([THREE, { GLTFLoader }]) => {
+    ])).then(([THREE, { GLTFLoader }]) => {
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -2843,9 +2892,8 @@
       scene.add(stageGroup);
 
       const loader = new GLTFLoader();
-      let cachedGLTF = null;
-      let currentRoot = null;
-      let activeMode = 'model';
+      let loading = false;
+      let loaded = false;
       let isDragging = false;
       let prevX = 0;
       let rotY = 0;
@@ -2864,7 +2912,6 @@
       window.addEventListener('pointerup', () => { isDragging = false; });
 
       function mountGLTF(gltf) {
-        if (currentRoot) stageGroup.remove(currentRoot);
         const root = gltf.scene;
         const box = new THREE.Box3().setFromObject(root);
         const size = box.getSize(new THREE.Vector3());
@@ -2876,46 +2923,32 @@
         root.position.set(-sCenter.x, -0.92 - sBox.min.y, -sCenter.z);
 
         stageGroup.add(root);
-        currentRoot = root;
       }
 
-      function setMode(mode) {
-        activeMode = mode;
-        const cfg = MODELS[mode];
-        if (!cfg) return;
-        if (cfg.img) {
-          showImage(cfg.img, cfg.label);
-          return;
-        }
+      showModel = () => {
+        const cfg = MODELS.model;
         fallbackImg.style.display = 'none';
         canvas.style.display = 'block';
-        statusNote.textContent = 'Loading 3D Model...';
-
-        if (cachedGLTF) {
-          mountGLTF(cachedGLTF);
-          statusNote.textContent = cfg.label;
-          return;
-        }
+        resize();
+        statusNote.textContent = loaded ? cfg.label : 'Loading 3D Model...';
+        startRendering();
+        if (loaded || loading) return;
+        loading = true;
         loader.load(
           cfg.url,
           gltf => {
-            cachedGLTF = gltf;
-            if (activeMode !== mode) return;
+            loading = false;
+            loaded = true;
             mountGLTF(gltf);
-            statusNote.textContent = cfg.label;
+            if (activeMode === 'model') statusNote.textContent = cfg.label;
           },
           undefined,
-          () => showImage('assets/3d/maythas-3d-preview.png', '3D Preview')
+          () => {
+            loading = false;
+            if (activeMode === 'model') showImage(cfg.preview, '3D Preview');
+          }
         );
-      }
-
-      modeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          modeBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          setMode(btn.dataset.mode);
-        });
-      });
+      };
 
       function resize() {
         const w = canvas.clientWidth || 380;
@@ -2925,20 +2958,23 @@
         camera.updateProjectionMatrix();
       }
       window.addEventListener('resize', resize);
-      resize();
-      setMode('model');
 
+      let frame = 0;
       function animate() {
-        requestAnimationFrame(animate);
-        if (autoRotate && activeMode === 'model') {
-          rotY += 0.0045;
-        }
+        frame = 0;
+        if (!isModelVisible || activeMode !== 'model' || canvas.style.display === 'none') return;
+        if (autoRotate && !reducedMotion.matches) rotY += 0.0045;
         stageGroup.rotation.y = rotY;
         renderer.render(scene, camera);
+        startRendering();
       }
-      animate();
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      startRendering = () => {
+        if (!frame && isModelVisible && activeMode === 'model') frame = requestAnimationFrame(animate);
+      };
+      if (activeMode === 'model') showModel();
     }).catch(() => {
-      showImage('assets/3d/maythas-3d-preview.png', '3D Preview');
+      if (activeMode === 'model') showModel();
     });
   </script>
     <svg class="mascot" id="mascot" viewBox="0 0 64 64" role="img" aria-label="Mascot">
