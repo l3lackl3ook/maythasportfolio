@@ -1,5 +1,9 @@
 FROM caddy:2-alpine
 WORKDIR /srv
 COPY Caddyfile /etc/caddy/Caddyfile
-COPY assets/ ./assets/
+COPY assets/*.png assets/*.ico assets/*.svg assets/*.webmanifest assets/portfolio-reader.css assets/portfolio-reader.js assets/tiger-menu.js ./assets/
+COPY assets/live/ ./assets/live/
+COPY assets/story/ ./assets/story/
+COPY assets/projects/ ./assets/projects/
+COPY assets/certs/ ./assets/certs/
 COPY ["index.html", "portfolio.html", "favicon.ico", "Maythas-site-logo.png", "Maythas Bodkennari My Picture.png", "Maythas_Bodkennari_Portfolio_2026.pdf", "./"]

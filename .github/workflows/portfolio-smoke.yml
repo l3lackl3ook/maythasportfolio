@@ -23,7 +23,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         shell: bash
         run: |
-          files=(index.html assets/portfolio-gallery.js assets/portfolio-gallery-scene.js assets/portfolio-gallery.css assets/portfolio-reader.js assets/portfolio-reader.css assets/3d/studio-cover.webp)
+          files=(index.html assets/portfolio-reader.js assets/portfolio-reader.css assets/tiger-menu.js assets/live/dencrm-public.webp)
           for attempt in {1..48}; do
             matched=true
             for file in "${files[@]}"; do

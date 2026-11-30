@@ -13,8 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOMS = ["systems", "engineering", "projects", "tigermala", "stack", "journey"]
-ENTRY_COUNTS = [11, 4, 7, 3, 10, 2]
+CATEGORIES = {"systems":13, "projects":8, "tigermala":1}
 
 
 @contextmanager
@@ -33,151 +32,104 @@ def site_url(url):
             thread.join()
 
 
-def check_index(page, url):
-    page.locator(".cover-actions a").first.click()
-    for room, count in zip(ROOMS, ENTRY_COUNTS):
-        page.locator(f'.folio-directory a[href="#{room}"]').click()
-        section = page.locator(f"#{room}")
-        links = section.locator(".case-list a")
-        expect(links).to_have_count(count)
-        for link in links.all():
-            target = link.get_attribute("href")
-            link.click()
-            entry = page.locator(target)
-            expect(entry).to_be_visible()
-            expect(page.locator("[data-entry]:visible")).to_have_count(1)
-            assert entry.inner_text().strip()
-            page.locator(".reader-trail:visible a").last.click()
-            expect(links.first).to_be_visible()
-        section.locator(".folio-heading > a").click()
-    page.locator('.selected-client').click()
-    expect(page.locator('#tigermala .case-list')).to_be_visible()
-    page.locator('.case-list a[href="#case-tiger-line"]').click()
-    page.locator('[data-tm-lang="en"]').click()
-    page.locator('[data-tm-ask="hours"]').click()
-    expect(page.locator('[data-tm-log]')).to_contain_text("17:00")
-    page.goto(url + "#case-dencrm")
-    page.reload()
-    expect(page.locator("#case-dencrm")).to_be_visible()
-    page.locator(".reader-next:visible").click()
-    expect(page.locator("#case-marketing")).to_be_visible()
-    page.go_back()
-    expect(page.locator("#case-dencrm")).to_be_visible()
-
-
-def verify_images(page, url):
-    for key, count in [("case-mustherd",2), ("case-dencrm",3), ("case-marketing",2),
-                       ("case-leave",2), ("case-snooplens",3), ("case-coins",1),
-                       ("case-tiger-floor",5), ("case-tiger-film",2),
-                       ("case-tiger-line",7), ("journey-credentials",13)]:
-        page.goto(url + "#" + key, wait_until="domcontentloaded")
-        entry = page.locator("#" + key)
-        trigger = entry.locator("[data-cert]").first
-        trigger.click()
-        viewer = page.locator("#evidenceViewer")
-        expect(viewer).to_be_visible()
-        expect(viewer.locator(".viewer-strip button")).to_have_count(count)
-        first = trigger.get_attribute("data-cert")
-        expect(viewer.locator("#evidenceImage")).to_have_attribute("src", first)
-        for n in range(count):
-            expect(viewer.locator(".viewer-position")).to_have_text(f"{n+1} / {count}")
-            viewer.locator("#evidenceImage").evaluate("image => image.decode()")
-            assert viewer.locator("#evidenceCaption").inner_text().strip()
-            if n + 1 < count:
-                if n == 0:
-                    viewer.locator("[data-next]").click()
-                else:
-                    page.keyboard.press("ArrowRight")
-        if count > 1:
-            viewer.locator(".viewer-strip button").first.click()
-            viewer.locator("[data-previous]").click()
-            expect(viewer.locator(".viewer-position")).to_have_text(f"{count} / {count}")
-        else:
-            expect(viewer.locator("[data-next]")).to_be_hidden()
-        page.keyboard.press("Escape")
-        expect(viewer).to_be_hidden()
-        expect(trigger).to_be_focused()
-
-
-def check_desktop(browser, url):
+def check_pages(browser, url):
     page = browser.new_page(viewport={"width": 1360, "height": 850}, reduced_motion="reduce")
     errors = []
-    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url, wait_until="domcontentloaded")
-    expect(page.locator("#cover-title")).to_be_visible()
-    page.locator(".cover-scene img").evaluate("image => image.decode()")
-    check_index(page, url)
-    verify_images(page, url)
-    page.goto(url + "#explore", wait_until="domcontentloaded")
-    stage = page.locator(".studio-stage")
-    expect(stage).to_have_class(re.compile("is-live"), timeout=30000)
-    with page.expect_response(lambda r: r.url.endswith("maythas-rigged.glb") and r.ok):
-        page.locator(".studio-hotspot").click()
-    expect(stage).to_have_attribute("data-place", "lobby")
-    page.locator(".studio-actions .studio-primary").click()
-    for room in ROOMS:
-        expect(stage).to_have_attribute("data-place", room)
-        shortcuts = page.locator(".room-works a")
-        expect(shortcuts).to_have_count(2)
-        shortcut = shortcuts.last.get_attribute("href")
-        shortcuts.last.click()
-        expect(page.locator(shortcut)).to_be_visible()
-        page.go_back()
-        page.locator(".studio-actions .studio-primary").click()
-        expect(page.locator(f"#{room} .case-list")).to_be_visible()
-        page.go_back()
-        expect(page).to_have_url(url + "#studio-" + room)
-        page.locator(".studio-secondary").click()
-    expect(stage).to_have_attribute("data-place", "lobby")
+    expect(page.locator("#cover h1")).to_be_visible()
+    page.locator('[data-slide="1"]').click()
+    page.locator(".feature-slide:visible").click()
+    expect(page.locator("#case-dencrm h1")).to_have_text("DenCRM")
+    expect(page.locator("#case-dencrm details")).not_to_have_attribute("open", "")
+    page.locator("#case-dencrm summary").click()
+    expect(page.locator("#case-dencrm .sys-cols")).to_be_visible()
+    page.locator(".brand").click()
+    page.locator("#cover .primary").click()
+    expect(page.locator(".project-item:visible")).to_have_count(sum(CATEGORIES.values()))
+    for key, count in CATEGORIES.items():
+        page.locator(f'.filters a[href="#{key}"]').click()
+        links = page.locator("#directory .project-item:visible")
+        expect(links).to_have_count(count)
+        for target in links.evaluate_all("links => links.map(a => a.hash)"):
+            links.locator(f'xpath=self::a[@href="{target}"]').click()
+            expect(page.locator(target + " h1")).to_be_visible()
+            page.go_back()
+            expect(page.locator("#directory")).to_be_visible()
+    page.goto(url + "#studio-systems")
+    expect(page.locator("#directory .project-item:visible")).to_have_count(13)
+    for key in ("engineering", "stack", "journey"):
+        page.goto(url + "#" + key, wait_until="domcontentloaded")
+        for target in page.locator(".notes-index:visible a").evaluate_all("links => links.map(a => a.hash)"):
+            page.locator(f'.notes-index:visible a[href="{target}"]').click()
+            expect(page.locator(target)).to_be_visible()
+            page.go_back()
+    for path in ("mustherd","snooplens","dencrm","leave","growfox","marketing","blogeveryday"):
+        response = page.request.get(url + f"assets/live/{path}-public.webp")
+        assert response.ok and response.body()[8:12] == b"WEBP"
     assert not errors, errors
     page.close()
 
 
-def check_mobile(browser, url):
-    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True,
-                            has_touch=True, reduced_motion="reduce")
+def check_galleries(browser, url):
+    page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
-    page.locator('button[data-lang="th"]').tap()
-    page.locator("#menuBtn").tap()
-    page.locator('#navLinks a[href="#directory"]').tap()
-    page.locator('.folio-directory a[href="#systems"]').tap()
-    page.locator('.case-list a[href="#case-dencrm"]').tap()
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.locator('#case-dencrm [data-cert]').first.tap()
-    expect(page.locator("#evidenceCaption")).to_contain_text("หน้า")
-    image = page.locator("#evidenceImage")
-    image.dispatch_event("touchstart", {"touches":[{"identifier":1,"clientX":240,"clientY":100}]})
-    image.dispatch_event("touchend", {"changedTouches":[{"identifier":1,"clientX":80,"clientY":100}]})
-    expect(page.locator(".viewer-position")).to_have_text("2 / 3")
-    page.locator("[data-close]").tap()
-    page.goto(url + "#studio-tigermala", wait_until="domcontentloaded")
-    expect(page.locator("#gallery-title")).to_have_text("ครัวหลังร้าน")
-    page.locator(".studio-actions .studio-primary").tap()
-    expect(page.locator("#tigermala .folio-heading")).to_contain_text("งานลูกค้า")
+    for key, count in [("case-mustherd",3), ("case-dencrm",4), ("case-marketing",3),
+                       ("case-leave",3), ("case-snooplens",4), ("case-coins",1),
+                       ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
+                       ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
+        page.goto(url + "#" + key, wait_until="domcontentloaded")
+        entry = page.locator("#" + key)
+        if count > 1 and key != "journey-credentials":
+            entry.locator(".gallery-selector button").last.click()
+            expect(entry.locator(".shot-frame:visible")).to_have_count(1)
+        opener = entry.locator("[data-cert]:visible").first
+        opener.click()
+        viewer = page.locator("#evidenceViewer")
+        expect(viewer).to_be_visible()
+        thumbs = viewer.locator(".viewer-strip button")
+        expect(thumbs).to_have_count(count)
+        for i in range(count):
+            if count > 1:
+                thumbs.nth(i).click()
+            viewer.locator("img#evidenceImage").evaluate("image => image.decode()")
+            expect(viewer.locator(".viewer-position")).to_have_text(f"{i+1} / {count}")
+        if count > 1:
+            page.keyboard.press("ArrowRight")
+            expect(viewer.locator(".viewer-position")).to_have_text(f"1 / {count}")
+        page.keyboard.press("Escape")
+        expect(opener).to_be_focused()
+    page.goto(url + "#case-tiger")
+    page.locator('#case-tiger a[href="#case-tiger-line"]').click()
+    page.locator('[data-tm-lang="en"]').click()
+    page.locator('[data-tm-ask="hours"]').click()
+    expect(page.locator('[data-tm-log]')).to_contain_text("17:00")
     page.close()
 
 
-def check_fallback(browser, url):
-    page = browser.new_page()
-    page.add_init_script("""const original = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function(kind, ...args) {
-          return kind.includes('webgl') ? null : original.call(this, kind, ...args);
-        };""")
-    page.goto(url + "#studio-engineering", wait_until="domcontentloaded")
-    expect(page.locator(".studio-poster")).to_have_attribute("src", "assets/3d/studio-engineering.webp")
-    page.locator(".studio-poster").evaluate("el => el.decode()")
-    page.locator(".studio-actions .studio-primary").click()
-    expect(page.locator("#engineering .case-list")).to_be_visible()
+def check_mobile(browser, url):
+    page = browser.new_page(viewport={"width": 320, "height": 780}, locale="th-TH", is_mobile=True, has_touch=True)
+    page.goto(url + "#case-dencrm", wait_until="domcontentloaded")
+    expect(page.locator("html")).to_have_attribute("lang","th")
+    expect(page.locator("#case-dencrm .case-intro")).to_contain_text("ฝ่ายขาย")
+    expect(page.locator("#case-dencrm .shot-frame:visible img")).to_be_in_viewport()
+    expect(page.locator("#case-dencrm .deep-body")).to_be_hidden()
+    page.locator("#case-dencrm .gallery-selector button").last.tap()
+    page.locator("#case-dencrm .shot-frame:visible").tap()
+    expect(page.locator("#evidenceCaption")).to_contain_text("เข้าสู่ระบบ")
+    page.locator("[data-close]").tap()
+    page.locator('[data-lang="en"]').tap()
+    page.reload()
+    expect(page.locator("html")).to_have_attribute("lang","en")
+    for target in ("directory","case-dencrm","case-marketing","case-tiger-line","case-search","profile","contact"):
+        page.goto(url+"#"+target,wait_until="domcontentloaded")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), target
     page.close()
     plain = browser.new_page(java_script_enabled=False)
-    plain.goto(url, wait_until="domcontentloaded")
-    expect(plain.locator(".studio-rooms a")).to_have_count(6)
-    plain.locator(".selected-lead").click()
-    expect(plain).to_have_url(url + "#case-mustherd")
-    evidence_link = plain.locator("#case-mustherd .shot-frame").nth(1)
-    evidence_link.focus()
+    plain.goto(url + "#case-dencrm", wait_until="domcontentloaded")
+    plain.locator("#case-dencrm .shot-frame").first.focus()
     plain.keyboard.press("Enter")
-    expect(plain).to_have_url(re.compile(r"/mustherd-trending.webp$"))
+    expect(plain).to_have_url(re.compile(r"/dencrm-dashboard.webp$"))
     plain.close()
 
 
@@ -186,12 +138,11 @@ if __name__ == "__main__":
     parser.add_argument("url", nargs="?")
     args = parser.parse_args()
     with site_url(args.url) as base, sync_playwright() as playwright:
-        chromium = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"),
-            args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        chromium = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
         try:
-            check_desktop(chromium, base)
+            check_pages(chromium, base)
+            check_galleries(chromium, base)
             check_mobile(chromium, base)
-            check_fallback(chromium, base)
         finally:
             chromium.close()
-    print("Passed 37 entries, 40 gallery images, six studio rooms, mobile Thai, and fallbacks.")
+    print("Passed 22 projects, public captures, galleries, legacy links, Thai mobile and no-JS evidence.")

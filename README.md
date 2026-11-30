@@ -22,6 +22,5 @@ Configured according to [Google Search Favicon Guidelines](https://developers.go
 
 ## Tech Stack & Architecture
 
-- **Frontend:** Semantic HTML5 / Modern CSS (Luminous Wednesday Emerald & Cyber Cyan Palette, Executive System Cards, Responsive Bilingual EN/TH)
-- **3D Graphics:** Three.js (`GLTFLoader` + ACES Filmic Tone Mapping) rendering Meshy.ai rigged 3D character GLB model (`assets/3d/maythas-rigged.glb`)
+- **Frontend:** Semantic HTML5 / Modern CSS (responsive EN/TH project index, product screenshots and expandable implementation notes)
 - **Web Server:** Caddy Server (`Caddyfile` with auto port binding, gzip compression, static file server on Railway)
