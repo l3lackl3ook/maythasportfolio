@@ -34,7 +34,9 @@
   };
   function route(focus = false) {
     const hash = location.hash.slice(1);
-    const id = aliases[hash] || hash;
+    const section = document.getElementById(hash);
+    const subpage = section?.matches('.system-map') ? section : null;
+    const id = subpage?.closest('article')?.id || aliases[hash] || hash;
     const filter = filters.find(a => a.hash.slice(1) === id);
     const target = pages.find(el => el.id === id);
     const home = !filter && (!target || target === cover);
@@ -46,12 +48,20 @@
       else a.removeAttribute('aria-current');
     }
     document.querySelector('.project-total').textContent = projects.filter(p => !p.hidden).length;
+    const video = document.querySelector('.film-player video');
+    if (video && !current.contains(video)) video.pause();
+    for (const item of document.querySelectorAll('.site-head nav a')) {
+      const active = item.hash === '#' + current.id || (item.hash === '#directory' && (filter || current.matches('.case-page')));
+      if (active) item.setAttribute('aria-current','page');
+      else item.removeAttribute('aria-current');
+    }
     if (viewer.open) viewer.close();
     document.title = (current === cover || current === directory) ? originalTitle : localized(current.querySelector('h1')) + ' — Maythas Bodkennari';
     if (current.querySelector('.case-media')) enhanceGallery(current.querySelector('.case-media'));
-    window.scrollTo({top:0,behavior:'instant'});
+    if (subpage) subpage.scrollIntoView({block:'start',behavior:'instant'});
+    else window.scrollTo({top:0,behavior:'instant'});
     if (focus) {
-      const h = current.querySelector('h1,h2');
+      const h = (subpage || current).querySelector('h1,h2');
       h.tabIndex = -1;
       h.focus({preventScroll:true});
     }
@@ -85,10 +95,71 @@
   }
   const slides = [...document.querySelectorAll('.feature-slide')];
   const slideButtons = [...document.querySelectorAll('[data-slide]')];
-  for (const [i,b] of slideButtons.entries()) b.onclick = () => {
-    slides.forEach((a,n) => a.hidden = n !== i);
-    slideButtons.forEach((btn,n) => btn.setAttribute('aria-pressed',String(n === i)));
-  };
+  const feature = cover.querySelector('.feature');
+  let activeSlide = 0;
+  function selectSlide(index) {
+    activeSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide,n) => {
+      const offset = (n - activeSlide + slides.length) % slides.length;
+      slide.hidden = false;
+      slide.dataset.depth = ['front','right','left'][offset];
+      slide.tabIndex = offset === 0 ? 0 : -1;
+      slide.setAttribute('aria-hidden', String(offset !== 0));
+    });
+    slideButtons.forEach((button,n) => button.setAttribute('aria-pressed', String(n === activeSlide)));
+  }
+  slideButtons.forEach((button,n) => {
+    button.onclick = () => selectSlide(n);
+    button.addEventListener('keydown',event => {
+      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      selectSlide(n + (event.key === 'ArrowRight' ? 1 : -1));
+      slideButtons[activeSlide].focus();
+    });
+  });
+  selectSlide(0);
+  const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  cover.addEventListener('pointermove',event => {
+    if (!motion.matches) return;
+    const box = cover.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - .5;
+    const y = (event.clientY - box.top) / box.height - .5;
+    cover.style.setProperty('--pan-x', x * -12 + 'px');
+    cover.style.setProperty('--pan-y', y * -8 + 'px');
+    cover.style.setProperty('--yaw', x * 8 + 'deg');
+    cover.style.setProperty('--pitch', y * -6 + 'deg');
+  });
+  cover.addEventListener('pointerleave', () => {
+    for (const key of ['--pan-x','--pan-y','--yaw','--pitch']) cover.style.removeProperty(key);
+  });
+  let touchOrigin;
+  feature.addEventListener('touchstart', e => { touchOrigin = e.touches[0]; }, {passive:true});
+  feature.addEventListener('touchend', e => {
+    if (!touchOrigin) return;
+    const point = e.changedTouches[0];
+    const dx = point.clientX - touchOrigin.clientX;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(point.clientY - touchOrigin.clientY)) {
+      if (e.cancelable) e.preventDefault();
+      selectSlide(activeSlide + (dx < 0 ? 1 : -1));
+    }
+    touchOrigin = null;
+  }, {passive:false});
+  for (const player of document.querySelectorAll('.film-player')) {
+    const video = player.querySelector('video');
+    const clips = [...player.querySelectorAll('[data-poster]')];
+    clips[0]?.setAttribute('aria-current','true');
+    for (const clip of clips) clip.addEventListener('click',event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      video.pause();
+      video.poster = clip.dataset.poster;
+      video.src = clip.href;
+      video.setAttribute('aria-label',clip.textContent);
+      for (const choice of clips) choice.removeAttribute('aria-current');
+      clip.setAttribute('aria-current','true');
+      video.focus();
+    });
+  }
   function label(card) {
     if (card.matches('.shot-frame')) return localized(card);
     return card.dataset.title || card.closest('figure')?.querySelector('figcaption')?.textContent || card.querySelector('img')?.alt || '';
