@@ -227,7 +227,7 @@ export function buildStudio(T, canvas, hotspot, rooms, activate) {
   const exhibits=[];
   function monitor(parent,x,y,z,w,h,map) {
     block(parent,x,y,z,w+.12,h+.12,.17,ink);
-    display(parent,x,y,z+.091,w,h,map);
+    return display(parent,x,y,z+.091,w,h,map);
   }
   function dashboard(name,accent,type) {
     return texture(768,424,(ctx,w,h)=>{
@@ -319,7 +319,18 @@ export function buildStudio(T, canvas, hotspot, rooms, activate) {
       monitor(obj,.45,1.69,.22,1.4,.99,photo(room.image));
       plant(set,3.1,-3.25);labelHeight=3.44;
     }
-    exhibits[index]={set,obj,labelHeight};return exhibits[index];
+    const displays = room.works.map((work, n) => {
+      const x = n ? 3.38 : -3.38;
+      const z = -3.75;
+      block(set,x,1.05,z,.12,1.95,.22,metal);
+      cylinder(set,x,.12,z,.45,.53,.18,ink);
+      const map = work.image ? photo(work.image) : plaque(work.title,accent);
+      const screen = monitor(set,x,2.03,z,2.1,1.12,map);
+      const label = display(set,x,1.31,z+.1,2.14,.28,plaque(work.title,accent));
+      screen.userData.entry = label.userData.entry = work.id;
+      return [screen,label];
+    }).flat();
+    exhibits[index]={set,obj,labelHeight,displays};return exhibits[index];
   }
   let place=-2, width=1, height=1, visible=false, lost=false, frame=0, lastTime=0, door=0;
   const desired=new T.Vector3(), position=new T.Vector3(), gaze=new T.Vector3(), desiredGaze=new T.Vector3();
@@ -436,7 +447,11 @@ export function buildStudio(T, canvas, hotspot, rooms, activate) {
       const rect=canvas.getBoundingClientRect();
       ndc.set((e.clientX-rect.left)/width*2-1,1-(e.clientY-rect.top)/height*2);
       ray.setFromCamera(ndc,camera);
-      if(ray.intersectObject(exhibitGroup,true).length) activate();
+      const displayHit = place >= 0 && ray.intersectObjects(exhibits[place].displays)[0];
+      const objectHit = ray.intersectObject(exhibitGroup,true)[0];
+      if (displayHit && (!objectHit || displayHit.distance < objectHit.distance)) {
+        location.hash = displayHit.object.userData.entry;
+      } else if (objectHit) activate();
       else if(place>=-1 && ray.ray.intersectPlane(floorPlane,at)) {
         move(at.x-(desired.x+movement.x),at.z-(desired.z+movement.z));invalidate();
       }

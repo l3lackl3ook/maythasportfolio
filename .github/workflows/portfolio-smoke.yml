@@ -19,17 +19,20 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Test the checkout
         run: python tests/studio_smoke.py
-      - name: Wait for the production homepage and gallery module
+      - name: Wait for the portfolio release on the custom domain
         if: github.ref == 'refs/heads/main'
         shell: bash
         run: |
+          files=(index.html assets/portfolio-gallery.js assets/portfolio-gallery-scene.js assets/portfolio-gallery.css assets/portfolio-reader.js assets/portfolio-reader.css assets/3d/studio-cover.webp)
           for attempt in {1..48}; do
-            if curl -fsS --max-time 12 https://maythas.tech/ -o /tmp/live.html &&
-               curl -fsS --max-time 12 https://maythas.tech/assets/portfolio-gallery.js -o /tmp/live.js &&
-               cmp --silent index.html /tmp/live.html &&
-               cmp --silent assets/portfolio-gallery.js /tmp/live.js; then
-              exit 0
-            fi
+            matched=true
+            for file in "${files[@]}"; do
+              if ! curl -fsS --max-time 12 "https://maythas.tech/$file" -o /tmp/release-file || ! cmp -s "$file" /tmp/release-file; then
+                matched=false
+                break
+              fi
+            done
+            if [[ "$matched" == true ]]; then exit 0; fi
             sleep 10
           done
           echo "The release files did not appear on maythas.tech in time."

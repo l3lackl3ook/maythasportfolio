@@ -81,7 +81,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    html { scroll-behavior: auto; scroll-padding-top: 84px; }
     body {
       font-family: 'Inter', 'Noto Sans Thai', -apple-system, sans-serif;
       background-color: var(--bg);
@@ -1029,64 +1029,6 @@
     }
     .extra-certs-bar h4 i { color: var(--mint); }
 
-    /* CERTIFICATE LIGHTBOX MODAL */
-    .cert-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(6, 11, 9, 0.90);
-      backdrop-filter: blur(18px);
-      display: none;
-      place-items: center;
-      padding: 20px;
-    }
-    .cert-modal.active { display: grid; }
-    .cert-modal-box {
-      position: relative;
-      max-width: 920px;
-      width: 100%;
-      background: #101c16;
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8);
-    }
-    .cert-modal-close {
-      position: absolute;
-      top: 14px; right: 14px;
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-      z-index: 2;
-    }
-    .cert-modal-close:hover { border-color: var(--mint); color: var(--mint); }
-    .cert-modal-img {
-      width: 100%;
-      max-height: 74vh;
-      object-fit: contain;
-      border-radius: 12px;
-      background: #f7faf8;
-      padding: 10px;
-      display: block;
-      border: 1px solid rgba(52, 211, 153, 0.15);
-    }
-    .cert-modal-caption {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .cert-modal-caption h4 { font-size: 1.05rem; color: var(--text); }
-    .cert-modal-caption span { font: 600 0.82rem 'JetBrains Mono', monospace; color: var(--mint); }
-
     /* CONTACT BAR & FOOTER */
     .contact-bar {
       padding: 32px;
@@ -1385,7 +1327,8 @@
     ]
   }
   </script>
-  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+  <noscript><style>.sys-col, .reveal { opacity: 1; transform: none; }</style></noscript>
+  <link rel="stylesheet" href="assets/portfolio-reader.css">
 </head>
 <body class="studio-portfolio">
   <div id="scrollProgress"></div>
@@ -1396,12 +1339,10 @@
         <div class="brand-text">maythas<span>.tech</span></div>
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#systems"><span class="en">Production Systems</span><span class="th">ระบบโปรดักชัน</span></a></li>
-        <li><a href="#engineering"><span class="en">Engineering</span><span class="th">การแก้ปัญหา</span></a></li>
-        <li><a href="#projects"><span class="en">Side Projects</span><span class="th">โปรเจกต์ &amp; งานวิจัย</span></a></li>
-        <li><a href="#tigermala"><span class="en">Client work</span><span class="th">งานลูกค้า</span></a></li>
-        <li><a href="#stack"><span class="en">Tech Stack</span><span class="th">ทักษะครบวงจร</span></a></li>
-        <li><a href="#journey"><span class="en">Journey &amp; Certs</span><span class="th">เส้นทาง &amp; ใบรับรอง</span></a></li>
+        <li><a href="#directory"><span class="en">Work index</span><span class="th">ดัชนีผลงาน</span></a></li>
+        <li><a href="#explore"><span class="en">3D studio</span><span class="th">สตูดิโอ 3D</span></a></li>
+        <li><a href="#profile"><span class="en">About</span><span class="th">เกี่ยวกับผม</span></a></li>
+        <li><a href="#contact"><span class="en">Contact</span><span class="th">ติดต่อ</span></a></li>
       </ul>
       <div class="nav-actions">
         <div class="lang-switch" aria-label="Language">
@@ -1415,20 +1356,32 @@
   </header>
 
   <main id="top">
+    <section id="cover" aria-labelledby="cover-title">
+      <div class="cover-layout">
+        <div class="cover-copy">
+          <p class="cover-credit">Maythas Studio <span aria-hidden="true">/</span> Bangkok, TH</p>
+          <h1 id="cover-title">Maythas<br><em>Bodkennari</em><b>.</b></h1>
+          <p class="cover-lead"><span class="en">I build the software behind marketing teams, from creator intelligence to the tools that run their day.</span><span class="th">ผมเมธัสครับ ผมสร้างซอฟต์แวร์ให้ทีมการตลาด ตั้งแต่ระบบค้นหาครีเอเตอร์จนถึงเครื่องมือที่ทีมเปิดใช้ทุกวัน</span></p>
+          <div class="cover-actions"><a class="folio-primary" href="#directory"><span class="en">Browse my work</span><span class="th">เลือกดูผลงาน</span></a><a class="folio-secondary" href="#profile"><span class="en">About me</span><span class="th">เกี่ยวกับผม</span></a></div>
+        </div>
+        <a class="cover-scene" href="#explore"><img width="1440" height="960" fetchpriority="high" src="assets/3d/studio-cover.webp" alt=""><span class="cover-scene-caption"><b aria-hidden="true"></b> <span class="en">Enter the 3D studio</span><span class="th">เข้าไปสำรวจสตูดิโอ 3D</span></span></a>
+      </div>
+    </section>
     <section class="portfolio-gallery" id="explore" aria-labelledby="gallery-title">
       <div id="threshold" class="studio-stage" data-place="entrance">
-        <img class="studio-poster" src="assets/3d/portfolio-gallery-preview.webp" alt="" fetchpriority="high">
+        <img loading="lazy" class="studio-poster" src="assets/3d/portfolio-gallery-preview.webp" alt="">
         <canvas class="studio-canvas" tabindex="-1" aria-label="3D studio"></canvas>
         <div class="studio-shade"></div>
         <div class="studio-intro">
           <p class="studio-byline">Maythas Bodkennari</p>
-          <h1 id="gallery-title"><span class="en">Come on <em>in.</em></span><span class="th">เชิญเข้า<em>บ้านครับ</em></span></h1>
+          <h2 id="gallery-title"><span class="en">Come on <em>in.</em></span><span class="th">เชิญเข้า<em>บ้านครับ</em></span></h2>
           <p class="studio-description"><span class="en">I’m Maythas. Step inside my studio and I’ll show you the systems, experiments and tools I work on.</span><span class="th">ผมเมธัสครับ เข้ามาในสตูดิโอสิ เดี๋ยวผมพาไปดูระบบที่สร้าง งานที่ทดลอง และเครื่องมือที่ใช้</span></p>
           <div class="studio-actions"><a class="studio-primary" href="#profile"><span class="en">Enter the studio</span><span class="th">เปิดประตูเข้าบ้าน</span></a><a class="studio-secondary" href="#selected-work"><span class="en">Browse work</span><span class="th">ดูผลงานทั้งหมด</span></a></div>
         </div>
         <button type="button" class="studio-hotspot" hidden></button>
         <p class="studio-controls" hidden><span class="en">Drag to look · WASD to walk</span><span class="th">ลากเพื่อมองรอบห้อง · WASD เพื่อเดิน</span></p>
       </div>
+      <nav class="room-works" aria-label="Featured in this room" hidden></nav>
       <nav class="studio-rooms" aria-label="Studio rooms">
           <a href="#systems"><span class="en">Systems</span><span class="th">ระบบงาน</span></a>
           <a href="#engineering"><span class="en">Engineering</span><span class="th">วิศวกรรม</span></a>
@@ -1437,11 +1390,6 @@
           <a href="#stack"><span class="en">Toolbox</span><span class="th">เครื่องมือ</span></a>
           <a href="#journey"><span class="en">Journey</span><span class="th">เส้นทาง</span></a>
       </nav>
-      <dialog class="studio-exhibit">
-        <button type="button" class="studio-close" autofocus><span class="en">Close ×</span><span class="th">ปิด ×</span></button>
-        <img alt="" class="exhibit-image" hidden><div class="exhibit-body"><h2 id="exhibit-title"></h2><p></p>
-        <a class="studio-primary" href="#systems"><span class="en">See full work</span><span class="th">ดูผลงานฉบับเต็ม</span></a></div>
-      </dialog>
     </section>
 
     <section class="selected-work" id="selected-work" aria-labelledby="selected-title">
@@ -1473,9 +1421,31 @@
       </div>
     </section>
 
+<section id="directory"><div class="container"><h2><span class="en">Work index</span><span class="th">เลือกหมวดผลงาน</span></h2><nav class="folio-directory" aria-label="Portfolio">
+          <a href="#systems"><img src="assets/3d/studio-systems.webp" loading="lazy" alt=""><span><strong><span class="en">Production systems</span><span class="th">ระบบที่ใช้งานจริง</span></strong><small><span class="en">Software that runs campaigns, sales and operations at Growfox.</span><span class="th">ระบบที่ผมสร้างให้ทีมแคมเปญ ฝ่ายขาย และฝ่ายปฏิบัติการของ Growfox</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#engineering"><img src="assets/3d/studio-engineering.webp" loading="lazy" alt=""><span><strong><span class="en">Engineering decisions</span><span class="th">เบื้องหลังการแก้ปัญหา</span></strong><small><span class="en">Four decisions, from unreliable data to the cost of running AI.</span><span class="th">สี่เคสที่เล่าตั้งแต่ปัญหาคุณภาพข้อมูลจนถึงค่าใช้จ่าย AI</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#projects"><img src="assets/3d/studio-projects.webp" loading="lazy" alt=""><span><strong><span class="en">Independent projects</span><span class="th">โปรเจกต์ส่วนตัว</span></strong><small><span class="en">Search tools, computer vision, research and browser games.</span><span class="th">งานค้นหา คอมพิวเตอร์วิทัศน์ งานวิจัย และเกมที่ผมทำเอง</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#tigermala"><img src="assets/3d/studio-tigermala.webp" loading="lazy" alt=""><span><strong><span class="en">Client work</span><span class="th">งานลูกค้า</span></strong><small><span class="en">Inside Tiger MALA, from the restaurant floor to its LINE assistant.</span><span class="th">เบื้องหลังร้าน Tiger MALA ตั้งแต่ระบบพนักงานไปจนถึงผู้ช่วยบน LINE</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#stack"><img src="assets/3d/studio-stack.webp" loading="lazy" alt=""><span><strong><span class="en">Toolbox</span><span class="th">เครื่องมือที่ใช้</span></strong><small><span class="en">The tools behind my work, grouped by what I use them for.</span><span class="th">เปิดดูเครื่องมือที่ผมเลือกใช้ตามลักษณะของงาน</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#journey"><img src="assets/3d/studio-journey.webp" loading="lazy" alt=""><span><strong><span class="en">Journey &amp; credentials</span><span class="th">เส้นทางและใบรับรอง</span></strong><small><span class="en">From frontline operations to systems engineering in Bangkok.</span><span class="th">จากงานหน้าร้าน สู่งานวิศวกรรมระบบในกรุงเทพฯ</span></small></span><b aria-hidden="true"></b></a>
+        </nav></div></section>
     <!-- 01 / PRODUCTION SYSTEMS LEDGER -->
     <section id="systems">
       <div class="container">
+        <div class="folio-heading"><a href="#directory">← <span class="en">Work index</span><span class="th">ดัชนีผลงาน</span></a><h2><span class="en">Production systems</span><span class="th">ระบบที่ใช้งานจริง</span></h2><p><span class="en">Software that runs campaigns, sales and operations at Growfox.</span><span class="th">ระบบที่ผมสร้างให้ทีมแคมเปญ ฝ่ายขาย และฝ่ายปฏิบัติการของ Growfox</span></p></div><nav class="case-list" aria-label="Production systems">
+          <a href="#case-mustherd"><img loading="lazy" alt="" src="assets/story/mustherd-home.webp"><span><strong>Mustherd</strong><small><span class="en">Creator discovery &amp; campaign analytics</span><span class="th">ค้นหาครีเอเตอร์และวิเคราะห์แคมเปญ</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-dencrm"><img loading="lazy" alt="" src="assets/story/dencrm-dashboard.webp"><span><strong>DenCRM</strong><small><span class="en">Sales intake, assignment &amp; public procurement</span><span class="th">รับลีด จ่ายงานขาย และติดตามงานจัดซื้อ</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-marketing"><img loading="lazy" alt="" src="assets/story/growfox-home.webp"><span><strong>Marketing.Growfox</strong><small><span class="en">Social analytics, staff AI &amp; cloud costs</span><span class="th">วิเคราะห์โซเชียล ผู้ช่วย AI และต้นทุนคลาวด์</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-leave"><img loading="lazy" alt="" src="assets/story/leave-dashboard.webp"><span><strong>Leave.Growfox</strong><small><span class="en">Attendance, time off &amp; calendar sync</span><span class="th">การลงเวลา วันลา และการซิงก์ปฏิทิน</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-search"><span><strong>AI SEO &amp; publishing</strong><small><span class="en">Search visibility across a 13-site network</span><span class="th">วิเคราะห์การค้นหาและดูแลเครือข่าย 13 เว็บไซต์</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-thaiwatsadu"><span><strong>Thai Watsadu</strong><small><span class="en">Employee advocacy campaign</span><span class="th">แคมเปญแชร์โพสต์ของพนักงาน</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-arena"><span><strong>Battle Arena</strong><small><span class="en">Team gamification &amp; weekly raids</span><span class="th">เกมเก็บแต้มและกิจกรรมประจำสัปดาห์ของทีม</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-workspace"><span><strong>Google Workspace MCP</strong><small><span class="en">Directory and HR integration</span><span class="th">เชื่อมข้อมูลไดเรกทอรีกับฝ่ายบุคคล</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-ghbank"><span><strong>GH Bank</strong><small><span class="en">Campaign attribution &amp; reporting</span><span class="th">วัดผลแคมเปญและจัดทำรายงาน</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-webhooks"><span><strong>ClickUp integrations</strong><small><span class="en">Event-driven reporting automation</span><span class="th">เชื่อมเหตุการณ์ใน ClickUp เข้ากับรายงาน</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-media"><span><strong>Media tools &amp; My Office</strong><small><span class="en">Production media &amp; agent activity</span><span class="th">เครื่องมือสื่อและบอร์ดติดตามงาน AI</span></small></span><b aria-hidden="true"></b></a>
+        </nav>
+
         <div class="section-header reveal">
           <div>
             <span class="section-label"><i class="fa-solid fa-layer-group"></i> 01 / Organizational Production Systems</span>
@@ -1492,7 +1462,7 @@
 
         <div class="sys-ledger">
           <!-- System 01: Mustherd -->
-          <article id="case-mustherd" class="sys-card glow-card reveal">
+          <article data-entry id="case-mustherd" class="sys-card glow-card reveal">
             <div class="sys-header">
               <div class="sys-title-wrap">
                 <span class="sys-num">SYS 01</span>
@@ -1511,6 +1481,32 @@
             <p class="sys-summary th">
               <strong>ระบบนี้คืออะไร:</strong> แพลตฟอร์มค้นหาอินฟลูเอนเซอร์ วิเคราะห์คุณภาพผู้ติดตาม บริหารแคมเปญ และวัดผลยอดขายแบบครบวงจร พัฒนาด้วย <strong>Next.js 15</strong> คู่กับระบบดึงข้อมูลหลังบ้าน <strong>Python FastAPI Worker</strong> ช่วยให้ทีมไม่ต้องค้นหาครีเอเตอร์ด้วยมือหรือพึ่งพาเว็บเช่าราคาแพง โดยรวบรวมข้อมูลจาก <strong>TikTok, Instagram, Facebook, YouTube, Lemon8 และ X</strong> ไว้ในระบบเดียว
             </p>
+            <div class="case-evidence">
+<h4><span class="en">Inside the platform</span><span class="th">หน้าจอที่ทีมใช้งาน</span></h4>
+<div class="update-row">
+<span class="update-chip">Live 30 Nov 2026</span>
+<span class="update-chip">140,810 in the brand home</span>
+<span class="update-chip">173,292 platform accounts</span>
+</div>
+<p class="en">The brand home that evening showed 5 campaigns in progress, 14 campaigns in total, an average engagement rate of 3.99%, and a 30-day trending board across TikTok, Instagram, YouTube, Facebook, Lemon8, and X. The 70,091 figure above is still the catalog filter. The home counts the working set.</p>
+<p class="th">หน้าแรกของแบรนด์เย็นวันนั้นแสดงแคมเปญที่กำลังทำ 5 รายการ, แคมเปญทั้งหมด 14 รายการ, ER เฉลี่ย 3.99% และบอร์ดอินฟลูมาแรง 30 วันจาก TikTok, Instagram, YouTube, Facebook, Lemon8 และ X ตัวเลข 70,091 ด้านบนยังเป็นนิยามแคตตาล็อก หน้าแรกนับชุดที่กำลังใช้งาน</p>
+<p class="en">The 27 Nov build also opens Guest Explore as a masked six-card preview, and discover runs now keep X profiles on the page.</p>
+<p class="th">งานวันที่ 27 พ.ย. เปิด Guest Explore เป็นตัวอย่าง 6 การ์ดที่ปิดรายละเอียดไว้ และหน้ารันค้นหายังโชว์โปรไฟล์ X</p>
+<div class="shot-rail">
+<a class="shot-frame cert-card" data-cert="assets/story/mustherd-home.webp" data-issuer="mustherd.com/app/brand · 30 Nov 2026" data-title="Mustherd brand home" href="assets/story/mustherd-home.webp">
+
+<img alt="Mustherd brand home with campaign counts, reach, and average engagement rate" decoding="async" height="646" loading="lazy" src="assets/story/mustherd-home.webp" width="1272"/>
+<span class="en">Brand home. Five live campaigns and the working-set counts.</span>
+<span class="th">หน้าแรกแบรนด์ แคมเปญที่กำลังทำ 5 รายการ และจำนวนชุดที่ใช้งาน</span>
+</a>
+<a class="shot-frame cert-card" data-cert="assets/story/mustherd-trending.webp" data-issuer="Engagement rate ranking · six networks" data-title="Mustherd 30-day trending influencers" href="assets/story/mustherd-trending.webp">
+
+<img alt="Thirty-day trending influencer cards with followers, reach, and engagement rate" decoding="async" height="646" loading="lazy" src="assets/story/mustherd-trending.webp" width="1272"/>
+<span class="en">Trending board. Real engagement rate, every size from nano to mega.</span>
+<span class="th">บอร์ดมาแรง 30 วัน จัดจาก ER จริง ครบทุกขนาด</span>
+</a>
+</div>
+</div>
             <div class="flow-strip">
               <span class="flow-node">Multi-Engine Crawlers + Google Forms</span>
               <span class="flow-sep"><i class="fa-solid fa-arrow-right"></i></span>
@@ -1542,32 +1538,7 @@
                 <p class="th">วัดผล Engagement Rate (ER) รายโพสต์และยอดขายจริงจาก <strong>TikTok Shop, Shopee, Lazada</strong> มีโมดูล <strong>ระบบบัญชีและภาษี (Chart of Accounts)</strong> ในตัว, ระบบ <strong>Facebook Group Intelligence</strong> ตรวจจับการพูดถึงแบรนด์ในกลุ่ม, หน้า <strong>My Office</strong> ติดตามงาน AI Agent ซิงค์กับ ClickUp และส่งต่อลูกค้าที่ติดต่อจากหน้าเว็บเข้าสู่ DenCRM อัตโนมัติ</p>
               </div>
             </div>
-            <div class="case-evidence">
-<div class="update-row">
-<span class="update-chip">Live 30 Nov 2026</span>
-<span class="update-chip">140,810 in the brand home</span>
-<span class="update-chip">173,292 platform accounts</span>
-</div>
-<p class="en">The brand home that evening showed 5 campaigns in progress, 14 campaigns in total, an average engagement rate of 3.99%, and a 30-day trending board across TikTok, Instagram, YouTube, Facebook, Lemon8, and X. The 70,091 figure above is still the catalog filter. The home counts the working set.</p>
-<p class="th">หน้าแรกของแบรนด์เย็นวันนั้นแสดงแคมเปญที่กำลังทำ 5 รายการ, แคมเปญทั้งหมด 14 รายการ, ER เฉลี่ย 3.99% และบอร์ดอินฟลูมาแรง 30 วันจาก TikTok, Instagram, YouTube, Facebook, Lemon8 และ X ตัวเลข 70,091 ด้านบนยังเป็นนิยามแคตตาล็อก หน้าแรกนับชุดที่กำลังใช้งาน</p>
-<p class="en">The 27 Nov build also opens Guest Explore as a masked six-card preview, and discover runs now keep X profiles on the page.</p>
-<p class="th">งานวันที่ 27 พ.ย. เปิด Guest Explore เป็นตัวอย่าง 6 การ์ดที่ปิดรายละเอียดไว้ และหน้ารันค้นหายังโชว์โปรไฟล์ X</p>
-<div class="shot-rail">
-<button class="shot-frame cert-card" data-cert="assets/story/mustherd-home.webp" data-issuer="mustherd.com/app/brand · 30 Nov 2026" data-title="Mustherd brand home" type="button">
-
-<img alt="Mustherd brand home with campaign counts, reach, and average engagement rate" decoding="async" height="646" loading="lazy" src="assets/story/mustherd-home.webp" width="1272"/>
-<span class="en">Brand home. Five live campaigns and the working-set counts.</span>
-<span class="th">หน้าแรกแบรนด์ แคมเปญที่กำลังทำ 5 รายการ และจำนวนชุดที่ใช้งาน</span>
-</button>
-<button class="shot-frame cert-card" data-cert="assets/story/mustherd-trending.webp" data-issuer="Engagement rate ranking · six networks" data-title="Mustherd 30-day trending influencers" type="button">
-
-<img alt="Thirty-day trending influencer cards with followers, reach, and engagement rate" decoding="async" height="646" loading="lazy" src="assets/story/mustherd-trending.webp" width="1272"/>
-<span class="en">Trending board. Real engagement rate, every size from nano to mega.</span>
-<span class="th">บอร์ดมาแรง 30 วัน จัดจาก ER จริง ครบทุกขนาด</span>
-</button>
-</div>
-</div>
-<div class="sys-footer">
+            <div class="sys-footer">
               <div class="stack-row">
                 <span class="stack-pill">Next.js 15</span><span class="stack-pill">React 19</span><span class="stack-pill">Prisma 6</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">Python FastAPI</span><span class="stack-pill">Playwright &amp; Selenium</span><span class="stack-pill">Bright Data &amp; Apify</span><span class="stack-pill">Brave Search API</span><span class="stack-pill">Gemini Multimodal OCR</span><span class="stack-pill">AQS Scoring</span><span class="stack-pill">ExcelJS</span><span class="stack-pill">Railway</span>
               </div>
@@ -1575,7 +1546,7 @@
           </article>
 
           <!-- System 02: DenCRM -->
-          <article class="sys-card glow-card reveal">
+          <article data-entry id="case-dencrm" class="sys-card glow-card reveal">
             <div class="sys-header">
               <div class="sys-title-wrap">
                 <span class="sys-num">SYS 02</span>
@@ -1594,6 +1565,36 @@
             <p class="sys-summary th">
               <strong>ระบบนี้คืออะไร:</strong> ระบบบริหารงานขายของ Growfox สำหรับ Lead ที่เข้ามาจากเว็บและ Mustherd Lead ที่ผ่านการคัดกรองจะถูกสร้างเป็น <strong>ClickUp Task</strong> ให้ทีมรับงาน และเมื่อจ่ายเซลส์ใน DenCRM แล้ว Task ใน ClickUp จะอัปเดตผู้รับผิดชอบตามไปด้วย ทำให้ทีมทำงานจากรายการเดียวกัน รวมถึงติดตามประกาศจัดซื้อจัดจ้างภาครัฐผ่าน <strong>e-GP / Process5</strong> เพื่อหาโอกาสขาย
             </p>
+            <div class="case-evidence">
+<h4><span class="en">Inside the platform</span><span class="th">หน้าจอที่ทีมใช้งาน</span></h4>
+<div class="update-row">
+<span class="update-chip">127 leads</span>
+<span class="update-chip">82 in progress</span>
+<span class="update-chip">491 e-GP rows</span>
+</div>
+<p class="en">On 30 Nov 2026 the sales home read 127 leads, 36 new in November, 29 still unassigned, and 2 won. Reports put 82 deals in progress at a 7% close rate. The procurement desk holds 491 ประชาสัมพันธ์ projects from e-GP via Process5, refreshed four times on weekdays, Bangkok only.</p>
+<p class="th">วันที่ 30 พ.ย. 2026 หน้าขายอ่านได้ 127 Lead, ใหม่ในเดือนนี้ 36, ยังไม่จ่ายเซลส์ 29, ปิดการขาย 2 หน้ารายงานมีดีลที่กำลังทำ 82 รายการ อัตราปิด 7% โต๊ะจัดซื้อมีโครงการประชาสัมพันธ์ 491 รายการจาก e-GP ผ่าน Process5 อัปเดตวันธรรมดา 4 รอบ เฉพาะกรุงเทพ</p>
+<div class="shot-rail">
+<a class="shot-frame cert-card" data-cert="assets/story/dencrm-dashboard.webp" data-issuer="dencrm.growfox.co · 30 Nov 2026" data-title="DenCRM sales home" href="assets/story/dencrm-dashboard.webp">
+
+<img alt="DenCRM sales overview with lead totals and a six-month trend" decoding="async" height="646" loading="lazy" src="assets/story/dencrm-dashboard.webp" width="1272"/>
+<span class="en">Sales home. Totals and the six-month lead trend.</span>
+<span class="th">หน้าขาย ยอดรวมและแนวโน้มหกเดือน</span>
+</a>
+<a class="shot-frame cert-card" data-cert="assets/story/dencrm-reports.webp" data-issuer="82 in progress · 7% close rate" data-title="DenCRM reports" href="assets/story/dencrm-reports.webp">
+
+<img alt="DenCRM reports with lead trend and status mix" decoding="async" height="646" loading="lazy" src="assets/story/dencrm-reports.webp" width="1272"/>
+<span class="en">Reports. Status mix without customer names.</span>
+<span class="th">รายงาน สัดส่วนสถานะ ไม่มีชื่อลูกค้า</span>
+</a>
+<a class="shot-frame cert-card" data-cert="assets/story/dencrm-egp.webp" data-issuer="491 projects · Process5" data-title="DenCRM e-GP procurement desk" href="assets/story/dencrm-egp.webp">
+
+<img alt="Public procurement list for publicity projects in Bangkok" decoding="async" height="646" loading="lazy" src="assets/story/dencrm-egp.webp" width="1272"/>
+<span class="en">Procurement desk. Public announcements, not private leads.</span>
+<span class="th">โต๊ะจัดซื้อ ประกาศสาธารณะ ไม่ใช่ลีดส่วนตัว</span>
+</a>
+</div>
+</div>
             <div class="flow-strip">
               <span class="flow-node">Website &amp; Mustherd Webhooks</span>
               <span class="flow-sep"><i class="fa-solid fa-arrow-right"></i></span>
@@ -1625,36 +1626,7 @@
                 <p class="th">ติดตามสถานะ NEW → CONTACTED → QUOTED → WON / LOST พร้อมประวัติการทำงาน ตรวจเลขผู้เสียภาษี แจ้งเตือนนัดติดตาม และการแบ่งสิทธิ์ Admin / Manager / Sales รวมถึงดึงประกาศจัดซื้อจัดจ้างจาก <strong>e-GP / Process5</strong> ให้ทีมขายคัดกรองโอกาสภาครัฐใน CRM ได้โดยตรง</p>
               </div>
             </div>
-            <div class="case-evidence">
-<div class="update-row">
-<span class="update-chip">127 leads</span>
-<span class="update-chip">82 in progress</span>
-<span class="update-chip">491 e-GP rows</span>
-</div>
-<p class="en">On 30 Nov 2026 the sales home read 127 leads, 36 new in November, 29 still unassigned, and 2 won. Reports put 82 deals in progress at a 7% close rate. The procurement desk holds 491 ประชาสัมพันธ์ projects from e-GP via Process5, refreshed four times on weekdays, Bangkok only.</p>
-<p class="th">วันที่ 30 พ.ย. 2026 หน้าขายอ่านได้ 127 Lead, ใหม่ในเดือนนี้ 36, ยังไม่จ่ายเซลส์ 29, ปิดการขาย 2 หน้ารายงานมีดีลที่กำลังทำ 82 รายการ อัตราปิด 7% โต๊ะจัดซื้อมีโครงการประชาสัมพันธ์ 491 รายการจาก e-GP ผ่าน Process5 อัปเดตวันธรรมดา 4 รอบ เฉพาะกรุงเทพ</p>
-<div class="shot-rail">
-<button class="shot-frame cert-card" data-cert="assets/story/dencrm-dashboard.webp" data-issuer="dencrm.growfox.co · 30 Nov 2026" data-title="DenCRM sales home" type="button">
-
-<img alt="DenCRM sales overview with lead totals and a six-month trend" decoding="async" height="646" loading="lazy" src="assets/story/dencrm-dashboard.webp" width="1272"/>
-<span class="en">Sales home. Totals and the six-month lead trend.</span>
-<span class="th">หน้าขาย ยอดรวมและแนวโน้มหกเดือน</span>
-</button>
-<button class="shot-frame cert-card" data-cert="assets/story/dencrm-reports.webp" data-issuer="82 in progress · 7% close rate" data-title="DenCRM reports" type="button">
-
-<img alt="DenCRM reports with lead trend and status mix" decoding="async" height="646" loading="lazy" src="assets/story/dencrm-reports.webp" width="1272"/>
-<span class="en">Reports. Status mix without customer names.</span>
-<span class="th">รายงาน สัดส่วนสถานะ ไม่มีชื่อลูกค้า</span>
-</button>
-<button class="shot-frame cert-card" data-cert="assets/story/dencrm-egp.webp" data-issuer="491 projects · Process5" data-title="DenCRM e-GP procurement desk" type="button">
-
-<img alt="Public procurement list for publicity projects in Bangkok" decoding="async" height="646" loading="lazy" src="assets/story/dencrm-egp.webp" width="1272"/>
-<span class="en">Procurement desk. Public announcements, not private leads.</span>
-<span class="th">โต๊ะจัดซื้อ ประกาศสาธารณะ ไม่ใช่ลีดส่วนตัว</span>
-</button>
-</div>
-</div>
-<div class="sys-footer">
+            <div class="sys-footer">
               <div class="stack-row">
                 <span class="stack-pill">Next.js 16</span><span class="stack-pill">React 19</span><span class="stack-pill">Prisma 7</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">ClickUp API</span><span class="stack-pill">e-GP / Process5</span><span class="stack-pill">Lead Webhooks</span><span class="stack-pill">In-app Alerts</span><span class="stack-pill">Railway</span>
               </div>
@@ -1662,7 +1634,7 @@
           </article>
 
           <!-- System 03: Marketing.Growfox & FinOps -->
-          <article class="sys-card glow-card reveal">
+          <article data-entry id="case-marketing" class="sys-card glow-card reveal">
             <div class="sys-header">
               <div class="sys-title-wrap">
                 <span class="sys-num">SYS 03</span>
@@ -1681,6 +1653,32 @@
             <p class="sys-summary th">
               <strong>ระบบนี้คืออะไร:</strong> ศูนย์กลางการตลาดของ Growfox (<strong>Django 5.2</strong>) รวมวิเคราะห์เพจ/โพสต์ 6 แพลตฟอร์ม, วิเคราะห์คอมเมนต์สำหรับทีม Seeding/Influencer, แดชบอร์ดโฆษณา 3 ช่องทางพร้อมสรุปเข้า ClickUp ทุกเที่ยงคืน, <strong>AI Chat</strong> สำหรับพนักงานทั้งบริษัท, รายงานคู่แข่งรายเดือน และระบบควบคุมค่าใช้จ่าย AI บนคลาวด์
             </p>
+            <div class="case-evidence">
+<h4><span class="en">Inside the platform</span><span class="th">หน้าจอที่ทีมใช้งาน</span></h4>
+<div class="update-row">
+<span class="update-chip">AI home</span>
+<span class="update-chip">Gemini 3.6 Flash chat</span>
+<span class="update-chip">27 page campaigns</span>
+</div>
+<p class="en">The marketing home now opens on an AI assistant with ready jobs, then the internal scoreboard fed by GA4. The sidebar that evening listed 27 page campaigns, 14 post campaigns, and 6 hashtag sets. AI Chat was set to Gemini 3.6 Flash, with project folders and prompt cards for captions, briefs, and page data.</p>
+<p class="th">หน้าแรกการตลาดเปิดด้วยผู้ช่วย AI พร้อมงานที่กดได้ แล้วตามด้วยกระดานคะแนนภายในที่ดึงจาก GA4 แถบข้างเย็นวันนั้นมีแคมเปญเพจ 27, แคมเปญโพสต์ 14, และชุดแฮชแท็ก 6 AI Chat ตั้งที่ Gemini 3.6 Flash มีโฟลเดอร์โปรเจกต์และการ์ดพรอมป์สำหรับแคปชัน บรีฟ และข้อมูลเพจ</p>
+<p class="en">The 27 Nov analytics pass adds Product Focus by brand and month, a seasonal Bubble Radar, and a redesigned Share of Interaction.</p>
+<p class="th">รอบวิเคราะห์วันที่ 27 พ.ย. เพิ่ม Product Focus แยกแบรนด์และเดือน, Bubble Radar ตามฤดู, และ Share of Interaction ที่จัดเลย์เอาต์ใหม่</p>
+<div class="shot-rail">
+<a class="shot-frame cert-card" data-cert="assets/story/growfox-home.webp" data-issuer="marketing.growfox.co · 30 Nov 2026" data-title="Growfox marketing home" href="assets/story/growfox-home.webp">
+
+<img alt="Growfox marketing home with the AI assistant and internal scoreboard" decoding="async" height="646" loading="lazy" src="assets/story/growfox-home.webp" width="1272"/>
+<span class="en">Marketing home. Assistant first, scoreboard under it.</span>
+<span class="th">หน้าแรกการตลาด ผู้ช่วยอยู่บน กระดานคะแนนอยู่ล่าง</span>
+</a>
+<a class="shot-frame cert-card" data-cert="assets/story/growfox-aichat.webp" data-issuer="Gemini 3.6 Flash" data-title="Growfox AI Chat" href="assets/story/growfox-aichat.webp">
+
+<img alt="Growfox AI Chat with Gemini 3.6 Flash and prompt cards" decoding="async" height="646" loading="lazy" src="assets/story/growfox-aichat.webp" width="1272"/>
+<span class="en">AI Chat. New thread, projects, and prompt cards.</span>
+<span class="th">AI Chat แชทใหม่ โปรเจกต์ และการ์ดพรอมป์</span>
+</a>
+</div>
+</div>
             <div class="flow-strip">
               <span class="flow-node">6-Platform Scrapers &amp; 3 Ads APIs</span>
               <span class="flow-sep"><i class="fa-solid fa-arrow-right"></i></span>
@@ -1710,32 +1708,7 @@
                 <p class="th">ระบบคุมงบบีบขนาดคำตอบ Gemini จัดรอบงาน Celery Beat / APScheduler และข้ามข้อมูลที่ไม่เปลี่ยนก่อนประมวลผลซ้ำ บิล GCP จริงลดจาก <strong>฿3,937.72 เหลือ ฿1,068.57 (−73%)</strong> พร้อมจำกัด Rate Limit และบล็อก IP ที่ขอบระบบด้วย Redis</p>
               </div>
             </div>
-            <div class="case-evidence">
-<div class="update-row">
-<span class="update-chip">AI home</span>
-<span class="update-chip">Gemini 3.6 Flash chat</span>
-<span class="update-chip">27 page campaigns</span>
-</div>
-<p class="en">The marketing home now opens on an AI assistant with ready jobs, then the internal scoreboard fed by GA4. The sidebar that evening listed 27 page campaigns, 14 post campaigns, and 6 hashtag sets. AI Chat was set to Gemini 3.6 Flash, with project folders and prompt cards for captions, briefs, and page data.</p>
-<p class="th">หน้าแรกการตลาดเปิดด้วยผู้ช่วย AI พร้อมงานที่กดได้ แล้วตามด้วยกระดานคะแนนภายในที่ดึงจาก GA4 แถบข้างเย็นวันนั้นมีแคมเปญเพจ 27, แคมเปญโพสต์ 14, และชุดแฮชแท็ก 6 AI Chat ตั้งที่ Gemini 3.6 Flash มีโฟลเดอร์โปรเจกต์และการ์ดพรอมป์สำหรับแคปชัน บรีฟ และข้อมูลเพจ</p>
-<p class="en">The 27 Nov analytics pass adds Product Focus by brand and month, a seasonal Bubble Radar, and a redesigned Share of Interaction.</p>
-<p class="th">รอบวิเคราะห์วันที่ 27 พ.ย. เพิ่ม Product Focus แยกแบรนด์และเดือน, Bubble Radar ตามฤดู, และ Share of Interaction ที่จัดเลย์เอาต์ใหม่</p>
-<div class="shot-rail">
-<button class="shot-frame cert-card" data-cert="assets/story/growfox-home.webp" data-issuer="marketing.growfox.co · 30 Nov 2026" data-title="Growfox marketing home" type="button">
-
-<img alt="Growfox marketing home with the AI assistant and internal scoreboard" decoding="async" height="646" loading="lazy" src="assets/story/growfox-home.webp" width="1272"/>
-<span class="en">Marketing home. Assistant first, scoreboard under it.</span>
-<span class="th">หน้าแรกการตลาด ผู้ช่วยอยู่บน กระดานคะแนนอยู่ล่าง</span>
-</button>
-<button class="shot-frame cert-card" data-cert="assets/story/growfox-aichat.webp" data-issuer="Gemini 3.6 Flash" data-title="Growfox AI Chat" type="button">
-
-<img alt="Growfox AI Chat with Gemini 3.6 Flash and prompt cards" decoding="async" height="646" loading="lazy" src="assets/story/growfox-aichat.webp" width="1272"/>
-<span class="en">AI Chat. New thread, projects, and prompt cards.</span>
-<span class="th">AI Chat แชทใหม่ โปรเจกต์ และการ์ดพรอมป์</span>
-</button>
-</div>
-</div>
-<div class="sys-footer">
+            <div class="sys-footer">
               <div class="stack-row">
                 <span class="stack-pill">Django 5.2</span><span class="stack-pill">Celery Beat &amp; APScheduler</span><span class="stack-pill">AI Chat</span><span class="stack-pill">Veo / Omni / OpenRouter</span><span class="stack-pill">MobileSAM &amp; Local 4K Upscale</span><span class="stack-pill">Magnific Still Images</span><span class="stack-pill">Meta / TikTok / Google Ads API</span><span class="stack-pill">R2 Media</span><span class="stack-pill">Looker Studio</span><span class="stack-pill">ClickUp API</span>
               </div>
@@ -1743,7 +1716,7 @@
           </article>
 
           <!-- System 04: Leave.Growfox -->
-          <article class="sys-card glow-card reveal">
+          <article data-entry id="case-leave" class="sys-card glow-card reveal">
             <div class="sys-header">
               <div class="sys-title-wrap">
                 <span class="sys-num">SYS 04</span>
@@ -1762,6 +1735,31 @@
             <p class="sys-summary th">
               <strong>ระบบนี้คืออะไร:</strong> แพลตฟอร์มบริหารเวลาเข้างานและระบบลางานครบวงจร (<strong>Django 5.2 Standalone Microservice</strong>) ที่แยกออกมาจากระบบการตลาดเพื่อแทนที่การแจ้งลาแบบเดิมบน Slack โดยผมทำการย้ายข้อมูลประวัติการลาย้อนหลัง 1–2 ปีจาก Slack เข้าฐานข้อมูล เชื่อมต่อเครื่องสแกนลายนิ้วมือหน้าประตูออฟฟิศ สร้างระบบเช็กอิน WFH ด้วยพิกัด GPS บนมือถือ รวมถึงดูแลการเพิ่มพนักงานใหม่และสอนทีมงานใช้งานจริงทั้งบริษัท
             </p>
+            <div class="case-evidence">
+<h4><span class="en">Inside the platform</span><span class="th">หน้าจอที่ทีมใช้งาน</span></h4>
+<div class="update-row">
+<span class="update-chip">30 Nov 2026</span>
+<span class="update-chip">24 people on the board</span>
+</div>
+<p class="en">The leave home that night showed the day's attendance, the office map, and the balance bars, with vacation mode on the card. The attendance board read 24 employees, 2 present, 22 absent, 0 late. Names and email addresses are not in the picture.</p>
+<p class="th">หน้าลางานคืนนั้นแสดงการเข้างานของวัน แผนที่ออฟฟิศ และแถบวันลาคงเหลือ พร้อมโหมดลาพักร้อนบนการ์ด กระดานเข้างานอ่านได้ 24 คน, มา 2, ขาด 22, สาย 0 ชื่อและอีเมลไม่ได้อยู่ในภาพ</p>
+<p class="en">November leave work also resolves a Thai address on work-from-home check-in, and the mascot changes with the leave type.</p>
+<p class="th">งานลาระหว่างเดือนพฤศจิกายนยังแปลงที่อยู่ภาษาไทยตอนเช็คอินงานที่บ้าน และมาสคอตเปลี่ยนตามประเภทการลา</p>
+<div class="shot-rail">
+<a class="shot-frame cert-card" data-cert="assets/story/leave-dashboard.webp" data-issuer="leave.growfox.co · 30 Nov 2026" data-title="Leave.Growfox home" href="assets/story/leave-dashboard.webp">
+
+<img alt="Leave home with today's attendance and leave balances" decoding="async" height="646" loading="lazy" src="assets/story/leave-dashboard.webp" width="1272"/>
+<span class="en">Leave home. One person's day, balances beside it.</span>
+<span class="th">หน้าลา วันของคนหนึ่ง และวันลาคงเหลืออยู่ข้างกัน</span>
+</a>
+<a class="shot-frame cert-card" data-cert="assets/story/leave-attendance.webp" data-issuer="Staff rows cropped out" data-title="Leave attendance summary" href="assets/story/leave-attendance.webp">
+
+<img alt="Attendance summary cards for 24 employees on 30 November 2026" decoding="async" height="414" loading="lazy" src="assets/story/leave-attendance.webp" width="1272"/>
+<span class="en">Attendance summary. The name rows are cropped out.</span>
+<span class="th">สรุปเข้างาน ตัดแถวชื่อออกแล้ว</span>
+</a>
+</div>
+</div>
             <div class="flow-strip">
               <span class="flow-node">Door Fingerprint API (5m Cron) + WFH GPS</span>
               <span class="flow-sep"><i class="fa-solid fa-arrow-right"></i></span>
@@ -1791,31 +1789,7 @@
                 <p class="th">พัฒนาโมดูลเชื่อมต่อ ClickUp API และ Make.com Webhook แบบสองทาง ทันทีที่มีการอนุมัติ แก้ไข หรือยกเลิกใบลา ระบบจะสร้าง จับคู่ หรือลบการ์ดงานบนปฏิทิน ClickUp ของทีมทันที ทำให้ตารางคิวงานและข้อมูลฝ่ายบุคคลตรงกัน 100%</p>
               </div>
             </div>
-            <div class="case-evidence">
-<div class="update-row">
-<span class="update-chip">30 Nov 2026</span>
-<span class="update-chip">24 people on the board</span>
-</div>
-<p class="en">The leave home that night showed the day's attendance, the office map, and the balance bars, with vacation mode on the card. The attendance board read 24 employees, 2 present, 22 absent, 0 late. Names and email addresses are not in the picture.</p>
-<p class="th">หน้าลางานคืนนั้นแสดงการเข้างานของวัน แผนที่ออฟฟิศ และแถบวันลาคงเหลือ พร้อมโหมดลาพักร้อนบนการ์ด กระดานเข้างานอ่านได้ 24 คน, มา 2, ขาด 22, สาย 0 ชื่อและอีเมลไม่ได้อยู่ในภาพ</p>
-<p class="en">November leave work also resolves a Thai address on work-from-home check-in, and the mascot changes with the leave type.</p>
-<p class="th">งานลาระหว่างเดือนพฤศจิกายนยังแปลงที่อยู่ภาษาไทยตอนเช็คอินงานที่บ้าน และมาสคอตเปลี่ยนตามประเภทการลา</p>
-<div class="shot-rail">
-<button class="shot-frame cert-card" data-cert="assets/story/leave-dashboard.webp" data-issuer="leave.growfox.co · 30 Nov 2026" data-title="Leave.Growfox home" type="button">
-
-<img alt="Leave home with today's attendance and leave balances" decoding="async" height="646" loading="lazy" src="assets/story/leave-dashboard.webp" width="1272"/>
-<span class="en">Leave home. One person's day, balances beside it.</span>
-<span class="th">หน้าลา วันของคนหนึ่ง และวันลาคงเหลืออยู่ข้างกัน</span>
-</button>
-<button class="shot-frame cert-card" data-cert="assets/story/leave-attendance.webp" data-issuer="Staff rows cropped out" data-title="Leave attendance summary" type="button">
-
-<img alt="Attendance summary cards for 24 employees on 30 November 2026" decoding="async" height="414" loading="lazy" src="assets/story/leave-attendance.webp" width="1272"/>
-<span class="en">Attendance summary. The name rows are cropped out.</span>
-<span class="th">สรุปเข้างาน ตัดแถวชื่อออกแล้ว</span>
-</button>
-</div>
-</div>
-<div class="sys-footer">
+            <div class="sys-footer">
               <div class="stack-row">
                 <span class="stack-pill">Django 5.2</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">Door Fingerprint API</span><span class="stack-pill">HTML5 GPS Geolocation</span><span class="stack-pill">ClickUp API &amp; Webhooks</span><span class="stack-pill">Google Contacts OAuth</span><span class="stack-pill">Make.com</span><span class="stack-pill">Slack Data Migration</span>
               </div>
@@ -1823,7 +1797,7 @@
           </article>
 
           <!-- System 05: Technical AI SEO Engine & 13-Site WP Network -->
-          <article class="sys-card glow-card reveal">
+          <article data-entry id="case-search" class="sys-card glow-card reveal">
             <div class="sys-header">
               <div class="sys-title-wrap">
                 <span class="sys-num">SYS 05</span>
@@ -1880,7 +1854,7 @@
 
         <!-- 6 Secondary Production Microservices & Campaign Systems -->
         <div class="sub-systems-grid">
-          <div class="sub-card glow-card reveal">
+          <div data-entry id="case-thaiwatsadu" class="sub-card glow-card reveal">
             <div>
               <h4><i class="fa-solid fa-bullhorn"></i> SYS 06 · Thai Watsadu Share Campaign</h4>
               <p class="en">Full-stack employee advocacy platform (<strong>Django + Next.js on Railway</strong>) built for Thai Watsadu. Features Facebook OAuth login, automated <strong>Apify post-share verification</strong>, and real-time branch leaderboards tracking employee participation nationwide.</p>
@@ -1889,7 +1863,7 @@
             <div class="stack-row"><span class="stack-pill">Django</span><span class="stack-pill">Next.js</span><span class="stack-pill">Facebook OAuth</span><span class="stack-pill">Apify</span></div>
           </div>
 
-          <div class="sub-card glow-card reveal">
+          <div data-entry id="case-arena" class="sub-card glow-card reveal">
             <div>
               <h4><i class="fa-solid fa-dice"></i> SYS 07 · Battle Arena &amp; Gacha Card Shop</h4>
               <p class="en">12-month internal gamification platform for 3 teams. Converts daily <strong>GA4 traffic</strong> (<code>Sessions + Registrations × 5</code>) &amp; Bitly UTM links into points to pull Silver/Gold Gacha packs (<code>SALT</code>, <code>KICK</code>, <code>POINTS</code>, Steal/Defend cards) and join weekly Socket.io boss raids.</p>
@@ -1898,7 +1872,7 @@
             <div class="stack-row"><span class="stack-pill">GA4 Data API</span><span class="stack-pill">Bitly API</span><span class="stack-pill">Socket.io</span><span class="stack-pill">Gacha Mechanics</span></div>
           </div>
 
-          <div class="sub-card glow-card reveal">
+          <div data-entry id="case-workspace" class="sub-card glow-card reveal">
             <div>
               <h4><i class="fa-solid fa-server"></i> SYS 08 · Google Workspace MCP Server</h4>
               <p class="en">Custom <strong>Node.js Model Context Protocol (MCP) server</strong> wrapping Google Workspace Admin SDK via Domain-wide Delegation &amp; Service Accounts. Auto-syncs Directory users into HR records and lets AI agents (<code>Claude</code>, <code>Kiro</code>, <code>Cursor</code>) manage HR tasks via natural language.</p>
@@ -1907,7 +1881,7 @@
             <div class="stack-row"><span class="stack-pill">Node.js MCP</span><span class="stack-pill">Admin SDK</span><span class="stack-pill">Domain-Wide Delegation</span></div>
           </div>
 
-          <div class="sub-card glow-card reveal">
+          <div data-entry id="case-ghbank" class="sub-card glow-card reveal">
             <div>
               <h4><i class="fa-solid fa-coins"></i> SYS 09 · GH Bank Game &amp; Looker Suite</h4>
               <p class="en">Internal campaign microsite where staff play a mini-game with <strong>GH Bank affiliate links</strong>—exporting GA4 Acquisition/Event counts to Google Sheets and syncing back automatically with full GTM validation—plus reusable multi-brand <strong>Looker Studio &amp; Power BI dashboards</strong> for clients.</p>
@@ -1916,7 +1890,7 @@
             <div class="stack-row"><span class="stack-pill">GTM &amp; GA4</span><span class="stack-pill">Looker Studio</span><span class="stack-pill">Power BI</span><span class="stack-pill">Sheets API</span></div>
           </div>
 
-          <div class="sub-card glow-card reveal">
+          <div data-entry id="case-webhooks" class="sub-card glow-card reveal">
             <div>
               <h4><i class="fa-solid fa-plug"></i> SYS 10 · ClickUp Webhooks &amp; Apps Script</h4>
               <p class="en">Event-driven webhook bridge handling <code>taskCreated/Updated/StatusUpdated/Deleted</code> with <strong>HMAC signature verification</strong>, plus custom <strong>Google Apps Script (<code>.gs</code>)</strong> automations syncing ClickUp tasks and Ads Manager metrics into Google Sheets without manual copy-paste.</p>
@@ -1925,7 +1899,7 @@
             <div class="stack-row"><span class="stack-pill">ClickUp Webhooks</span><span class="stack-pill">HMAC Verification</span><span class="stack-pill">Apps Script (.gs)</span></div>
           </div>
 
-          <div class="sub-card glow-card reveal">
+          <div data-entry id="case-media" class="sub-card glow-card reveal">
             <div>
               <h4><i class="fa-solid fa-video"></i> SYS 11 · Media Downloader &amp; My Office AI</h4>
               <p class="en">Zero-licensing-cost internal web downloader built with <strong><code>yt-dlp</code> + FFmpeg</strong> for the Production team (1080p video / 320kbps audio across FB, TikTok, YouTube &amp; IG), alongside <strong>My Office</strong>, a live visual status board tracking autonomous AI agent workflows.</p>
@@ -1940,6 +1914,13 @@
     <!-- 02 / ENGINEERING CHALLENGES & DECISIONS -->
     <section id="engineering">
       <div class="container">
+        <div class="folio-heading"><a href="#directory">← <span class="en">Work index</span><span class="th">ดัชนีผลงาน</span></a><h2><span class="en">Engineering decisions</span><span class="th">เบื้องหลังการแก้ปัญหา</span></h2><p><span class="en">Four decisions, from unreliable data to the cost of running AI.</span><span class="th">สี่เคสที่เล่าตั้งแต่ปัญหาคุณภาพข้อมูลจนถึงค่าใช้จ่าย AI</span></p></div><nav class="case-list" aria-label="Engineering decisions">
+          <a href="#case-data-ingestion"><span><strong>Mustherd</strong><small><span class="en">Working within social API limits</span><span class="th">ออกแบบการดึงข้อมูลภายใต้ข้อจำกัดของ API</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-brand-affinity"><span><strong>Brand affinity</strong><small><span class="en">Distinguishing Urban Revivo from Vivo</span><span class="th">แยกชื่อ Urban Revivo ออกจาก Vivo ให้แม่นยำ</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-lead-handoff"><span><strong>CRM → ClickUp</strong><small><span class="en">Keeping lead ownership in sync</span><span class="th">ซิงก์ผู้รับผิดชอบลีดระหว่างสองระบบ</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#studio-case-finops"><span><strong>Cloud FinOps</strong><small><span class="en">How Gemini billing fell by 73%</span><span class="th">ลดบิล Gemini ลง 73% ได้อย่างไร</span></small></span><b aria-hidden="true"></b></a>
+        </nav>
+
         <div class="section-header reveal">
           <div>
             <span class="section-label"><i class="fa-solid fa-code-branch"></i> 02 / Engineering Decisions &amp; Case Studies</span>
@@ -1955,7 +1936,7 @@
         </div>
 
         <div class="case-grid">
-          <div class="case-card glow-card reveal">
+          <div data-entry id="case-data-ingestion" class="case-card glow-card reveal">
             <span class="case-tag">CASE 01 · MUSTHERD DATA INGESTION</span>
             <h3 class="en">Meta Graph API 100-Post Limit &amp; Multi-Lane Fallback</h3>
             <h3 class="th">แก้ข้อจำกัด Meta Graph API ดึงได้ 100 โพสต์ &amp; ระบบสลับช่องทางสำรองอัตโนมัติ</h3>
@@ -1983,7 +1964,7 @@
             </div>
           </div>
 
-          <div class="case-card glow-card reveal">
+          <div data-entry id="case-brand-affinity" class="case-card glow-card reveal">
             <span class="case-tag">CASE 02 · DATA QUALITY &amp; AI GUARDRAILS</span>
             <h3 class="en">Brand Affinity Disambiguation (Urban Revivo vs. Vivo)</h3>
             <h3 class="th">แก้ปัญหา AI จำแนกชื่อแบรนด์สับสน (กรณีศึกษา Urban Revivo กับสมาร์ตโฟน Vivo)</h3>
@@ -2011,7 +1992,7 @@
             </div>
           </div>
 
-          <div class="case-card glow-card reveal">
+          <div data-entry id="case-lead-handoff" class="case-card glow-card reveal">
             <span class="case-tag">CASE 03 · WORKFLOW ARCHITECTURE</span>
             <h3 class="en">DenCRM Leads Mirrored as ClickUp Tasks</h3>
             <h3 class="th">สะท้อน Lead จาก DenCRM เป็น ClickUp Task ให้ทีมรับงานเดียวกัน</h3>
@@ -2039,7 +2020,7 @@
             </div>
           </div>
 
-          <div class="case-card glow-card reveal" id="studio-case-finops">
+          <div data-entry class="case-card glow-card reveal" id="studio-case-finops">
             <span class="case-tag">CASE 04 · METRIC ACCURACY &amp; CLOUD FINOPS</span>
             <h3 class="en">Cross-Platform ER Normalization &amp; −73% Gemini Token FinOps</h3>
             <h3 class="th">การปรับมาตรฐานสูตรคำนวณ ER ข้ามแพลตฟอร์ม &amp; การลดต้นทุน AI ลง 73%</h3>
@@ -2073,6 +2054,16 @@
     <!-- 03 / PERSONAL ENGINEERING, HACKATHONS & RESEARCH -->
     <section id="projects">
       <div class="container">
+        <div class="folio-heading"><a href="#directory">← <span class="en">Work index</span><span class="th">ดัชนีผลงาน</span></a><h2><span class="en">Independent projects</span><span class="th">โปรเจกต์ส่วนตัว</span></h2><p><span class="en">Search tools, computer vision, research and browser games.</span><span class="th">งานค้นหา คอมพิวเตอร์วิทัศน์ งานวิจัย และเกมที่ผมทำเอง</span></p></div><nav class="case-list" aria-label="Independent projects">
+          <a href="#case-snooplens"><img loading="lazy" alt="" src="assets/story/snooplens-search.webp"><span><strong>SnoopLens</strong><small><span class="en">Thai question search across four platforms</span><span class="th">ค้นหาคำถามภาษาไทยจากสี่แพลตฟอร์ม</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-ootd"><span><strong>OOTDwithU</strong><small><span class="en">Virtual try-on at a hackathon</span><span class="th">สตูดิโอลองชุดเสมือนในงานแฮกกาธอน</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-coins"><img loading="lazy" alt="" src="assets/projects/thai-coin-counter.webp"><span><strong>Thai Coin Counter</strong><small><span class="en">Counting baht and satang with computer vision</span><span class="th">ตรวจจับและนับเหรียญบาทและสตางค์จากภาพ</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-nexus"><span><strong>NexusNote</strong><small><span class="en">Private document search with citations</span><span class="th">ค้นเอกสารส่วนตัวพร้อมอ้างอิงแหล่งที่มา</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-cloudbar"><span><strong>Cloudbar &amp; healthcare research</strong><small><span class="en">Realtime rooms and patient-triage research</span><span class="th">ห้องเรียลไทม์และงานวิจัยแชตบอตคัดกรองผู้ป่วย</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-smart-tv"><span><strong>Smart TV Dashboard</strong><small><span class="en">A home screen for a television browser</span><span class="th">หน้าหลักสำหรับเบราว์เซอร์บนทีวี</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-aquaworld"><span><strong>Aquaworld</strong><small><span class="en">A browser fishing game</span><span class="th">เกมตกปลาบนเว็บ</span></small></span><b aria-hidden="true"></b></a>
+        </nav>
+
         <div class="section-header reveal">
           <div>
             <span class="section-label"><i class="fa-solid fa-terminal"></i> 03 / Personal Engineering, Hackathons &amp; Research</span>
@@ -2089,7 +2080,7 @@
 
         <div class="projects-grid">
           <!-- 1. SnoopLens Flagship Card (#1 Google SEO + Cited in Google AI Overview) -->
-          <div id="case-snooplens" class="project-card flagship glow-card reveal">
+          <div data-entry id="case-snooplens" class="project-card flagship glow-card reveal">
             <div>
               <div class="sys-badges" style="margin-bottom:10px;">
                 <span class="sys-badge highlight"><i class="fa-solid fa-trophy"></i> #1 Google Organic Rank</span>
@@ -2121,12 +2112,12 @@
 <p class="en">The 15 Nov build adds a pulse page with four boards, single-stock quotes, and live fuel prices from OR and Bangchak.</p>
 <p class="th">งานวันที่ 15 พ.ย. เพิ่มหน้า pulse สี่บอร์ด, ราคาหุ้นรายตัว, และราคาน้ำมันสดจาก OR กับบางจาก</p>
 <div class="shot-rail">
-<button class="shot-frame cert-card" data-cert="assets/story/snooplens-search.webp" data-issuer="snooplens.com · query การเงิน" data-title="SnoopLens live search" type="button">
+<a class="shot-frame cert-card" data-cert="assets/story/snooplens-search.webp" data-issuer="snooplens.com · query การเงิน" data-title="SnoopLens live search" href="assets/story/snooplens-search.webp">
 
 <img alt="SnoopLens search results comparing Gemini, ChatGPT, and Perplexity" decoding="async" height="646" loading="lazy" src="assets/story/snooplens-search.webp" width="1272"/>
 <span class="en">Live search. Three answer engines on one query.</span>
 <span class="th">ค้นหาจริง สามเครื่องตอบในคำถามเดียว</span>
-</button>
+</a>
 </div>
 </div>
 <div class="stack-row" style="margin-bottom:14px;">
@@ -2134,16 +2125,16 @@
               </div>
               <div class="proof-actions">
                 <a class="btn primary" href="https://snooplens.com" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span class="en">Visit snooplens.com</span><span class="th">เข้าชมเว็บ snooplens.com</span></a>
-                <button class="btn cert-card" type="button" style="padding:9px 14px;flex-direction:row;" data-cert="assets/certs/snooplens-ai-overview.webp" data-title="SnoopLens (snooplens.com) — #1 Google Organic Rank & Cited in Google AI Overview" data-issuer="Verified Google Search Result · Query: ai search ใครถามเหมือนคุณ">
+                <a class="btn cert-card" style="padding:9px 14px;flex-direction:row;" data-cert="assets/certs/snooplens-ai-overview.webp" data-title="SnoopLens (snooplens.com) — #1 Google Organic Rank & Cited in Google AI Overview" data-issuer="Verified Google Search Result · Query: ai search ใครถามเหมือนคุณ" href="assets/certs/snooplens-ai-overview.webp">
                   <i class="fa-solid fa-magnifying-glass-plus" style="color:var(--mint);"></i>
                   <span class="en">View Full Google Search Proof</span>
                   <span class="th">คลิกดูภาพหลักฐาน Google อันดับ 1 &amp; AI Overview</span>
-                </button>
-                <button class="btn cert-card" type="button" style="padding:9px 14px;flex-direction:row;" data-cert="assets/certs/snooplens-platform.webp" data-title="SnoopLens (snooplens.com) — Live Platform Interface" data-issuer="Thai Question Radar & AI Visibility Platform">
+                </a>
+                <a class="btn cert-card" style="padding:9px 14px;flex-direction:row;" data-cert="assets/certs/snooplens-platform.webp" data-title="SnoopLens (snooplens.com) — Live Platform Interface" data-issuer="Thai Question Radar & AI Visibility Platform" href="assets/certs/snooplens-platform.webp">
                   <i class="fa-solid fa-desktop" style="color:var(--cyan);"></i>
                   <span class="en">View Platform UI</span>
                   <span class="th">ดูหน้าเว็บ SnoopLens</span>
-                </button>
+                </a>
               </div>
             </div>
 
@@ -2183,7 +2174,7 @@
           </div>
 
           <!-- 2. OOTDwithU -->
-          <div class="project-card glow-card reveal">
+          <div data-entry id="case-ootd" class="project-card glow-card reveal">
             <div>
               <span class="sys-badge amber">Cursor Build Salaga Hackathon</span>
               <h3>OOTDwithU — AI Virtual Try-On &amp; Wardrobe Studio</h3>
@@ -2200,7 +2191,7 @@
           </div>
 
           <!-- 3. Thai Coin Counter (with Grokbot) -->
-          <div class="project-card glow-card reveal">
+          <div data-entry id="case-coins" class="project-card glow-card reveal">
             <div>
               <div class="sys-badges" style="margin-bottom:10px;">
                 <span class="sys-badge highlight">Computer Vision · Local-First</span>
@@ -2214,11 +2205,11 @@
                 ระบบ <strong>สแกนและนับเหรียญบาทไทย</strong> แบบโอเพนซอร์ส แยกชนิดเหรียญหมุนเวียน (25&nbsp;สต. · 50&nbsp;สต. · 1 / 2 / 5 / 10&nbsp;บาท) จากรูปถาดหรือกล้องสด ใช้ตัวตรวจจับ <strong>NumPy / Pillow + OpenCV Hough</strong> ร่วมกับสีและเส้นผ่านศูนย์กลาง มีเส้นทางเทรน <strong>YOLO11</strong> คำนวณค่าธรรมเนียมตู้ Coin Dragon แบบ satang-exact และ <strong>เทียบน้ำหนักตาชั่ง</strong> กับสเปกกรมธนารักษ์ รันบนเครื่องเองทั้งหมด (เว็บโลคอล + HTTPS สำหรับมือถือ) — ไม่ส่งรูปออกเน็ต ผ่านทดสอบ <strong>pytest 33/33</strong>
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-                <button class="btn cert-card" type="button" style="padding:9px 14px;flex-direction:row;" data-cert="assets/projects/thai-coin-counter.webp" data-title="Thai Coin Counter — Live Webcam Count UI" data-issuer="Local-first CV · NumPy / OpenCV / YOLO11 · Built with Grokbot">
+                <a class="btn cert-card" style="padding:9px 14px;flex-direction:row;" data-cert="assets/projects/thai-coin-counter.webp" data-title="Thai Coin Counter — Live Webcam Count UI" data-issuer="Local-first CV · NumPy / OpenCV / YOLO11 · Built with Grokbot" href="assets/projects/thai-coin-counter.webp">
                   <i class="fa-solid fa-camera"></i>
                   <span class="en">View live UI</span>
                   <span class="th">ดูหน้าจอนับเหรียญสด</span>
-                </button>
+                </a>
               </div>
             </div>
             <div class="stack-row">
@@ -2227,7 +2218,7 @@
           </div>
 
           <!-- 4. NexusNote -->
-          <div class="project-card glow-card reveal">
+          <div data-entry id="case-nexus" class="project-card glow-card reveal">
             <div>
               <span class="sys-badge">Vertex AI · SQLite · Grounded RAG</span>
               <h3>NexusNote — Multi-Document RAG Knowledge Base</h3>
@@ -2244,7 +2235,7 @@
           </div>
 
           <!-- 7. Cloudbar & Healthcare Chatbot (Thailand Research Expo 2024) -->
-          <div class="project-card glow-card reveal">
+          <div data-entry id="case-cloudbar" class="project-card glow-card reveal">
             <div>
               <span class="sys-badge">Socket.io · Thailand Research Expo 2024</span>
               <h3>Cloudbar Realtime Platform &amp; Hospital AI Chatbot</h3>
@@ -2259,7 +2250,7 @@
               <span class="stack-pill">Next.js 16</span><span class="stack-pill">Socket.io</span><span class="stack-pill">Prisma</span><span class="stack-pill">Chatbot Architecture</span><span class="stack-pill">Figma UX/UI</span>
             </div>
           </div>
-<div class="project-card glow-card reveal">
+<div data-entry id="case-smart-tv" class="project-card glow-card reveal">
 <div>
 <span class="sys-badge">Local TV browser · 28 Oct 2026</span>
 <h3>Smart TV Dashboard</h3>
@@ -2270,7 +2261,7 @@
 <span class="stack-pill">Single HTML page</span><span class="stack-pill">TV browser</span>
 </div>
 </div>
-<div class="project-card glow-card reveal">
+<div data-entry id="case-aquaworld" class="project-card glow-card reveal">
 <div>
 <span class="sys-badge">Browser game · Jun 2026</span>
 <h3>Aquaworld</h3>
@@ -2288,12 +2279,18 @@
     <!-- Client work, after the main systems and personal projects -->
     <section id="tigermala" aria-label="Tiger MALA">
       <div class="container">
+        <div class="folio-heading"><a href="#directory">← <span class="en">Work index</span><span class="th">ดัชนีผลงาน</span></a><h2><span class="en">Client work</span><span class="th">งานลูกค้า</span></h2><p><span class="en">Inside Tiger MALA, from the restaurant floor to its LINE assistant.</span><span class="th">เบื้องหลังร้าน Tiger MALA ตั้งแต่ระบบพนักงานไปจนถึงผู้ช่วยบน LINE</span></p></div><nav class="case-list" aria-label="Client work">
+          <a href="#case-tiger-floor"><img loading="lazy" alt="" src="assets/story/tigermala-entry.webp"><span><strong>Tiger MALA</strong><small><span class="en">Staff app, bookings &amp; checkout</span><span class="th">แอปพนักงาน การจอง และเช็กเอาต์</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-tiger-film"><img loading="lazy" alt="" src="assets/projects/tiger-mala-dishes.jpg"><span><strong>Tiger MALA × TikTok</strong><small><span class="en">Food film &amp; brand voice</span><span class="th">คลิปเมนูและเสียงพากย์ของแบรนด์</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#case-tiger-line"><img loading="lazy" alt="" src="assets/projects/tiger-mala-line-faq.png"><span><strong>Tiger MALA × LINE</strong><small><span class="en">Try the trilingual restaurant assistant</span><span class="th">ลองคุยกับผู้ช่วยร้านอาหารสามภาษา</span></small></span><b aria-hidden="true"></b></a>
+        </nav>
+
         <div class="tm">
           <div class="tm-kicker">LIVE CLIENT · TIKTOK @tigermala168 · LINE @tigermala</div>
-          <h2>Tiger MALA, the clip and the bot that answers it.</h2>
+          <h2><span class="en">Tiger MALA</span><span class="th">Tiger MALA</span></h2>
           <p class="tm-lead en">Two live surfaces for one restaurant. Grokbot directs the TikTok voiceover through ElevenLabs, and the LINE Official Account answers in Thai, English, and Chinese from the menu, hours, phones, and five branches.</p>
           <p class="tm-lead th">สองหน้าจอที่ร้านใช้จริง เสียงในคลิป TikTok สั่งผ่าน Grokbot แล้วพากย์ด้วย ElevenLabs และไลน์ทางการตอบไทย อังกฤษ จีนจากเมนู เวลาเปิด เบอร์โทร และ 5 สาขา</p>
-          <div class="case-evidence">
+<article data-entry id="case-tiger-floor" class="client-chapter"><h3><span class="en">Behind the counter</span><span class="th">ระบบหลังเคาน์เตอร์</span></h3><div class="case-evidence">
 <div class="update-row">
 <span class="update-chip">ใหม่ · แอปพนักงานหน้าร้าน</span>
 </div>
@@ -2302,99 +2299,87 @@
 <p class="en">A separate HR app in the same repo was updated 27–29 Nov 2026. It covers Timemark check-in, mileage, leave, and payroll by department. That screen is not in the gallery.</p>
 <p class="th">แอป HR อีกตัวในรีโปเดียวกันอัปเดตวันที่ 27–29 พ.ย. 2026 ครอบคลุมเช็คอิน Timemark, ระยะทาง, การลา, และเงินเดือนแยกแผนก หน้าจอนั้นไม่ได้อยู่ในแกลเลอรี</p>
 <div class="shot-rail">
-<button class="shot-frame cert-card" data-cert="assets/story/tigermala-entry.webp" data-issuer="LINE login and installable staff app" data-title="Tiger MALA staff entry" type="button">
-
+<a class="shot-frame cert-card" data-cert="assets/story/tigermala-entry.webp" data-issuer="LINE login and installable staff app" data-title="Tiger MALA staff entry" href="assets/story/tigermala-entry.webp">
 <img alt="Tiger MALA staff entry with LINE login and an install button" decoding="async" height="646" loading="lazy" src="assets/story/tigermala-entry.webp" width="1272"/>
 <span class="en">Staff entry. LINE login, and a button to install the floor app.</span>
 <span class="th">ทางเข้าพนักงาน ล็อกอินด้วย LINE และปุ่มติดตั้งแอป</span>
-</button>
-<button class="shot-frame cert-card" data-cert="assets/story/tigermala-rooms.webp" data-issuer="Pak Kret, RCA, and Bowin · 29 Nov 2026" data-title="Tiger MALA staff floor — room board" type="button">
-
+</a>
+<a class="shot-frame cert-card" data-cert="assets/story/tigermala-rooms.webp" data-issuer="Pak Kret, RCA, and Bowin · 29 Nov 2026" data-title="Tiger MALA staff floor — room board" href="assets/story/tigermala-rooms.webp">
 <img alt="Tiger MALA room board with empty VIP rooms at Pak Kret, RCA, and Bowin" decoding="async" height="646" loading="lazy" src="assets/story/tigermala-rooms.webp" width="1272"/>
 <span class="en">Room board. Empty VIP rooms across three branches.</span>
 <span class="th">ภาพรวมห้อง ห้อง VIP ว่างทั้งสามสาขา</span>
-</button>
-<button class="shot-frame cert-card" data-cert="assets/story/tigermala-queue.webp" data-issuer="Guest names and phones redacted" data-title="Tiger MALA staff floor — booking and deposit queue" type="button">
-
+</a>
+<a class="shot-frame cert-card" data-cert="assets/story/tigermala-queue.webp" data-issuer="Guest names and phones redacted" data-title="Tiger MALA staff floor — booking and deposit queue" href="assets/story/tigermala-queue.webp">
 <img alt="Booking and deposit queue with guest details hidden" decoding="async" height="646" loading="lazy" src="assets/story/tigermala-queue.webp" width="1272"/>
 <span class="en">Booking queue. Four parties waiting to check out. Names and phones are hidden.</span>
 <span class="th">คิวจอง มี 4 คิวรอเช็คเอาต์ ชื่อและเบอร์ถูกปิดไว้</span>
-</button>
-<button class="shot-frame cert-card" data-cert="assets/story/tigermala-checkout.webp" data-issuer="Empty state · 29 Nov 2026" data-title="Tiger MALA staff floor — checkout and room reset" type="button">
-
+</a>
+<a class="shot-frame cert-card" data-cert="assets/story/tigermala-checkout.webp" data-issuer="Empty state · 29 Nov 2026" data-title="Tiger MALA staff floor — checkout and room reset" href="assets/story/tigermala-checkout.webp">
 <img alt="Checkout and room reset screen with no rooms waiting" decoding="async" height="646" loading="lazy" src="assets/story/tigermala-checkout.webp" width="1272"/>
 <span class="en">Checkout and reset. Nothing waiting on this date.</span>
 <span class="th">เช็คเอาต์และรีเซ็ตห้อง วันนี้ไม่มีห้องที่ต้องปิด</span>
-</button>
-<button class="shot-frame cert-card" data-cert="assets/story/tigermala-hours.webp" data-issuer="Pak Kret, RCA, Bowin" data-title="Tiger MALA staff floor — branch hours" type="button">
-
+</a>
+<a class="shot-frame cert-card" data-cert="assets/story/tigermala-hours.webp" data-issuer="Pak Kret, RCA, Bowin" data-title="Tiger MALA staff floor — branch hours" href="assets/story/tigermala-hours.webp">
 <img alt="Branch hour settings for Pak Kret, RCA, and Bowin" decoding="async" height="646" loading="lazy" src="assets/story/tigermala-hours.webp" width="1272"/>
 <span class="en">Hours. Pak Kret 17:00–03:00, RCA 17:00–04:00, Bowin 17:00–02:00.</span>
 <span class="th">เวลาเปิด ปากเกร็ด 17:00–03:00, RCA 17:00–04:00, บ่อวิน 17:00–02:00</span>
-</button>
+</a>
+</div>
+</div></article>
+<article data-entry id="case-tiger-film" class="client-chapter"><h3><span class="en">From kitchen to TikTok</span><span class="th">จากครัวสู่คลิป TikTok</span></h3><article>
+<h3>เสียงในคลิป</h3>
+<p>พากย์ด้วย ElevenLabs ตามที่สั่งผ่าน Grokbot ให้เป็นเสียงของแบรนด์เอง ขึ้นในคลิปเป็น original sound TIGER MALA <a href="https://www.tiktok.com/@tigermala168/video/7697682789763697941" rel="noopener" target="_blank">เปิดคลิปบน TikTok</a></p>
+</article><div class="tm-shots">
+<figure class="tm-shot">
+<a class="client-image" data-cert="assets/projects/tiger-mala-dishes.jpg" href="assets/projects/tiger-mala-dishes.jpg"><img alt="Tiger MALA TikTok showing mala dishes, peanuts, and the line ไม่ร้อนๆ หอมพริก เผ็ดชา ฟินสุดๆ" height="540" src="assets/projects/tiger-mala-dishes.jpg" width="960"/></a>
+<figcaption>คลิปเมนูจริงบน @tigermala168 · original sound TIGER MALA</figcaption>
+</figure>
+<figure class="tm-shot">
+<a class="client-image" data-cert="assets/projects/tiger-mala-branches.jpg" href="assets/projects/tiger-mala-branches.jpg"><img alt="Tiger MALA end card with LINE @tigermala, TikTok, Facebook, WeChat, and five branches" height="540" src="assets/projects/tiger-mala-branches.jpg" width="960"/></a>
+<figcaption>การ์ดท้ายคลิป: 5 สาขา และช่องทางติดต่อที่ใช้ตอบแชท</figcaption>
+</figure>
+</div></article>
+<article data-entry id="case-tiger-line" class="client-chapter"><h3><span class="en">Ask Tiger MALA</span><span class="th">ลองถาม Tiger MALA</span></h3><div class="tm-layout"><div class="tm-phone" data-tm-bot="">
+<div class="tm-phone-bar">
+<div>
+<strong>Tiger MALA</strong>
+<span>LINE bot · ไทย · EN · 中文</span>
+</div>
+<div aria-label="Bot language" class="tm-langs" role="group">
+<button aria-pressed="true" data-tm-lang="th" type="button">ไทย</button>
+<button aria-pressed="false" data-tm-lang="en" type="button">EN</button>
+<button aria-pressed="false" data-tm-lang="zh" type="button">中文</button>
 </div>
 </div>
-<div class="tm-layout">
-            <div class="tm-shots">
-              <figure class="tm-shot">
-                <img src="assets/projects/tiger-mala-dishes.jpg" alt="Tiger MALA TikTok showing mala dishes, peanuts, and the line ไม่ร้อนๆ หอมพริก เผ็ดชา ฟินสุดๆ" width="960" height="540">
-                <figcaption>คลิปเมนูจริงบน @tigermala168 · original sound TIGER MALA</figcaption>
-              </figure>
-              <figure class="tm-shot">
-                <img src="assets/projects/tiger-mala-branches.jpg" alt="Tiger MALA end card with LINE @tigermala, TikTok, Facebook, WeChat, and five branches" width="960" height="540">
-                <figcaption>การ์ดท้ายคลิป: 5 สาขา และช่องทางติดต่อที่ใช้ตอบแชท</figcaption>
-              </figure>
-            </div>
-            <div class="tm-phone" data-tm-bot>
-              <div class="tm-phone-bar">
-                <div>
-                  <strong>Tiger MALA</strong>
-                  <span>LINE bot · ไทย · EN · 中文</span>
-                </div>
-                <div class="tm-langs" role="group" aria-label="Bot language">
-                  <button type="button" data-tm-lang="th" aria-pressed="true">ไทย</button>
-                  <button type="button" data-tm-lang="en" aria-pressed="false">EN</button>
-                  <button type="button" data-tm-lang="zh" aria-pressed="false">中文</button>
-                </div>
-              </div>
-              <div class="tm-log" data-tm-log></div>
-              <div class="tm-chips">
-                <button type="button" data-tm-ask="menu">ราคา / เมนู</button>
-                <button type="button" data-tm-ask="order">วิธีสั่ง</button>
-                <button type="button" data-tm-ask="hours">เวลาเปิด</button>
-                <button type="button" data-tm-ask="delivery">เดลิเวอรี</button>
-                <button type="button" data-tm-ask="branches">สาขา</button>
-                <button type="button" data-tm-ask="contact">โทร</button>
-              </div>
-              <form class="tm-form" data-tm-form>
-                <input data-tm-input name="q" autocomplete="off" placeholder="พิมพ์ไทย อังกฤษ หรือจีน" aria-label="Message Tiger MALA bot">
-                <button class="tm-send" type="submit">ส่ง</button>
-              </form>
-            </div>
-          </div>
-          <div class="tm-reel">
-            <figure><img src="assets/projects/tiger-mala-line-faq.png" alt="LINE rich menu in Thai with FAQ topics for price, ordering, hours, and delivery" width="390" height="844"><figcaption>ถาม-ตอบ ภาษาไทย</figcaption></figure>
-            <figure><img src="assets/projects/tiger-mala-line-menu-en.png" alt="English topic list: prices, how to order, hours, delivery, takeaway, enquiries" width="390" height="844"><figcaption>FAQ ภาษาอังกฤษ</figcaption></figure>
-            <figure><img src="assets/projects/tiger-mala-line-zh.png" alt="Chinese reply for booking, parking, and payment with branch phones" width="390" height="844"><figcaption>订座 / 停车 / 付款</figcaption></figure>
-            <figure><img src="assets/projects/tiger-mala-line-dpu.png" alt="DPU branch card with hours 17:00 to 03:00, address, and phone" width="390" height="844"><figcaption>สาขา DPU</figcaption></figure>
-            <figure><img src="assets/projects/tiger-mala-line-phones.png" alt="Phone list for ordering and all five Tiger MALA branches" width="390" height="844"><figcaption>เบอร์ทุกสาขา</figcaption></figure>
-            <figure><img src="assets/projects/tiger-mala-line-prices.png" alt="English menu answer covering mala skewers, spice level, and price range" width="390" height="844"><figcaption>ราคา / เมนู</figcaption></figure>
-            <figure><img src="assets/projects/tiger-mala-line-canva.png" alt="Full Tiger MALA menu opened from the Canva link in the bot" width="390" height="844"><figcaption>เมนูเต็ม</figcaption></figure>
-          </div>
-          <div class="tm-meta">
-            <article>
-              <h3>เสียงในคลิป</h3>
-              <p>พากย์ด้วย ElevenLabs ตามที่สั่งผ่าน Grokbot ให้เป็นเสียงของแบรนด์เอง ขึ้นในคลิปเป็น original sound TIGER MALA <a href="https://www.tiktok.com/@tigermala168/video/7697682789763697941" target="_blank" rel="noopener">เปิดคลิปบน TikTok</a></p>
-            </article>
-            <article>
-              <h3>ไลน์บอทสามภาษา</h3>
-              <p>ริชเมนูมีเมนู เดลิเวอรี สาขา ถาม-ตอบ และติดต่อ สลับ ไทย / 中文 / EN ได้ในแชท ลองกดหัวข้อด้านบนได้เลย</p>
-            </article>
-            <article>
-              <h3>ข้อมูลที่บอทตอบ</h3>
-              <p>สั่งอาหาร 096-730-8865 · LINE @tigermala · WeChat tiger7586 · DPU เปิด 17:00–03:00 · เมนูเต็มบน Canva · หม่าล่าเสียบไม้เริ่มประมาณ 15 บาท</p>
-            </article>
-          </div>
+<div class="tm-log" data-tm-log=""></div>
+<div class="tm-chips">
+<button data-tm-ask="menu" type="button">ราคา / เมนู</button>
+<button data-tm-ask="order" type="button">วิธีสั่ง</button>
+<button data-tm-ask="hours" type="button">เวลาเปิด</button>
+<button data-tm-ask="delivery" type="button">เดลิเวอรี</button>
+<button data-tm-ask="branches" type="button">สาขา</button>
+<button data-tm-ask="contact" type="button">โทร</button>
+</div>
+<form class="tm-form" data-tm-form="">
+<input aria-label="Message Tiger MALA bot" autocomplete="off" data-tm-input="" name="q" placeholder="พิมพ์ไทย อังกฤษ หรือจีน"/>
+<button class="tm-send" type="submit">ส่ง</button>
+</form>
+</div><div><article>
+<h3>ไลน์บอทสามภาษา</h3>
+<p>ริชเมนูมีเมนู เดลิเวอรี สาขา ถาม-ตอบ และติดต่อ สลับ ไทย / 中文 / EN ได้ในแชท ลองกดหัวข้อด้านบนได้เลย</p>
+</article><article>
+<h3>ข้อมูลที่บอทตอบ</h3>
+<p>สั่งอาหาร 096-730-8865 · LINE @tigermala · WeChat tiger7586 · DPU เปิด 17:00–03:00 · เมนูเต็มบน Canva · หม่าล่าเสียบไม้เริ่มประมาณ 15 บาท</p>
+</article></div></div><div class="tm-reel">
+<figure><a class="client-image" data-cert="assets/projects/tiger-mala-line-faq.png" href="assets/projects/tiger-mala-line-faq.png"><img alt="LINE rich menu in Thai with FAQ topics for price, ordering, hours, and delivery" height="844" src="assets/projects/tiger-mala-line-faq.png" width="390"/></a><figcaption>ถาม-ตอบ ภาษาไทย</figcaption></figure>
+<figure><a class="client-image" data-cert="assets/projects/tiger-mala-line-menu-en.png" href="assets/projects/tiger-mala-line-menu-en.png"><img alt="English topic list: prices, how to order, hours, delivery, takeaway, enquiries" height="844" src="assets/projects/tiger-mala-line-menu-en.png" width="390"/></a><figcaption>FAQ ภาษาอังกฤษ</figcaption></figure>
+<figure><a class="client-image" data-cert="assets/projects/tiger-mala-line-zh.png" href="assets/projects/tiger-mala-line-zh.png"><img alt="Chinese reply for booking, parking, and payment with branch phones" height="844" src="assets/projects/tiger-mala-line-zh.png" width="390"/></a><figcaption>订座 / 停车 / 付款</figcaption></figure>
+<figure><a class="client-image" data-cert="assets/projects/tiger-mala-line-dpu.png" href="assets/projects/tiger-mala-line-dpu.png"><img alt="DPU branch card with hours 17:00 to 03:00, address, and phone" height="844" src="assets/projects/tiger-mala-line-dpu.png" width="390"/></a><figcaption>สาขา DPU</figcaption></figure>
+<figure><a class="client-image" data-cert="assets/projects/tiger-mala-line-phones.png" href="assets/projects/tiger-mala-line-phones.png"><img alt="Phone list for ordering and all five Tiger MALA branches" height="844" src="assets/projects/tiger-mala-line-phones.png" width="390"/></a><figcaption>เบอร์ทุกสาขา</figcaption></figure>
+<figure><a class="client-image" data-cert="assets/projects/tiger-mala-line-prices.png" href="assets/projects/tiger-mala-line-prices.png"><img alt="English menu answer covering mala skewers, spice level, and price range" height="844" src="assets/projects/tiger-mala-line-prices.png" width="390"/></a><figcaption>ราคา / เมนู</figcaption></figure>
+<figure><a class="client-image" data-cert="assets/projects/tiger-mala-line-canva.png" href="assets/projects/tiger-mala-line-canva.png"><img alt="Full Tiger MALA menu opened from the Canva link in the bot" height="844" src="assets/projects/tiger-mala-line-canva.png" width="390"/></a><figcaption>เมนูเต็ม</figcaption></figure>
+</div></article>
+
         </div>
       </div>
     </section>
@@ -2516,6 +2501,19 @@
 
     <section id="stack">
       <div class="container">
+        <div class="folio-heading"><a href="#directory">← <span class="en">Work index</span><span class="th">ดัชนีผลงาน</span></a><h2><span class="en">Toolbox</span><span class="th">เครื่องมือที่ใช้</span></h2><p><span class="en">The tools behind my work, grouped by what I use them for.</span><span class="th">เปิดดูเครื่องมือที่ผมเลือกใช้ตามลักษณะของงาน</span></p></div><nav class="case-list" aria-label="Toolbox">
+          <a href="#tools-web"><span><strong>Web engineering</strong><small><span class="en">Languages &amp; frameworks</span><span class="th">ภาษาและเฟรมเวิร์ก</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#tools-data"><span><strong>Data systems</strong><small><span class="en">Databases &amp; statistics</span><span class="th">ฐานข้อมูลและสถิติ</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#tools-workers"><span><strong>Data collection</strong><small><span class="en">Crawlers &amp; task queues</span><span class="th">ระบบดึงข้อมูลและคิวงาน</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#tools-ai"><span><strong>Applied AI</strong><small><span class="en">Vision, retrieval &amp; cloud costs</span><span class="th">ประมวลผลภาพ ค้นเอกสาร และต้นทุน</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#tools-analytics"><span><strong>Marketing analytics</strong><small><span class="en">Paid media, search &amp; BI</span><span class="th">สื่อโฆษณา การค้นหา และรายงาน</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#tools-operations"><span><strong>Business integrations</strong><small><span class="en">CRM, HR &amp; event-driven workflows</span><span class="th">CRM, HR และระบบอัตโนมัติ</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#tools-creative"><span><strong>Creative technology</strong><small><span class="en">3D, interaction &amp; motion</span><span class="th">สามมิติ อินเทอร์แอ็กชัน และโมชั่น</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#tools-workflow"><span><strong>Engineering workflow</strong><small><span class="en">AI assistants, testing &amp; delivery</span><span class="th">เครื่องมือ AI การทดสอบ และการส่งมอบ</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#tools-cloud"><span><strong>Infrastructure</strong><small><span class="en">Hosting, identity &amp; security</span><span class="th">โฮสติ้ง การยืนยันตัวตน และความปลอดภัย</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#tools-business"><span><strong>Client delivery</strong><small><span class="en">Business operations &amp; reporting</span><span class="th">งานปฏิบัติการและการนำเสนอผล</span></small></span><b aria-hidden="true"></b></a>
+        </nav>
+
         <div class="section-header reveal">
           <div>
             <span class="section-label"><i class="fa-solid fa-microchip"></i> 04 / Complete Technical &amp; Operational Stack (10 Domains · 140+ Skills)</span>
@@ -2532,7 +2530,7 @@
 
         <div class="stack-grid">
           <!-- Domain 1 -->
-          <div class="stack-box glow-card reveal">
+          <div data-entry id="tools-web" class="stack-box glow-card reveal">
             <div class="stack-box-head">
               <div class="stack-domain"><i class="fa-solid fa-code"></i> 1. Backend, Web Frameworks &amp; Languages</div>
               <span class="stack-count">14 Skills</span>
@@ -2543,7 +2541,7 @@
           </div>
 
           <!-- Domain 2 -->
-          <div class="stack-box glow-card reveal">
+          <div data-entry id="tools-data" class="stack-box glow-card reveal">
             <div class="stack-box-head">
               <div class="stack-domain"><i class="fa-solid fa-database"></i> 2. Databases, Data Science &amp; Statistical Modeling</div>
               <span class="stack-count">15 Skills</span>
@@ -2554,7 +2552,7 @@
           </div>
 
           <!-- Domain 3 -->
-          <div class="stack-box glow-card reveal">
+          <div data-entry id="tools-workers" class="stack-box glow-card reveal">
             <div class="stack-box-head">
               <div class="stack-domain"><i class="fa-solid fa-spider"></i> 3. Multi-Platform Scraping, Crawlers &amp; Task Queues</div>
               <span class="stack-count">17 Skills</span>
@@ -2565,7 +2563,7 @@
           </div>
 
           <!-- Domain 4 -->
-          <div class="stack-box glow-card reveal">
+          <div data-entry id="tools-ai" class="stack-box glow-card reveal">
             <div class="stack-box-head">
               <div class="stack-domain"><i class="fa-solid fa-brain"></i> 4. Applied AI, Computer Vision, RAG &amp; FinOps</div>
               <span class="stack-count">21 Skills</span>
@@ -2576,7 +2574,7 @@
           </div>
 
           <!-- Domain 5 -->
-          <div class="stack-box glow-card reveal">
+          <div data-entry id="tools-analytics" class="stack-box glow-card reveal">
             <div class="stack-box-head">
               <div class="stack-domain"><i class="fa-solid fa-chart-line"></i> 5. Paid Media APIs, Technical SEO/AIO &amp; BI Reporting</div>
               <span class="stack-count">16 Skills</span>
@@ -2587,7 +2585,7 @@
           </div>
 
           <!-- Domain 6 -->
-          <div class="stack-box glow-card reveal">
+          <div data-entry id="tools-operations" class="stack-box glow-card reveal">
             <div class="stack-box-head">
               <div class="stack-domain"><i class="fa-solid fa-envelope-circle-check"></i> 6. CRM, HR Tech &amp; Event-Driven Integrations</div>
               <span class="stack-count">15 Skills</span>
@@ -2598,7 +2596,7 @@
           </div>
 
           <!-- Domain 7 -->
-          <div class="stack-box glow-card reveal">
+          <div data-entry id="tools-creative" class="stack-box glow-card reveal">
             <div class="stack-box-head">
               <div class="stack-domain"><i class="fa-solid fa-cube"></i> 7. 3D WebGL, Interactive UI &amp; Creative Production</div>
               <span class="stack-count">16 Skills</span>
@@ -2609,7 +2607,7 @@
           </div>
 
           <!-- Domain 8 -->
-          <div class="stack-box glow-card reveal">
+          <div data-entry id="tools-workflow" class="stack-box glow-card reveal">
             <div class="stack-box-head">
               <div class="stack-domain"><i class="fa-solid fa-wand-magic-sparkles"></i> 8. AI-Native Dev Agents, IDEs &amp; Engineering Workflow</div>
               <span class="stack-count">16 Skills</span>
@@ -2620,7 +2618,7 @@
           </div>
 
           <!-- Domain 9 -->
-          <div class="stack-box glow-card reveal">
+          <div data-entry id="tools-cloud" class="stack-box glow-card reveal">
             <div class="stack-box-head">
               <div class="stack-domain"><i class="fa-solid fa-cloud-arrow-up"></i> 9. Cloud Infrastructure, Security &amp; DevOps</div>
               <span class="stack-count">12 Skills</span>
@@ -2631,7 +2629,7 @@
           </div>
 
           <!-- Domain 10 -->
-          <div class="stack-box glow-card reveal">
+          <div data-entry id="tools-business" class="stack-box glow-card reveal">
             <div class="stack-box-head">
               <div class="stack-domain"><i class="fa-solid fa-briefcase"></i> 10. Business Operations, Client Delivery &amp; Domain Scope</div>
               <span class="stack-count">11 Areas</span>
@@ -2647,6 +2645,11 @@
     <!-- 05 / CAREER JOURNEY & CLICKABLE CERTIFICATIONS -->
     <section id="journey" style="border-bottom: 0;">
       <div class="container">
+        <div class="folio-heading"><a href="#directory">← <span class="en">Work index</span><span class="th">ดัชนีผลงาน</span></a><h2><span class="en">Journey &amp; credentials</span><span class="th">เส้นทางและใบรับรอง</span></h2><p><span class="en">From frontline operations to systems engineering in Bangkok.</span><span class="th">จากงานหน้าร้าน สู่งานวิศวกรรมระบบในกรุงเทพฯ</span></p></div><nav class="case-list" aria-label="Journey & credentials">
+          <a href="#journey-timeline"><span><strong><span class="en">Career timeline</span><span class="th">เส้นทางการทำงาน</span></strong><small><span class="en">Five stages from frontline work to systems engineering</span><span class="th">ห้าช่วงจากงานภาคสนามสู่วิศวกรรมระบบ</span></small></span><b aria-hidden="true"></b></a>
+          <a href="#journey-credentials"><img loading="lazy" alt="" src="assets/certs/aip-ge.webp"><span><strong><span class="en">Certificates</span><span class="th">ใบรับรอง</span></strong><small><span class="en">Open all 13 featured certificates</span><span class="th">เปิดดูใบรับรองหลักทั้ง 13 ใบ</span></small></span><b aria-hidden="true"></b></a>
+        </nav>
+
         <div class="section-header reveal">
           <div>
             <span class="section-label"><i class="fa-solid fa-route"></i> 05 / Career Progression &amp; Verified Credentials</span>
@@ -2662,7 +2665,7 @@
         </div>
 
         <!-- Step-by-Step Progression (Steps 01 -> 05) -->
-        <div class="journey-grid">
+        <div id="journey-timeline" data-entry class="journey-grid">
           <!-- Step 01 -->
           <div class="step-card glow-card reveal">
             <div class="step-top">
@@ -2744,6 +2747,7 @@
           </div>
         </div>
 
+        <div id="journey-credentials" data-entry>
         <!-- Clickable Certificates Gallery -->
         <div class="section-header reveal" style="margin-bottom: 20px;">
           <div>
@@ -2754,7 +2758,7 @@
         </div>
 
         <div class="cert-grid">
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/aip-ge.webp" data-title="AiPASS · Gemini Enterprise Access Certificate" data-issuer="ONDE / TH Ai PASSPORT · 6 Nov 2026">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/aip-ge.webp" data-title="AiPASS · Gemini Enterprise Access Certificate" data-issuer="ONDE / TH Ai PASSPORT · 6 Nov 2026" href="assets/certs/aip-ge.webp">
             <div class="cert-thumb">
               <img src="assets/certs/aip-ge.webp" alt="AiPASS Gemini Enterprise Certificate" loading="lazy" width="480" height="339">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2763,9 +2767,9 @@
               <strong>AiPASS · Gemini Enterprise</strong>
               <span>ONDE · TH Ai PASSPORT · Nov 2026</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/datarockie-bootcamp.webp" data-title="Data Science Bootcamp #12" data-issuer="DataRockie · Feb 2026">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/datarockie-bootcamp.webp" data-title="Data Science Bootcamp #12" data-issuer="DataRockie · Feb 2026" href="assets/certs/datarockie-bootcamp.webp">
             <div class="cert-thumb">
               <img src="assets/certs/datarockie-bootcamp.webp" alt="Data Science Bootcamp Certificate" loading="lazy">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2774,9 +2778,9 @@
               <strong>Data Science Bootcamp #12</strong>
               <span>DataRockie · SQL, R, Python, ML</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/data-analyst.webp" data-title="Professional Data Analyst" data-issuer="Certified Data Analytics Program">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/data-analyst.webp" data-title="Professional Data Analyst" data-issuer="Certified Data Analytics Program" href="assets/certs/data-analyst.webp">
             <div class="cert-thumb">
               <img src="assets/certs/data-analyst.webp" alt="Professional Data Analyst Certificate" loading="lazy">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2785,9 +2789,9 @@
               <strong>Professional Data Analyst</strong>
               <span>Data Analysis &amp; Business Metrics</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/data-governance.webp" data-title="Introduction to Data Governance" data-issuer="TDGA (Thailand Digital Government Academy)">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/data-governance.webp" data-title="Introduction to Data Governance" data-issuer="TDGA (Thailand Digital Government Academy)" href="assets/certs/data-governance.webp">
             <div class="cert-thumb">
               <img src="assets/certs/data-governance.webp" alt="TDGA Data Governance Certificate" loading="lazy">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2796,9 +2800,9 @@
               <strong>Data Governance</strong>
               <span>TDGA · Data Quality &amp; Security</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/ai-ethics.webp" data-title="Artificial Intelligence Ethics" data-issuer="NSTDA (National Science and Technology Development Agency)">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/ai-ethics.webp" data-title="Artificial Intelligence Ethics" data-issuer="NSTDA (National Science and Technology Development Agency)" href="assets/certs/ai-ethics.webp">
             <div class="cert-thumb">
               <img src="assets/certs/ai-ethics.webp" alt="NSTDA AI Ethics Certificate" loading="lazy">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2807,9 +2811,9 @@
               <strong>AI Ethics &amp; Governance</strong>
               <span>NSTDA · Responsible AI Systems</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/powerbi.webp" data-title="Business Intelligence with Microsoft Power BI" data-issuer="Data Modeling & Executive Dashboards">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/powerbi.webp" data-title="Business Intelligence with Microsoft Power BI" data-issuer="Data Modeling & Executive Dashboards" href="assets/certs/powerbi.webp">
             <div class="cert-thumb">
               <img src="assets/certs/powerbi.webp" alt="Power BI Certificate" loading="lazy" width="480" height="360">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2818,9 +2822,9 @@
               <strong>Microsoft Power BI</strong>
               <span>BI Dashboards &amp; DAX Modeling</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/uxui-design.webp" data-title="UX/UI Design & Digital Product Prototyping" data-issuer="User-Centered Interface Architecture">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/uxui-design.webp" data-title="UX/UI Design & Digital Product Prototyping" data-issuer="User-Centered Interface Architecture" href="assets/certs/uxui-design.webp">
             <div class="cert-thumb">
               <img src="assets/certs/uxui-design.webp" alt="UX/UI Design Certificate" loading="lazy" width="480" height="360">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2829,9 +2833,9 @@
               <strong>UX/UI Product Design</strong>
               <span>Product Interface &amp; Wireframing</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/agile-scrum.webp" data-title="Agile Project Management & Scrum" data-issuer="Iterative Software Delivery">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/agile-scrum.webp" data-title="Agile Project Management & Scrum" data-issuer="Iterative Software Delivery" href="assets/certs/agile-scrum.webp">
             <div class="cert-thumb">
               <img src="assets/certs/agile-scrum.webp" alt="Agile Project Management Certificate" loading="lazy">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2840,9 +2844,9 @@
               <strong>Agile &amp; Scrum Management</strong>
               <span>Sprint Planning &amp; Delivery</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/software-testing.webp" data-title="Software Testing & Quality Assurance" data-issuer="Test Case Design & Verification">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/software-testing.webp" data-title="Software Testing & Quality Assurance" data-issuer="Test Case Design & Verification" href="assets/certs/software-testing.webp">
             <div class="cert-thumb">
               <img src="assets/certs/software-testing.webp" alt="Software Testing Certificate" loading="lazy">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2851,9 +2855,9 @@
               <strong>Software Testing (QA)</strong>
               <span>Test Cases &amp; Bug Verification</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/design-thinking.webp" data-title="Digital Transformation & Design Thinking" data-issuer="Human-Centered Problem Solving">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/design-thinking.webp" data-title="Digital Transformation & Design Thinking" data-issuer="Human-Centered Problem Solving" href="assets/certs/design-thinking.webp">
             <div class="cert-thumb">
               <img src="assets/certs/design-thinking.webp" alt="Design Thinking Certificate" loading="lazy">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2862,9 +2866,9 @@
               <strong>Design Thinking</strong>
               <span>Digital Transformation</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/microsoft-excel.webp" data-title="Advanced Microsoft Excel for Data Analysis" data-issuer="Spreadsheet Modeling & Formulas">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/microsoft-excel.webp" data-title="Advanced Microsoft Excel for Data Analysis" data-issuer="Spreadsheet Modeling & Formulas" href="assets/certs/microsoft-excel.webp">
             <div class="cert-thumb">
               <img src="assets/certs/microsoft-excel.webp" alt="Microsoft Excel Certificate" loading="lazy">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2873,9 +2877,9 @@
               <strong>Advanced Microsoft Excel</strong>
               <span>Data Reporting &amp; Pivot Models</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/digital-literacy.webp" data-title="Digital Literacy & Digital Technology" data-issuer="TDGA (Thailand Digital Government Academy)">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/digital-literacy.webp" data-title="Digital Literacy & Digital Technology" data-issuer="TDGA (Thailand Digital Government Academy)" href="assets/certs/digital-literacy.webp">
             <div class="cert-thumb">
               <img src="assets/certs/digital-literacy.webp" alt="Digital Literacy Certificate" loading="lazy">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2884,9 +2888,9 @@
               <strong>TDGA Digital Literacy</strong>
               <span>Digital Workplace Standards</span>
             </div>
-          </button>
+          </a>
 
-          <button class="cert-card glow-card reveal" type="button" data-cert="assets/certs/tiktok-pro.webp" data-title="TikTok Professional Marketing & Content" data-issuer="Short-Form Video & Algorithm Strategy">
+          <a class="cert-card glow-card reveal" data-cert="assets/certs/tiktok-pro.webp" data-title="TikTok Professional Marketing & Content" data-issuer="Short-Form Video & Algorithm Strategy" href="assets/certs/tiktok-pro.webp">
             <div class="cert-thumb">
               <img src="assets/certs/tiktok-pro.webp" alt="TikTok Professional Certificate" loading="lazy">
               <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> <span class="en">View</span><span class="th">ดูใบเซอร์</span></span>
@@ -2895,7 +2899,7 @@
               <strong>TikTok Professional</strong>
               <span>Content &amp; Campaign Strategy</span>
             </div>
-          </button>
+          </a>
         </div>
 
         <!-- Additional Completed Certifications Bar -->
@@ -2919,8 +2923,11 @@
           </div>
         </div>
 
-        <!-- Contact Callout -->
-        <div class="contact-bar glow-card reveal" style="margin-top: 56px;">
+        </div>
+
+      </div>
+    </section>
+  <section id="contact"><div class="container"><div class="contact-bar glow-card reveal">
           <div>
             <h2 class="en">Ready to build reliable systems together.</h2>
             <h2 class="th">พร้อมร่วมสร้างระบบที่ใช้งานได้จริงและวัดผลได้</h2>
@@ -2933,9 +2940,7 @@
             <a class="btn" href="https://github.com/l3lackl3ook" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
             <a class="btn" href="https://blogeverydayth.com" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i>Blog</a>
           </div>
-        </div>
-      </div>
-    </section>
+        </div></div></section>
   </main>
 
   <footer>
@@ -2945,17 +2950,12 @@
     </div>
   </footer>
 
-  <!-- CERTIFICATE LIGHTBOX MODAL -->
-  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-label="Certificate Viewer">
-    <div class="cert-modal-box">
-      <button class="cert-modal-close" id="certModalClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      <img class="cert-modal-img" id="certModalImg" src="" alt="Certificate Full View">
-      <div class="cert-modal-caption">
-        <h4 id="certModalTitle"></h4>
-        <span id="certModalIssuer"></span>
-      </div>
-    </div>
-  </div>
+  <dialog class="evidence-viewer" id="evidenceViewer" aria-labelledby="evidenceCaption">
+    <div class="viewer-bar"><span class="viewer-position" aria-live="polite"></span><button type="button" data-close autofocus><span class="en">Close</span><span class="th">ปิด</span> ×</button></div>
+    <div class="viewer-screen"><button type="button" data-previous aria-label="Previous / ก่อนหน้า">←</button><img id="evidenceImage" alt=""><button type="button" data-next aria-label="Next / ถัดไป">→</button></div>
+    <div class="viewer-note"><h2 id="evidenceCaption"></h2><a data-original target="_blank" rel="noopener"><span class="en">Full size</span><span class="th">ขนาดเต็ม</span></a></div>
+    <p data-image-error hidden><span class="en">This image could not load. Open the original or select another image.</span><span class="th">โหลดภาพนี้ไม่สำเร็จ เปิดไฟล์ต้นฉบับหรือเลือกภาพอื่นได้</span></p><div class="viewer-strip"></div>
+  </dialog>
 
   <script>
     /* Language Toggle */
@@ -3009,36 +3009,9 @@
       });
     }
 
-    /* Certificate Lightbox Modal */
-    const certModal = document.getElementById('certModal');
-    const certModalImg = document.getElementById('certModalImg');
-    const certModalTitle = document.getElementById('certModalTitle');
-    const certModalIssuer = document.getElementById('certModalIssuer');
-    const certModalClose = document.getElementById('certModalClose');
-
-    let viewerOpener;
-    document.querySelectorAll('.cert-card').forEach(card => {
-      card.addEventListener('click', () => {
-        viewerOpener = card;
-        certModalImg.src = card.dataset.cert || '';
-        certModalTitle.textContent = card.dataset.title || '';
-        certModalIssuer.textContent = card.dataset.issuer || '';
-        certModal.classList.add('active');
-        certModalClose.focus({ preventScroll: true });
-        document.body.style.overflow = 'hidden';
-      });
-    });
-
-    function closeCertModal() {
-      certModal.classList.remove('active');
-      viewerOpener?.focus({ preventScroll: true });
-      document.body.style.overflow = '';
-    }
-    certModalClose.addEventListener('click', closeCertModal);
-    certModal.addEventListener('click', e => { if (e.target === certModal) closeCertModal(); });
-    window.addEventListener('keydown', e => { if (e.key === 'Escape' && certModal.classList.contains('active')) closeCertModal(); });
   </script>
 
+  <script src="assets/portfolio-reader.js"></script>
   <script type="module" src="assets/portfolio-gallery.js"></script>
 
   <!-- Clean 3D Model Viewer (Real Meshy.ai Rigged Model & Real Photo) -->

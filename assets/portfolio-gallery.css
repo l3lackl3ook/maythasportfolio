@@ -25,7 +25,7 @@ body.lang-th #gallery-title { font-size: clamp(41px,5.5vw,77px); line-height: 1.
 body.lang-th .studio-stage:not([data-place="entrance"]) #gallery-title { line-height: 1.18; }
 .studio-description { line-height: 1.65; font-size: clamp(15px,1.15vw,18px); margin: 18px 0 25px; max-width: 34ch; color: #f3ebfa; }
 .studio-actions { display: flex; flex-wrap: wrap; gap: 8px; pointer-events: auto; }
-.studio-primary, .studio-secondary, .studio-close, .studio-hotspot { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 650 .86rem/1.35 Inter,"Noto Sans Thai",sans-serif; border: 0; cursor: pointer; }
+.studio-primary, .studio-secondary, .studio-hotspot { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 650 .86rem/1.35 Inter,"Noto Sans Thai",sans-serif; border: 0; cursor: pointer; }
 .studio-primary, .studio-secondary { min-height: 44px; padding: 10px 16px; border-radius: 9px; text-decoration: none; }
 .studio-primary { background: #ffe096; color: #291830; }
 .studio-primary:hover { background: #fff0c6; color: #24152a; }
@@ -38,13 +38,6 @@ body.lang-th .studio-stage:not([data-place="entrance"]) #gallery-title { line-he
 .studio-rooms { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding-inline: max(3vw,calc((100% - 1340px) / 2)); border-block: 1px solid #524266; background: #201a2e; }
 .studio-rooms :is(a,button) { position: relative; min-height: 56px; display: grid; place-items: center; text-align: center; padding: 7px 5px; background: transparent; border: 0; color: #ddd2eb; cursor: pointer; font: 600 .85rem/1.4 Inter,"Noto Sans Thai",sans-serif; }
 .studio-rooms :is(a,button):hover, .studio-rooms [aria-pressed="true"] { color: #fff1ca; background: #45314e; box-shadow: inset 0 -3px #ffd990; }
-.studio-exhibit { width: min(465px,calc(100% - 32px)); max-height: 85svh; padding: 0; margin: auto; overflow: auto; color: #f9f3ff; background: #21182f; border: 1px solid #9278aa; border-radius: 16px; box-shadow: 0 20px 85px #100820b0; }
-.studio-exhibit::backdrop { background: #120c22b8; backdrop-filter: blur(5px); }
-.studio-close { display: flex; margin: 12px 12px 12px auto; padding: 8px 12px; min-height: 40px; background: #43354f; color: white; border-radius: 8px; }
-.exhibit-body { padding: 2px 24px 25px; }
-.exhibit-body h2 { font-size: 1.55rem; line-height: 1.24; }
-.exhibit-body p { margin: 12px 0 18px; line-height: 1.62; }
-.exhibit-image { width: 100%; max-height: 250px; object-fit: contain; margin-bottom: 18px; background: #150e21; }
 .portfolio-gallery :is(a,button,canvas):focus-visible { outline: 3px solid #8df7f3; outline-offset: -3px; }
 @media (max-width: 700px) {
   .studio-stage { height: clamp(590px,77svh,760px); }
