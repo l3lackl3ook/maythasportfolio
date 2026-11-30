@@ -21,21 +21,11 @@ jobs:
           from io import BytesIO
           from PIL import Image
           from playwright.async_api import async_playwright
-          import urllib.request, concurrent.futures
-          cdn_ids = ['th-11134207-7qul4-lik1sosya38ob7', 'sg-11134201-22120-ta1pbbzu0klv50', 'cbd3b82617110a32b7e712a43ab7ae23', '180b7b14f894bff8690b00b372696379', 'ddaccee12d7c94c5d3259e777f1e13b3', 'th-11134207-7rasf-m5d2g5207lkn9f', 'th-11134201-7qul3-ljdxsfs9daq934', 'th-11134201-7qul9-ljdxsjr5k6w848', 'sg-11134201-7r9a6-ll3qy0je7rlh21', 'e68cb4ac77da7e36fa5d3e32b54c56c7', 'bb4a542563c12d27968a471a0f5f1525', 'sg-11134201-7qve4-liw3lj816rt51c', '2b1718c6c535773bc799b6be5fd9626d', '69f1a11f34a8aeb74e190f0fa1a599fd', 'dc96d17c2d2f787f66d5147719201cf0', '79677505399a393da937c7a56282854b', '96a0c56c34d15eb928cbfcc0b0e7fc9a', 'th-50009109-39010ff02d3aeae476159b329362dc5f', '9897b7cfdfe9f59d1e4a227a085b9622', 'th-11134207-7r98v-lyq323mjeflt52', 'sg-11110105-7rd58-lvx6i05tzk7g0c', '26ba99770510df2d8953e972f441bf2b', '368babb47daf7fb18ffbdd258aac2fd1', 'sg-11134201-7qve0-lj6jqpm3qmti2d', '6ff62d40e7c5c8d85079b7f3a94fd9aa', 'th-11134207-23030-ggs8fb1tufove9', '30c0b86acc1153c8114c97162fb4097b', '40f8b3dbadcb2c23527b9c84e9a2f587', 'sg-11134201-7rdyv-lz5wzrt6tstod5', 'b4a1a6dd5b79397767b5b017a15e9558', 'sg-11134201-23010-gesin60l3xlvb9', 'th-11134207-23020-4ivtvd6uurnv7c', 'sg-11134201-22100-54fcugbe52ive7', 'cd7f1b1640f9d5c26ecd2d9bd7f08dff', '9cc5e3189a46b89de103ed0411b400d2', 'th-11134207-7r98w-lpgc17cpjjah96', '2e3d607b0561a7317ce182762277e066', '2b07030ea54c53dd83881297c8b4574a']
-          def photo(asset):
-              path='https://down-th.img.susercontent.com/file/'+asset
-              try:
-                  with urllib.request.urlopen(path,timeout=7) as p:
-                      image=Image.open(BytesIO(p.read())); image.thumbnail((700,700)); image.convert('RGB').save('screens/'+asset+'.webp',quality=88)
-              except Exception: pass
-          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-              list(pool.map(photo,cdn_ids))
           urls = {
-              'genially-school':'https://cutt.ly/pro2-3_031',
-              'loom-cover':'https://i.ytimg.com/vi/m3owBEtenpE/hqdefault.jpg',
+              'genially-intro':'https://cutt.ly/pro2-3_031',
+              'genially-menu':'https://cutt.ly/pro2-3_031',
               'reference-itom':'https://itomdev.com/',
-              'reference-award':'https://www.awwwards.com/sites/bruno-simon'
+              'reference-award':'https://www.awwwards.com/sites/bruno-simon-portfolio'
           }
           async def main():
               async with async_playwright() as pw:
@@ -47,6 +37,14 @@ jobs:
                           if not response or not response.ok: return
                           await page.wait_for_timeout(9500)
                           await page.evaluate("Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,3000))])")
+                          if name.startswith('genially'):
+                              decline=page.get_by_role('button',name='Reject all',exact=True)
+                              if await decline.count(): await decline.first.click(timeout=5000)
+                              if name.endswith('menu'):
+                                  start=page.get_by_text('Start',exact=True)
+                                  if await start.count(): await start.first.click(timeout=5000)
+                              await page.wait_for_timeout(2200)
+                          if name == 'reference-itom': await page.wait_for_timeout(16000)
                           title = await page.title()
                           if any(s in title.lower() for s in ['bad gateway','just a moment','access denied','application error']):return
                           data=await page.screenshot(animations='disabled',timeout=18000)
