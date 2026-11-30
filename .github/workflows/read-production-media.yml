@@ -1,0 +1,23 @@
+name: Capture public portfolio screenshots for the studio release
+on:
+  push:
+    branches: [ci/portfolio-public-media]
+permissions: {}
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate and retain the screenshots from the production portfolio
+        shell: bash
+        run: |
+          mkdir story
+          for name in mustherd-home mustherd-trending dencrm-dashboard dencrm-reports dencrm-egp growfox-home growfox-aichat leave-attendance leave-dashboard snooplens-search tigermala-checkout tigermala-entry tigermala-hours tigermala-queue tigermala-rooms; do
+            curl --fail --show-error --silent --retry 2 --max-time 25 "https://maythas.tech/assets/story/$name.webp" --output "story/$name.webp"
+            test "$(file -b --mime-type "story/$name.webp")" = image/webp
+          done
+          sha256sum story/*.webp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-portfolio-screens
+          path: story/
+          retention-days: 2
