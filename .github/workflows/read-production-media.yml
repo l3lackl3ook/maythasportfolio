@@ -23,7 +23,7 @@ jobs:
           from PIL import Image
           from playwright.async_api import async_playwright
           out=Path("screens");out.mkdir(exist_ok=True)
-          roots={'snoop0': 'https://snooplens.com/live', 'snoop1': 'https://snooplens.com/pricing', 'snoop2': 'https://snooplens.com/blog', 'snoop3': 'https://snooplens.com/contact', 'snoop4': 'https://snooplens.com/login', 'snoop5': 'https://snooplens.com/blog/gold-price-today', 'snoop6': 'https://snooplens.com/blog/oil-price-today', 'snoop7': 'https://snooplens.com/blog/pm25-today', 'snoop8': 'https://snooplens.com/blog/thai-stocks-today', 'snoop9': 'https://snooplens.com/blog/thai-lottery', 'snoop10': 'https://snooplens.com/blog/weather-today', 'snoop11': 'https://snooplens.com/blog/electricity-price', 'snoop12': 'https://snooplens.com/blog/thai-football', 'snoop13': 'https://snooplens.com/blog/iphone-price', 'snoop14': 'https://snooplens.com/blog/bangkok-condos', 'snoop15': 'https://snooplens.com/blog/ari-coffee-shops', 'snoop16': 'https://snooplens.com/blog/japan-travel', 'snoop17': 'https://snooplens.com/blog/electric-vehicles', 'snoop18': 'https://snooplens.com/blog/health-insurance', 'snoop19': 'https://snooplens.com/method', 'snoop20': 'https://snooplens.com/about', 'snoop21': 'https://snooplens.com/privacy', 'snoop22': 'https://snooplens.com/terms', 'booking0': 'https://tigermala-web.bookmaythas.workers.dev/booking/branches', 'booking1': 'https://tigermala-web.bookmaythas.workers.dev/card', 'booking2': 'https://tigermala-web.bookmaythas.workers.dev/branches', 'booking3': 'https://tigermala-web.bookmaythas.workers.dev/menu', 'booking4': 'https://tigermala-web.bookmaythas.workers.dev/manage'}
+          roots={'thai': 'https://thaivassaduweb-production-8247.up.railway.app/'}
           async def capture(browser,key,start):
               host=urlsplit(start).hostname.removeprefix("www.")
               q=deque([start]); seen=set(); done={};rows=[]
@@ -42,6 +42,8 @@ jobs:
                   try:
                       response=await page.goto(url,wait_until='domcontentloaded',timeout=35000)
                       if not response or not response.ok:
+                          print('Campaign HTTP response',response.status if response else 'no response',flush=True)
+                          await page.screenshot(path=str(out/'campaign-response.png'),animations='disabled')
                           rows.append({'url':url,'status':response.status if response else 0});continue
                       await page.wait_for_timeout(1350)
                       target=normalize(page.url)
