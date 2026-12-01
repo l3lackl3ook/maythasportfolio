@@ -13,7 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"systems":13, "projects":8, "tigermala":1, "university":5}
+CATEGORIES = {"work": 15, "projects": 8, "university": 8}
 
 
 @contextmanager
@@ -53,7 +53,9 @@ def check_pages(browser, url):
     for key, count in CATEGORIES.items():
         page.locator(f'.filters a[href="#{key}"]').click()
         links = page.locator("#directory .project-item:visible")
+        expect(page.locator(f'.catalog-group[data-origin="{key}"]')).to_be_visible()
         expect(links).to_have_count(count)
+        expect(page.locator(".catalog-group:visible")).to_have_count(1)
         for target in links.evaluate_all("links => links.map(a => a.hash)"):
             links.locator(f'xpath=self::a[@href="{target}"]').click()
             expect(page.locator(target + " h1")).to_be_visible()
@@ -61,6 +63,23 @@ def check_pages(browser, url):
             expect(page.locator("#directory")).to_be_visible()
     page.goto(url + "#studio-systems")
     expect(page.locator("#directory .project-item:visible")).to_have_count(13)
+    page.locator('.work-filters a[href="#tigermala"]').click()
+    expect(page.locator(".project-item:visible")).to_have_count(2)
+    page.locator('.project-item[href="#case-thaiwatsadu"]').click()
+    thai = page.locator("#case-thaiwatsadu")
+    expect(thai.locator(".case-intro")).to_contain_text("through Growfox")
+    expect(thai.locator("a[href='https://thaivassaduweb-production-8247.up.railway.app/']")).to_be_visible()
+    expect(thai.locator(".architecture")).to_contain_text("Facebook Login")
+    page.goto(url + "#case-mustherd-screens")
+    matrix = page.locator("#case-mustherd-screens")
+    expect(matrix.locator("h2")).to_be_in_viewport()
+    expect(matrix.locator(".platform-card")).to_have_count(7)
+    expect(matrix.locator(".atlas-sort")).to_have_count(21)
+    choice = matrix.locator('.atlas-sort[data-caption-en="Twitter/X · ER %"]')
+    choice.click()
+    expect(page.locator("#evidenceImage")).to_have_attribute("src", choice.get_attribute("href"))
+    expect(page.locator("#evidenceCaption")).to_have_text("Twitter/X · ER %")
+    page.keyboard.press("Escape")
     for key in ("engineering", "stack", "journey"):
         page.goto(url + "#" + key, wait_until="domcontentloaded")
         for target in page.locator(".notes-index:visible a").evaluate_all("links => links.map(a => a.hash)"):
@@ -94,11 +113,11 @@ def check_pages(browser, url):
 def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
-    for key, count in [("case-mustherd",3), ("case-dencrm",4), ("case-marketing",7),
-                       ("case-leave",3), ("case-snooplens",4), ("case-coins",1),
+    for key, count in [("case-mustherd",35), ("case-dencrm",4), ("case-marketing",12),
+                       ("case-leave",3), ("case-snooplens",11), ("case-coins",1),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
-                       ("case-ootd",4), ("case-cloudbar",2), ("case-health-research",4), ("case-tiger-booking",4),
-                       ("case-search",2), ("case-arena",2), ("case-media",1), ("case-graphics",6),
+                       ("case-ootd",4), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",8),
+                       ("case-search",2), ("case-arena",2), ("case-media",1), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
                        ("case-storytelling",5), ("case-iot",5), ("case-qoder",1), ("case-intern-film",1), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
         entry = page.locator("#" + key)
@@ -143,7 +162,7 @@ def check_mobile(browser, url):
     page.locator('[data-lang="en"]').tap()
     page.reload()
     expect(page.locator("html")).to_have_attribute("lang","en")
-    for target in ("directory","case-dencrm","case-marketing","case-tiger-line","case-search","profile","contact"):
+    for target in ("directory","work","projects","university","case-thaiwatsadu","case-mustherd-screens","case-sql-lab","case-dencrm","case-marketing","case-tiger-line","case-search","profile","contact"):
         page.goto(url+"#"+target,wait_until="domcontentloaded")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), target
     page.close()

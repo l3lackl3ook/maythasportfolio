@@ -8,6 +8,7 @@
   const strip = viewer.querySelector('.viewer-strip');
   const filters = [...document.querySelectorAll('.filters a')];
   const projects = [...directory.querySelectorAll('.project-item')];
+  const collections = [...directory.querySelectorAll('.catalog-group')];
   const originalTitle = document.title;
   let images = [];
   let position = 0;
@@ -35,16 +36,20 @@
   function route(focus = false) {
     const hash = location.hash.slice(1);
     const section = document.getElementById(hash);
-    const subpage = section?.matches('.system-map') ? section : null;
+    const subpage = section?.matches('.system-map,[data-case-section]') ? section : null;
     const id = subpage?.closest('article')?.id || aliases[hash] || hash;
     const filter = filters.find(a => a.hash.slice(1) === id);
     const target = pages.find(el => el.id === id);
     const home = !filter && (!target || target === cover);
     const current = home ? cover : filter ? directory : target;
     for (const page of pages) page.hidden = page !== current && !(home && page === directory);
-    for (const project of projects) project.hidden = !!filter && id !== 'directory' && project.dataset.group !== id;
+    for (const project of projects) {
+      const matches = id === 'work' ? project.closest('.catalog-group').dataset.origin === 'work' : project.dataset.group === id;
+      project.hidden = !!filter && id !== 'directory' && !matches;
+    }
+    for (const collection of collections) collection.hidden = !collection.querySelector('.project-item:not([hidden])');
     for (const a of filters) {
-      if (a === filter || (home && a.hash === '#directory')) a.setAttribute('aria-current','page');
+      if (a === filter || (home && a.hash === '#directory') || (a.hash === '#work' && filter?.closest('.work-filters'))) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
     document.querySelector('.project-total').textContent = projects.filter(p => !p.hidden).length;
@@ -163,6 +168,7 @@
     });
   }
   function label(card) {
+    if (card.dataset.captionEn) return document.documentElement.lang === 'th' ? card.dataset.captionTh : card.dataset.captionEn;
     if (card.matches('.shot-frame')) return localized(card);
     return card.dataset.title || card.closest('figure')?.querySelector('figcaption')?.textContent || card.querySelector('img')?.alt || '';
   }
