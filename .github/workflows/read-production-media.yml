@@ -15,36 +15,74 @@ jobs:
         shell: bash
         run: |
           python - <<'PY'
-          import json,time,io
+          import asyncio, json, re
+          from collections import deque
+          from io import BytesIO
           from pathlib import Path
+          from urllib.parse import urlsplit, urljoin, unquote, parse_qsl, urlencode, urlunsplit
           from PIL import Image
-          from playwright.sync_api import sync_playwright
-          out=Path('screens');out.mkdir()
-          rows=[]
-          with sync_playwright() as pw:
-           browser=pw.chromium.launch()
-           pg=browser.new_page(viewport={'width':1450,'height':920},locale='th-TH')
-           from urllib.parse import urlsplit
-           url='https://thaivassaduweb-production-8247.up.railway.app/'
-           for attempt in range(3):
-            try:
-             res=pg.goto(url,wait_until='domcontentloaded',timeout=60000);pg.wait_for_timeout(4200)
-             body=pg.locator('body').inner_text();rows.append({'status':res.status,'url':pg.url,'title':pg.title(),'intro':body[:480],'links':pg.locator('a[href]').evaluate_all('els=>els.map(x=>[x.href,x.innerText.trim().slice(0,65)])')[:50]})
-             if res.ok and urlsplit(pg.url).hostname==urlsplit(url).hostname and len(body)>25 and 'application error' not in body.lower()[:300]:
-              Image.open(io.BytesIO(pg.screenshot())).convert('RGB').save(out/'thai-entry.webp',quality=88);break
-            except Exception as e:rows.append({'error':str(e)[:250]})
-            if attempt!=2:time.sleep(12)
-           (out/'thai-probe.json').write_text(json.dumps(rows,ensure_ascii=False))
-           pg.goto('https://www.mustherd.com/app/brand/login',wait_until='domcontentloaded');pg.wait_for_timeout(1200)
-           (out/'mh-login.json').write_text(json.dumps(pg.locator('button,a').all_inner_texts(),ensure_ascii=False))
-           for term in ['สำหรับอินฟลูเอนเซอร์','ลืมรหัสผ่าน']:
-            try:
-             item=pg.get_by_text(term,exact=True).first
-             if item.is_visible():
-              item.click(timeout=3000);pg.wait_for_timeout(1200)
-              Image.open(io.BytesIO(pg.screenshot())).convert('RGB').save(out/('mh-login-creator.webp' if term.startswith('สำหรับ') else 'mh-login-reset.webp'),quality=86)
-            except Exception:pass
-           browser.close()
+          from playwright.async_api import async_playwright
+          out=Path("screens");out.mkdir(exist_ok=True)
+          roots={'snoop0': 'https://snooplens.com/live', 'snoop1': 'https://snooplens.com/pricing', 'snoop2': 'https://snooplens.com/blog', 'snoop3': 'https://snooplens.com/contact', 'snoop4': 'https://snooplens.com/login', 'snoop5': 'https://snooplens.com/blog/gold-price-today', 'snoop6': 'https://snooplens.com/blog/oil-price-today', 'snoop7': 'https://snooplens.com/blog/pm25-today', 'snoop8': 'https://snooplens.com/blog/thai-stocks-today', 'snoop9': 'https://snooplens.com/blog/thai-lottery', 'snoop10': 'https://snooplens.com/blog/weather-today', 'snoop11': 'https://snooplens.com/blog/electricity-price', 'snoop12': 'https://snooplens.com/blog/thai-football', 'snoop13': 'https://snooplens.com/blog/iphone-price', 'snoop14': 'https://snooplens.com/blog/bangkok-condos', 'snoop15': 'https://snooplens.com/blog/ari-coffee-shops', 'snoop16': 'https://snooplens.com/blog/japan-travel', 'snoop17': 'https://snooplens.com/blog/electric-vehicles', 'snoop18': 'https://snooplens.com/blog/health-insurance', 'snoop19': 'https://snooplens.com/method', 'snoop20': 'https://snooplens.com/about', 'snoop21': 'https://snooplens.com/privacy', 'snoop22': 'https://snooplens.com/terms', 'booking0': 'https://tigermala-web.bookmaythas.workers.dev/booking/branches', 'booking1': 'https://tigermala-web.bookmaythas.workers.dev/card', 'booking2': 'https://tigermala-web.bookmaythas.workers.dev/branches', 'booking3': 'https://tigermala-web.bookmaythas.workers.dev/menu', 'booking4': 'https://tigermala-web.bookmaythas.workers.dev/manage'}
+          async def capture(browser,key,start):
+              host=urlsplit(start).hostname.removeprefix("www.")
+              q=deque([start]); seen=set(); done={};rows=[]
+              if key=="mh":q.extend([urljoin(start,"app/brand/explore?platform=twitter"),urljoin(start,"app/brand/explore")])
+              ctx=await browser.new_context(viewport={"width":1440,"height":950},locale="th-TH",reduced_motion="reduce")
+              def normalize(url):
+                  u=urlsplit(url)
+                  if u.scheme not in ("https","http") or (u.hostname or "").removeprefix("www.")!=host:return None
+                  if re.search(r'/api/|/logout|/signout|/delete|/download|[.](pdf|png|jpg|jpeg|webp|json|csv|ico|xml|zip)$',u.path,re.I):return None
+                  params=sorted((k,v) for k,v in parse_qsl(u.query) if k in ("platform","sort"))
+                  return urlunsplit(('https',u.netloc,u.path or '/',urlencode(params),''))
+              while q and len(seen)<100:
+                  raw=q.popleft(); url=normalize(raw)
+                  if not url or url in seen:continue
+                  seen.add(url);page=await ctx.new_page()
+                  try:
+                      response=await page.goto(url,wait_until='domcontentloaded',timeout=35000)
+                      if not response or not response.ok:
+                          rows.append({'url':url,'status':response.status if response else 0});continue
+                      await page.wait_for_timeout(1350)
+                      target=normalize(page.url)
+                      if not target or target in done:continue
+                      body=(await page.locator('body').inner_text())[:12000]
+                      if len(body.strip())<20 or any(x in body.lower()[:200] for x in ('application error','upstream connect error','service unavailable','application not found','access denied','attention required','checking your browser')):continue
+                      title=await page.title()
+                      links=await page.locator('a[href]').evaluate_all("(els)=>els.map(x=>[x.href,x.innerText.trim().slice(0,65)])")
+                      headings=await page.locator('h1,h2,h3').all_text_contents()
+                      if key in ('thai','mh'):
+                          for href,label in links:
+                              n=normalize(href)
+                              if n and n not in seen and n not in q:q.append(n)
+                      stem=key+'-'+str(len(done)+1).zfill(2)
+                      async def photo(name):
+                          await page.evaluate("Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))])")
+                          data=await page.screenshot(animations='disabled',timeout=12000)
+                          Image.open(BytesIO(data)).convert('RGB').save(out/(name+'.webp'),quality=83,method=5)
+                      await photo(stem);done[target]=stem
+                      record={'url':url,'final':target,'image':stem,'title':title,'heads':headings[:25],'intro':body[:360], 'nav':[[h,l] for h,l in links if normalize(h)][:120]}
+                      if key in ('thai','mh') and url==start:
+                          hs=page.locator('main h2,section h2');snaps=[]
+                          for i in range(min(await hs.count(),18)):
+                              h=hs.nth(i);label=(await h.inner_text()).strip()
+                              if not label or not await h.is_visible():continue
+                              await h.evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
+                              await page.wait_for_timeout(350)
+                              name=stem+'-s'+str(i+1)
+                              await photo(name);snaps.append([name,label])
+                          record['sections']=snaps
+                      rows.append(record)
+                  except Exception as e:rows.append({'url':url,'error':type(e).__name__})
+                  finally:await page.close()
+              await ctx.close();(out/(key+'.json')).write_text(json.dumps(rows,ensure_ascii=False))
+              print(key,len(rows),len(done),flush=True)
+          async def main():
+              async with async_playwright() as pw:
+                  browser=await pw.chromium.launch()
+                  await asyncio.gather(*(capture(browser,key,url) for key,url in roots.items()))
+                  await browser.close()
+          asyncio.run(main())
           PY
       - uses: actions/upload-artifact@v4
         with:
