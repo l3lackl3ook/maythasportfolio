@@ -1213,7 +1213,8 @@ body {
 .sort-list { padding:0 11px 12px; gap:4px; }
 .atlas-sort { padding:6px 7px; font-size:.8rem; color:#c0efff; border-radius:5px; background:#193348; }
 .atlas-sort:hover, .atlas-sort:focus-visible { background:#2b5269; }
-.atlas-preview img,.atlas-tile img { width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; }
+.atlas-preview img { display:block; width:100%; height:auto; }
+.atlas-tile img { width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; }
 .atlas-tile>span { display:block; padding:10px 12px; font-weight:650; }
 .atlas-preview:focus-visible, .atlas-tile:focus-visible { outline-offset:-3px; }
 .atlas-extra { margin-top:16px; padding:14px 16px; border:1px solid var(--line); border-radius:13px; }

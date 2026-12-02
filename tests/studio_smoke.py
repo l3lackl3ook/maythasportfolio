@@ -70,15 +70,21 @@ def check_pages(browser, url):
     expect(thai.locator(".case-intro")).to_contain_text("through Growfox")
     expect(thai.locator("a[href='https://thaivassaduweb-production-8247.up.railway.app/']")).to_be_visible()
     expect(thai.locator(".architecture")).to_contain_text("Facebook Login")
+    expect(thai.locator(".system-map dt")).to_have_count(4)
     page.goto(url + "#case-mustherd-screens")
     matrix = page.locator("#case-mustherd-screens")
     expect(matrix.locator("h2")).to_be_in_viewport()
     expect(matrix.locator(".platform-card")).to_have_count(7)
     expect(matrix.locator(".atlas-sort")).to_have_count(21)
-    choice = matrix.locator('.atlas-sort[data-caption-en="Twitter/X · ER %"]')
+    expect(matrix.locator('.atlas-sort[href*="platform=twitter"][href*="sort=er"]')).to_have_count(1)
+    for card in matrix.locator(".platform-card").all():
+        expect(card.locator(".atlas-sort")).to_have_count(3)
+        assert all(link.startswith("https://www.mustherd.com/app/brand/explore") for link in
+                   card.locator(".atlas-sort").evaluate_all("links => links.map(link => link.href)"))
+    choice = matrix.locator('.atlas-preview[href$="mustherd-posts-twitter.webp"]')
     choice.click()
     expect(page.locator("#evidenceImage")).to_have_attribute("src", choice.get_attribute("href"))
-    expect(page.locator("#evidenceCaption")).to_have_text("Twitter/X · ER %")
+    expect(page.locator("#evidenceCaption")).to_contain_text("three saved posts")
     page.keyboard.press("Escape")
     for key in ("engineering", "stack", "journey"):
         page.goto(url + "#" + key, wait_until="domcontentloaded")
@@ -113,7 +119,7 @@ def check_pages(browser, url):
 def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
-    for key, count in [("case-mustherd",35), ("case-dencrm",4), ("case-marketing",12),
+    for key, count in [("case-mustherd",25), ("case-thaiwatsadu",5), ("case-dencrm",4), ("case-marketing",12),
                        ("case-leave",3), ("case-snooplens",11), ("case-coins",1),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",4), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",8),
