@@ -13,7 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"work": 10, "projects": 8, "university": 8}
+CATEGORIES = {"work": 9, "projects": 8, "university": 8}
 
 
 @contextmanager
@@ -61,8 +61,11 @@ def check_pages(browser, url):
             expect(page.locator(target + " h1")).to_be_visible()
             page.go_back()
             expect(page.locator("#directory")).to_be_visible()
+    expect(page.locator('.project-item[href="#case-workspace"]')).to_have_count(0)
+    page.goto(url + "#case-workspace")
+    expect(page.locator("#case-leave #case-workspace h2")).to_be_in_viewport()
     page.goto(url + "#studio-systems")
-    expect(page.locator("#directory .project-item:visible")).to_have_count(8)
+    expect(page.locator("#directory .project-item:visible")).to_have_count(7)
     page.locator('.work-filters a[href="#tigermala"]').click()
     expect(page.locator(".project-item:visible")).to_have_count(2)
     page.locator('.project-item[href="#case-thaiwatsadu"]').click()

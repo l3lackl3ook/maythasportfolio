@@ -29,6 +29,7 @@
   };
   // Existing bookmarks from the former tour continue to open the relevant work.
   const aliases = {
+    'case-workspace-modules':'case-workspace',
     'case-ghbank':'case-arena','case-ghbank-modules':'case-arena-modules',
     'explore':'directory','selected-work':'directory','threshold':'directory','studio-entrance':'directory',
     'studio-lobby':'directory','studio-systems':'systems','studio-projects':'projects','studio-tigermala':'tigermala',
