@@ -29,13 +29,14 @@
   };
   // Existing bookmarks from the former tour continue to open the relevant work.
   const aliases = {
+    'case-ghbank':'case-arena','case-ghbank-modules':'case-arena-modules',
     'explore':'directory','selected-work':'directory','threshold':'directory','studio-entrance':'directory',
     'studio-lobby':'directory','studio-systems':'systems','studio-projects':'projects','studio-tigermala':'tigermala',
     'studio-engineering':'engineering','studio-stack':'stack','studio-journey':'journey'
   };
   function route(focus = false) {
     const hash = location.hash.slice(1);
-    const section = document.getElementById(hash);
+    const section = document.getElementById(aliases[hash] || hash);
     const subpage = section?.matches('.system-map,[data-case-section]') ? section : null;
     const id = subpage?.closest('article')?.id || aliases[hash] || hash;
     const filter = filters.find(a => a.hash.slice(1) === id);

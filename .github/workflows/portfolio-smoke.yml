@@ -23,7 +23,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         shell: bash
         run: |
-          files=(index.html assets/portfolio-reader.js assets/portfolio-reader.css assets/tiger-menu.js assets/projects/orbital-earth.webp assets/projects/ootd-workspace.webp assets/projects/story-bridge.mp4 assets/projects/qoder-poster.webp assets/projects/atlas/mustherd-brand-audience.webp assets/projects/atlas/mustherd-aqs.webp assets/story/mustherd-trending.webp assets/projects/atlas/thaiwatsadu-login.webp assets/projects/atlas/sql-3.webp)
+          files=(index.html assets/portfolio-reader.js assets/portfolio-reader.css assets/tiger-menu.js assets/projects/orbital-earth.webp assets/projects/ootd-workspace.webp assets/projects/story-bridge.mp4 assets/projects/qoder-poster.webp assets/projects/atlas/office-floor.webp assets/projects/atlas/ootd-shirt-upload.webp assets/projects/atlas/thai-employee-dashboard.webp assets/projects/atlas/mustherd-aqs.webp assets/story/mustherd-trending.webp assets/projects/atlas/thaiwatsadu-login.webp assets/projects/atlas/sql-3.webp)
           for attempt in {1..48}; do
             matched=true
             for file in "${files[@]}"; do
