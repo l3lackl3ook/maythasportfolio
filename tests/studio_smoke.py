@@ -33,7 +33,7 @@ def site_url(url):
 
 
 def check_pages(browser, url):
-    page = browser.new_page(viewport={"width": 1360, "height": 850}, reduced_motion="reduce")
+    page = browser.new_page(locale="en-US", viewport={"width": 1360, "height": 850}, reduced_motion="reduce")
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url, wait_until="domcontentloaded")
@@ -78,16 +78,24 @@ def check_pages(browser, url):
     matrix = page.locator("#case-mustherd-screens")
     expect(matrix.locator("h2")).to_be_in_viewport()
     expect(matrix.locator(".platform-card")).to_have_count(7)
-    expect(matrix.locator(".atlas-sort")).to_have_count(21)
-    expect(matrix.locator('.atlas-sort[href*="platform=twitter"][href*="sort=er"]')).to_have_count(1)
+    expect(matrix.locator('a[href*="/app/brand/explore"]')).to_have_count(0)
+    expect(matrix.locator('a[href$="/app/brand/discovery"]')).to_have_count(1)
+    expect(matrix.locator(".atlas-sort")).to_have_count(0)
+    expected = {"all", "twitter", "tiktok", "instagram", "youtube", "facebook", "lemon8"}
+    states = matrix.locator(".platform-card").evaluate_all("cards => cards.map(c => c.dataset.platform)")
+    assert set(states) == expected
     for card in matrix.locator(".platform-card").all():
-        expect(card.locator(".atlas-sort")).to_have_count(3)
-        assert all(link.startswith("https://www.mustherd.com/app/brand/explore") for link in
-                   card.locator(".atlas-sort").evaluate_all("links => links.map(link => link.href)"))
-    choice = matrix.locator('.atlas-preview[href$="mustherd-posts-twitter.webp"]')
+        preview = card.locator(".atlas-preview")
+        expect(preview.locator("img")).to_have_attribute("src", re.compile(r"^assets/projects/mustherd-live/"))
+        assert preview.get_attribute("href") == preview.locator("img").get_attribute("src")
+    for cover in page.locator('a.feature-slide[href="#case-mustherd"] img, a.project-item[href="#case-mustherd"] img').all():
+        expect(cover).to_have_attribute("src", "assets/projects/mustherd-live/discovery-all-64952d06bd15.webp")
+    case = page.locator("#case-mustherd")
+    expect(case.locator('img[src*="aqs"], img[src*="office"], a[href*="/app/brand/explore"]')).to_have_count(0)
+    choice = matrix.locator('[data-platform="twitter"] .atlas-preview')
     choice.click()
     expect(page.locator("#evidenceImage")).to_have_attribute("src", choice.get_attribute("href"))
-    expect(page.locator("#evidenceCaption")).to_contain_text("three saved posts")
+    expect(page.locator("#evidenceCaption")).to_have_text(choice.get_attribute("data-caption-en"))
     page.keyboard.press("Escape")
     for key in ("engineering", "stack", "journey"):
         page.goto(url + "#" + key, wait_until="domcontentloaded")
@@ -114,7 +122,7 @@ def check_pages(browser, url):
         expect(page.locator(target + ' .crumb a[href="#case-marketing"]')).to_be_visible()
         page.go_back()
     page.goto(url + "#case-mustherd-office")
-    expect(page.locator("#case-mustherd-office h2")).to_be_in_viewport()
+    expect(page.locator("#case-my-office h1")).to_be_in_viewport()
     page.goto(url + "#case-storytelling")
     for clip in page.locator(".film-choices a").all():
         clip.click()
@@ -134,7 +142,7 @@ def check_pages(browser, url):
 def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
-    for key, count in [("case-mustherd",28), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",13),
+    for key, count in [("case-mustherd",7), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",13),
                        ("case-leave",4), ("case-snooplens",11), ("case-coins",1),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",7), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",8),
