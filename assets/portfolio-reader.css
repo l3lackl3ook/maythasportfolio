@@ -1252,3 +1252,42 @@ body {
  .workflow-cover small { display:none; }
  .workflow-hero { min-height:160px; }
 }
+
+.workflow-links,
+.office-story {
+  margin-block: clamp(30px, 5vw, 72px);
+}
+.workflow-links h2,
+.office-story h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.35rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.workflow-links nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.workflow-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--blue);
+  background: var(--surface);
+}
+.workflow-links a:is(:hover, :focus-visible) { border-color: currentColor; }
+.office-story {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 54px);
+}
+.office-story p { color: var(--muted); margin-top: 14px; }
+.office-story img { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .office-story { grid-template-columns: 1fr; }
+}

@@ -13,7 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"work": 15, "projects": 8, "university": 8}
+CATEGORIES = {"work": 10, "projects": 8, "university": 8}
 
 
 @contextmanager
@@ -62,7 +62,7 @@ def check_pages(browser, url):
             page.go_back()
             expect(page.locator("#directory")).to_be_visible()
     page.goto(url + "#studio-systems")
-    expect(page.locator("#directory .project-item:visible")).to_have_count(13)
+    expect(page.locator("#directory .project-item:visible")).to_have_count(8)
     page.locator('.work-filters a[href="#tigermala"]').click()
     expect(page.locator(".project-item:visible")).to_have_count(2)
     page.locator('.project-item[href="#case-thaiwatsadu"]').click()
@@ -70,7 +70,7 @@ def check_pages(browser, url):
     expect(thai.locator(".case-intro")).to_contain_text("through Growfox")
     expect(thai.locator("a[href='https://thaivassaduweb-production-8247.up.railway.app/']")).to_be_visible()
     expect(thai.locator(".architecture")).to_contain_text("Facebook Login")
-    expect(thai.locator(".system-map dt")).to_have_count(4)
+    expect(thai.locator(".system-map dt")).to_have_count(5)
     page.goto(url + "#case-mustherd-screens")
     matrix = page.locator("#case-mustherd-screens")
     expect(matrix.locator("h2")).to_be_in_viewport()
@@ -98,8 +98,20 @@ def check_pages(browser, url):
     page.goto(url + "#case-marketing")
     page.locator("#case-marketing .module-link").click()
     expect(page.locator("#case-marketing-modules h2")).to_be_in_viewport()
-    expect(page.locator("#case-marketing .system-map dt")).to_have_count(12)
+    expect(page.locator("#case-marketing .system-map dt")).to_have_count(13)
     expect(page.locator("#case-marketing .work-origin")).to_be_visible()
+    for old_path, target in [("case-ghbank", "#case-arena h1"), ("case-ghbank-modules", "#case-arena-modules h2")]:
+        page.goto(url + "#" + old_path)
+        expect(page.locator(target)).to_be_in_viewport()
+    page.goto(url + "#case-marketing")
+    for link in page.locator("#case-marketing .workflow-links a").all():
+        target = link.get_attribute("href")
+        link.click()
+        expect(page.locator(target + " h1")).to_be_visible()
+        expect(page.locator(target + ' .crumb a[href="#case-marketing"]')).to_be_visible()
+        page.go_back()
+    page.goto(url + "#case-mustherd-office")
+    expect(page.locator("#case-mustherd-office h2")).to_be_in_viewport()
     page.goto(url + "#case-storytelling")
     for clip in page.locator(".film-choices a").all():
         clip.click()
@@ -119,10 +131,10 @@ def check_pages(browser, url):
 def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
-    for key, count in [("case-mustherd",25), ("case-thaiwatsadu",5), ("case-dencrm",4), ("case-marketing",12),
-                       ("case-leave",3), ("case-snooplens",11), ("case-coins",1),
+    for key, count in [("case-mustherd",28), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",13),
+                       ("case-leave",4), ("case-snooplens",11), ("case-coins",1),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
-                       ("case-ootd",4), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",8),
+                       ("case-ootd",7), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",8),
                        ("case-search",2), ("case-arena",2), ("case-media",1), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
                        ("case-storytelling",5), ("case-iot",5), ("case-qoder",1), ("case-intern-film",1), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
