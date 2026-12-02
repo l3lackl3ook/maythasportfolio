@@ -226,3 +226,53 @@ dialog {max-width:min(95vw,1100px);width:max-content;max-height:94vh;background:
 dialog::backdrop{background:rgba(15,31,24,.83)}dialog img{display:block;max-width:100%;width:auto;margin:auto;max-height:68vh;object-fit:contain}
 dialog p {font-size:.95rem;margin:.65rem 0}dialog button {cursor:pointer;color:var(--white);background:var(--green);border:0;padding:.55rem 1rem;font:inherit;border-radius:.22rem}
 @media print{dialog{display:none!important}.photo-link{cursor:default}}
+
+.roster-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 1rem 0 2rem;
+}
+.roster-jumps a {
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: .35rem .85rem;
+  border-radius: 1.5rem;
+  text-decoration: none;
+}
+.roster-jumps a:hover { border-color: var(--green); }
+.tester-group, #tester-unassigned { scroll-margin-top: 6rem; }
+.tester-group { padding: 1.35rem 0 1.8rem; border-top: 1px solid var(--line); min-width: 0; }
+.tester-group h3 { font-size: 1.5rem; margin-bottom: .7rem; }
+.roster-intro { max-width: 75ch; margin: .5rem 0 1rem; color: var(--muted); }
+.roster-grid, .roster-singles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 230px),1fr));
+  gap: 1.1rem;
+}
+.roster-singles .roster-grid { display: block; }
+.roster-look { min-width: 0; }
+.roster-look .photo-link {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  padding: .25rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.roster-look .photo-link img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.roster-fragment .photo-link img { width: min(100%, 300px); height: auto; }
+.roster-look figcaption { padding: .5rem 0; }
+.roster-look figcaption strong { display: block; font-size: 1.03rem; }
+.roster-time { display: block; font-size: .87rem; color: var(--green); }
+.roster-look figcaption p { color: var(--muted); font-size: .94rem; margin-top: .18rem; }
+@media (max-width: 550px) {
+  .roster-grid,.roster-singles { grid-template-columns: 1fr; gap: .8rem; }
+  .tester-group, #tester-unassigned { scroll-margin-top: 1rem; }
+}
+@media print {
+  .roster-grid,.roster-singles { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .roster-jumps { display: none; }
+  .roster-look { break-inside: avoid; }
+}

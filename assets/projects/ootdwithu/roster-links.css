@@ -1,0 +1,23 @@
+#case-ootd .ootd-tester-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 116px),1fr));
+  gap: .8rem;
+  margin: 1rem 0 2.5rem;
+}
+#case-ootd .ootd-tester-links a {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-decoration: none;
+}
+#case-ootd .ootd-tester-links a:hover,
+#case-ootd .ootd-tester-links a:focus-visible { border-color: currentColor; }
+#case-ootd .ootd-tester-links img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #f8f5eb;
+}
+#case-ootd .ootd-tester-links strong { padding: .5rem .65rem; }
