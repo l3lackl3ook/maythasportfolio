@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>OOTDwithU · คู่มือระบบลองชุดเสมือนจริง</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
+  <header class="masthead">
+    <div class="bar">
+      <a class="wordmark" href="/#case-ootd" aria-label="กลับไปหน้ากรณีศึกษา OOTDwithU ในพอร์ต">OOTD<span>withU</span></a>
+      <nav aria-label="สารบัญ">
+        <a href="#start">เริ่มต้น</a><a href="#steps">ขั้นตอนใช้</a><a href="#testers">ภาพผู้ทดสอบ</a><a href="#system">ระบบ</a><a href="#database">ฐานข้อมูล</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section id="start" class="hero wrap" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="eyebrow"><span lang="en">OOTDwithU</span><span class="dash"></span>บันทึกการทดสอบระบบ</p>
+        <h1 id="hero-title">คู่มือระบบ<br><em>ลองชุดเสมือนจริง</em></h1>
+        <p class="lead">เก็บภาพสินค้าไว้ในตู้เสื้อผ้า เลือกชิ้นที่จะใส่ด้วยกัน แล้วให้ระบบสร้างภาพชุดนั้นบนรูปต้นแบบของผู้ทดสอบ</p>
+        <div class="intro-foot"><time datetime="2026-08-22">ทดสอบ 22 สิงหาคม 2569</time><a href="#steps">ดูวิธีใช้งาน <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <figure class="specimen">
+        <div class="specimen-mat"><img src="images/product.webp" width="328" height="332" alt="เสื้อเชิ้ตแขนสั้นสีน้ำตาลเข้มบนพื้นสีอ่อน"></div>
+        <figcaption><span>ภาพสินค้าต้นฉบับ</span><b>เสื้อเชิ้ตสีน้ำตาล</b></figcaption>
+      </figure>
+    </section>
+
+    <section id="steps" class="chapter wrap" aria-labelledby="steps-title">
+      <div class="section-head"><p class="eyebrow" lang="en">User guide</p><h2 id="steps-title">จากภาพสินค้าไปถึงลุคที่บันทึก</h2></div>
+      <figure class="profile-input">
+        <button class="photo-link" type="button" aria-haspopup="dialog" aria-label="ขยายภาพ · รูปถ่ายผู้ทดสอบในกรอบภาพหน้าโปรไฟล์ พร้อมปุ่มอัปโหลดรูปและถ่ายเลย"><img src="images/participant-input.webp" width="306" height="232" alt="รูปถ่ายผู้ทดสอบในกรอบภาพหน้าโปรไฟล์ พร้อมปุ่มอัปโหลดรูปและถ่ายเลย" loading="lazy"></button>
+        <figcaption><p class="eyebrow" lang="en">Profile photo</p><h3>เตรียมรูปของผู้ลองชุด</h3><p>ในหน้า <span lang="en">INFORMATION</span> ผู้ทดสอบอัปโหลดรูปถ่ายหรือเปิดกล้องถ่ายในเบราว์เซอร์ ภาพตัวอย่างนี้เป็นรูปบุคคลที่ปรากฏในขั้นสร้างโปรไฟล์ เมื่อ <time datetime="2026-08-22T15:11:03+07:00">22 สิงหาคม 2569 เวลา 15:11:03 น.</time></p><p>หน้าจอนี้ยังไม่มีชื่อผู้ทดสอบหรือข้อมูลเชื่อมไปยังลุคที่สร้าง</p></figcaption>
+      </figure>
+      <ol class="steps">
+        <li><h3>เพิ่มภาพสินค้า</h3><p>อัปโหลดรูปหรือเปิดกล้อง เมื่อเห็น <b lang="en">READY</b> ให้ตรวจภาพ ตั้งชื่อ เลือกประเภท แล้วกด <span lang="en">ADD TO COLLECTION</span> เพื่อเก็บชิ้นนั้นเข้าตู้</p></li>
+        <li><h3>เลือกชิ้นที่จะลอง</h3><p>เปิดหน้า “ลองชุด” เลือกเสื้อกับกางเกงหรือเดรส เพิ่มรองเท้าหรือเครื่องประดับตามต้องการ ตรวจชิ้นที่เลือก แล้วกด “สร้างลุค”</p></li>
+        <li><h3>รอภาพผลลัพธ์</h3><p>ระหว่างรอ หน้าจอขึ้น “กำลังจำลองให้คนนี้ใส่ชุดที่เลือก...” เมื่อภาพเสร็จ หน้า “ลุคที่สร้าง” จะแสดง <b lang="en">GENERATED</b> พร้อมภาพและรายการสินค้า</p></li>
+        <li><h3>ตั้งชื่อแล้วบันทึก</h3><p>ตรวจภาพ ใส่ชื่อสไตล์ แล้วกด “บันทึกลุค” การสร้างภาพเสร็จและการบันทึกลุคเป็นคนละขั้นตอน</p></li>
+      </ol>
+      <div class="process-images">
+        <figure class="shot"><button class="photo-link" type="button" aria-haspopup="dialog" aria-label="ขยายภาพ · หน้าตรวจภาพเสื้อเชิ้ต แสดง READY พร้อมช่องชื่อ ประเภท และปุ่มเพิ่มในคอลเลกชัน"><img src="images/product-preview.webp" alt="หน้าตรวจภาพเสื้อเชิ้ต แสดง READY พร้อมช่องชื่อ ประเภท และปุ่มเพิ่มในคอลเลกชัน" loading="lazy"></button><figcaption><b>พร้อมเก็บสินค้า</b> ป้าย <span lang="en">READY</span> อยู่บนภาพเสื้อก่อนเพิ่มเข้าตู้</figcaption></figure>
+        <figure class="shot"><button class="photo-link" type="button" aria-haspopup="dialog" aria-label="ขยายภาพ · หน้าลองชุดมีเสื้อกีฬาสีน้ำเงินและกางเกง พร้อมข้อความกำลังจำลองชุด"><img src="images/test-selection.webp" alt="หน้าลองชุดมีเสื้อกีฬาสีน้ำเงินและกางเกง พร้อมข้อความกำลังจำลองชุด" loading="lazy"></button><figcaption><b>กำลังประมวลผล</b> รอบนี้เลือกเสื้อกีฬากับกางเกงไว้สองชิ้น</figcaption></figure>
+      </div>
+      <p class="note">ภาพประกอบแต่ละขั้นมาจากการทดสอบคนละรอบ จึงใช้ดูความหมายของสถานะได้ โดยไม่จำเป็นต้องจับคู่ชุดข้ามภาพ</p>
+    </section>
+
+    <section id="testers" class="chapter wrap" aria-labelledby="testers-title">
+      <div class="section-head"><p class="eyebrow" lang="en">Try-on results</p><h2 id="testers-title">ภาพผลลองชุดของผู้ทดสอบ</h2><p>ภาพบุคคลในส่วนนี้เป็นภาพที่ระบบสร้างระหว่างการทดสอบ เวลาใต้ภาพเป็นเวลาสร้างลุควันที่ 22 สิงหาคม 2569 ตามเวลาไทย</p></div>
+      <div class="result-pair">
+        <figure class="result-detail"><button class="photo-link" type="button" aria-haspopup="dialog" aria-label="ขยายภาพ · หน้าผลของ BOOK แสดง GENERATED ภาพลองชุดเสื้อสีส้ม และสินค้าสี่ชิ้น"><img src="images/book.webp" alt="หน้าผลของ BOOK แสดง GENERATED ภาพลองชุดเสื้อสีส้ม และสินค้าสี่ชิ้น" loading="lazy"></button><figcaption><div><h3>Book</h3><time datetime="2026-08-22T17:15+07:00">17:15 น.</time></div><p>ป้าย <b lang="en">GENERATED</b> ระบุว่าใช้ 4 ชิ้น ได้แก่ เสื้อยืด CARNIVAL กางเกงขาสั้น Stussy นาฬิกา Citizen และรองเท้า Adidas</p></figcaption></figure>
+        <figure class="result-detail"><button class="photo-link" type="button" aria-haspopup="dialog" aria-label="ขยายภาพ · หน้าผลของซัน แสดง GENERATED ภาพฮู้ดดำกับกางเกงแดงดำ และสินค้าสามชิ้น"><img src="images/sun.webp" alt="หน้าผลของซัน แสดง GENERATED ภาพฮู้ดดำกับกางเกงแดงดำ และสินค้าสามชิ้น" loading="lazy"></button><figcaption><div><h3>ซัน</h3><time datetime="2026-08-22T16:55+07:00">16:55 น.</time></div><p>ป้าย <b lang="en">GENERATED</b> ระบุว่าใช้ 3 ชิ้น ได้แก่ ฮู้ด BOXRAW กางเกงแทร็กสูท BOXRAW และรองเท้าสีเทา Breaker</p></figcaption></figure>
+      </div>
+      <h3 class="subhead">ลุคในแกลเลอรี</h3>
+      <div class="gallery">
+        <figure><button class="photo-link" type="button" aria-haspopup="dialog" aria-label="ขยายภาพ · การ์ดผลเสื้อเชิ้ตสีน้ำตาลติดชื่อ john"><img src="images/john-brown.webp" alt="การ์ดผลเสื้อเชิ้ตสีน้ำตาลติดชื่อ john" loading="lazy"></button><figcaption><h4>John · เชิ้ตน้ำตาล</h4><time datetime="2026-08-22T15:33:55+07:00">15:33:55 น.</time></figcaption></figure>
+        <figure><button class="photo-link" type="button" aria-haspopup="dialog" aria-label="ขยายภาพ · การ์ดผลเสื้อกีฬาสีน้ำเงินติดชื่อ john"><img src="images/john-sport.webp" alt="การ์ดผลเสื้อกีฬาสีน้ำเงินติดชื่อ john" loading="lazy"></button><figcaption><h4>John · เสื้อกีฬา</h4><time datetime="2026-08-22T15:54:14+07:00">15:54:14 น.</time></figcaption></figure>
+        <figure><button class="photo-link" type="button" aria-haspopup="dialog" aria-label="ขยายภาพ · ภาพผลลองชุดเดรสสีเขียวของโบนัสตามคำยืนยันของเจ้าของโปรเจกต์"><img src="images/bonus.webp" alt="ภาพผลลองชุดเดรสสีเขียวของโบนัสตามคำยืนยันของเจ้าของโปรเจกต์" loading="lazy"></button><figcaption><h4>โบนัส · เดรสเขียว</h4><time datetime="2026-08-22T16:09:51+07:00">16:09:51 น.</time></figcaption></figure>
+        <figure><button class="photo-link" type="button" aria-haspopup="dialog" aria-label="ขยายภาพ · ภาพผลลองชุดเสื้อสายเดี่ยวกับกางเกงช้างของแก้มตามคำยืนยันของเจ้าของโปรเจกต์"><img src="images/gam.webp" alt="ภาพผลลองชุดเสื้อสายเดี่ยวกับกางเกงช้างของแก้มตามคำยืนยันของเจ้าของโปรเจกต์" loading="lazy"></button><figcaption><h4>แก้ม · กางเกงช้าง</h4><time datetime="2026-08-22T16:08:14+07:00">16:08:14 น.</time></figcaption></figure>
+      </div>
+      <div class="attribution"><h3>ที่มาของชื่อ</h3><p>แกลเลอรีวันที่ 23 สิงหาคมติดป้าย <b lang="en">john</b> ใต้ทั้งลุคเชิ้ตน้ำตาลและเสื้อกีฬา วันที่ 24 สิงหาคม ลุคเชิ้ตน้ำตาลภาพเดิมขึ้นว่า “ไม่พบชื่อ” ภาพที่เก็บไว้ไม่ได้บอกว่าใครกดอัปโหลดเสื้อเชิ้ต</p><p>เจ้าของโปรเจกต์ยืนยันว่าเดรสเขียวเป็นลุคของ <b>โบนัส</b> และแก้ชื่อผู้ทดสอบในลุคกางเกงช้างเป็น <b>แก้ม</b> แม้การ์ดเดิมจะแสดงชื่อ <span lang="en">bonus</span></p></div>
+    </section>
+
+    <section id="system" class="chapter wrap" aria-labelledby="system-title">
+      <div class="section-head"><p class="eyebrow" lang="en">System design</p><h2 id="system-title">ระบบสร้างลุคอย่างไร</h2><p>ระบบนำรูปต้นแบบของผู้ทดสอบและรายการสินค้าที่เลือกมาสร้างภาพจำลอง หน้าผลแสดงภาพกลับมาพร้อมรายการชิ้นที่ใช้ ผู้ใช้จึงตรวจได้ว่าระบบนำอะไรมาใส่ในลุคนั้น</p></div>
+      <aside class="source-version"><h3>รุ่นใน Git วันที่ 22 สิงหาคม</h3>
+<p>ในโค้ดที่บันทึกวันนั้น เบราว์เซอร์จำโปรไฟล์ ตู้เสื้อผ้า และชุดที่บันทึกไว้ เมื่อกดสร้างลุค Next.js API เตรียมรูปผู้ลองและรูปสินค้าที่เลือก ส่งให้ Gemini บน Vertex AI แล้วส่งที่อยู่ภาพผลกลับมาที่หน้าลุค</p>
+<div class="runtime-flow" aria-label="ลำดับสร้างลุคของรุ่นใน Git"><span>ผู้ลองเลือกสินค้า</span><b aria-hidden="true">→</b><span>Next.js API</span><b aria-hidden="true">⇄</b><span>Gemini บน Vertex AI</span></div>
+<p class="version-caption">รูปโปรไฟล์อยู่ใน IndexedDB ของเบราว์เซอร์ ส่วนเซิร์ฟเวอร์เก็บไฟล์ภาพในหน่วยความจำ เมื่อโปรเซสเริ่มใหม่ ที่อยู่ภาพเดิมจึงอาจเปิดไม่ได้
+<a href="https://github.com/l3lackl3ook/HelloCursor/blob/a0d4c0a21ada9fba57169b93355cfc11842eae31/cursor-build/src/lib/client-session.ts">การเก็บข้อมูลในเบราว์เซอร์</a> · <a href="https://github.com/l3lackl3ook/HelloCursor/blob/a0d4c0a21ada9fba57169b93355cfc11842eae31/cursor-build/src/lib/media.ts">การเก็บภาพ</a> · <a href="https://github.com/l3lackl3ook/HelloCursor/blob/a0d4c0a21ada9fba57169b93355cfc11842eae31/cursor-build/src/app/api/try-on/route.ts">การสร้างลุค</a></p></aside>
+<h3 class="subhead">รุ่นที่เพิ่มการเก็บข้อมูลลงดิสก์บน Mac</h3>
+<div class="ootd-sys" lang="th">
+<p class="sd-scope">ผังนี้แสดงรุ่นที่กู้จาก Cursor Local History บน Mac ในเดือนสิงหาคม 2569 ส่วน SQLite อ้างอิงประวัติโค้ดวันที่ 24–25 สิงหาคม ยังไม่มีการตรวจโครงสร้างฐานข้อมูลที่รันอยู่บน production</p>
+<figure aria-label="เส้นทางข้อมูลระหว่างผู้ใช้ เว็บ API บริการสร้างภาพ และที่เก็บข้อมูล">
+ <div class="sd-node sd-front"><strong>ผู้ใช้ผ่านเว็บ Next.js Studio</strong><span>กรอกชื่อและรูปบุคคล เพิ่มสินค้า เลือกชุด และดูภาพจำลอง</span></div>
+ <div class="sd-two">↕ <small>ส่งคำขอ HTTP และรับข้อมูล JSON</small></div>
+ <div class="sd-node sd-api"><strong>Next.js API</strong><span>จัดการโปรไฟล์และคอลเลกชัน เตรียมรูปอ้างอิง สร้างและบันทึกลุค</span></div>
+ <div class="sd-branches">
+  <div class="sd-node"><strong>Gemini</strong><span>รับภาพบุคคล ภาพเสื้อผ้า และคำสั่งจัดชุด ส่งภาพจำลองกลับให้ API</span></div>
+  <div class="sd-node"><strong>ไฟล์ภาพ</strong><span><code>data/media/</code> เก็บภาพจากข้อมูลที่ผู้ใช้อัปโหลดและภาพผล ระบบใช้ <code>/api/media/{id}</code> เป็นที่อยู่ภาพ</span></div>
+  <div class="sd-node"><strong>SQLite</strong><span><code>data/ootd.sqlite</code> เก็บผู้ใช้ รายการสินค้า ประวัติการสร้าง และลุคที่บันทึก พร้อมที่อยู่ของภาพ</span></div>
+ </div>
+ <figcaption>บริการสร้างภาพส่งผลให้ API ก่อนที่ Studio จะเปิดภาพตามที่อยู่ที่ได้รับ เส้นด้านล่างแสดงบริการและที่เก็บข้อมูลที่ API ใช้งาน</figcaption>
+</figure>
+<dl class="sd-flows">
+ <div class="sd-row"><dt>ตั้งโปรไฟล์</dt><dd><code>POST /api/profile</code> รับรหัสเซสชัน ชื่อ และรูปบุคคล บันทึกรูปพร้อมข้อมูลผู้ใช้ แล้วตอบกลับด้วยโปรไฟล์</dd></div>
+ <div class="sd-row"><dt>เพิ่มสินค้า</dt><dd>หน้าเพิ่มสินค้าส่งรูปไปที่ <code>/api/cutout</code> และ <code>/api/item-analyze</code> เพื่อรับภาพตัดพื้นหลัง ชื่อ และหมวดหมู่ เมื่อผู้ใช้ยืนยัน หน้าเว็บส่งชื่อ หมวดหมู่ และรูปไปที่ <code>POST /api/catalog</code> แล้วนำสินค้าที่ตอบกลับไปแสดงในคอลเลกชัน</dd></div>
+ <div class="sd-row"><dt>สร้างภาพลองชุด</dt><dd><code>POST /api/try-on</code> รับรูปบุคคล รหัสสินค้าที่เลือก รูปอ้างอิง และคำขอแต่งตัว ระบบเตรียมรูปเสื้อผ้าสูงสุด 4 ชิ้นให้ Gemini เมื่อสำเร็จจะตอบด้วย <code>tryOnUrl</code> รายการที่เลือก ชื่อโมเดล และเวลาสร้าง เพื่อเปิดหน้าผลลัพธ์</dd></div>
+ <div class="sd-row"><dt>บันทึกและเปิดดูลุค</dt><dd><code>POST /api/outfits</code> รับชื่อลุค รหัสสินค้า และที่อยู่ภาพ แล้วส่งลุคที่บันทึกกลับมา ส่วน <code>GET /api/outfits</code> ส่งรายการลุค ภาพ และผู้ใช้สำหรับหน้ารวม</dd></div>
+</dl>
+<p class="sd-source">หลักฐานจากซอร์สรุ่น Mac ได้แก่หน้า <code>studio/item</code> และ <code>studio/test</code> เส้นทาง API ใน <code>src/app/api</code> และโค้ดจัดเก็บใน <code>src/lib/paths.ts</code>, <code>media.ts</code> และ <code>usage.ts</code></p>
+</div>
+
+    </section>
+    <section id="database" class="chapter wrap" aria-labelledby="database-title">
+      <div class="section-head"><p class="eyebrow" lang="en">Data model</p><h2 id="database-title">ข้อมูลที่เชื่อมกันในหนึ่งลุค</h2><p>สินค้าแต่ละชิ้นมีรูป ชื่อ และประเภท เมื่อนำหลายชิ้นมาลองพร้อมกัน หน้าผลจะแสดงชิ้นที่ใช้คู่กับภาพจำลอง ส่วนแกลเลอรีแสดงลุคพร้อมชื่อและเวลาที่สร้าง</p></div>
+
+<div class="ootd-db" lang="th">
+<p class="dd-scope">ผังข้อมูลนี้อ่านจากคำสั่งสร้างตาราง SQLite ใน Cursor Local History บน Mac วันที่ 24–25 สิงหาคม 2569 ยังไม่มีการตรวจโครงสร้างฐานข้อมูลที่รันอยู่บน production</p>
+<figure aria-label="แผนภาพความสัมพันธ์ข้อมูลของผู้ใช้กับห้าตาราง">
+ <div class="dd-graph">
+  <div class="dd-parent"><strong><code>visitors</code></strong><span class="dd-desc">ผู้ใช้ 1 ราย</span><span class="dd-desc"><code>id</code> · PK</span></div>
+  <div class="dd-children">
+   <div class="dd-child"><strong><code>collections</code></strong><span class="dd-link">0..n รายการสินค้า</span><span class="dd-desc"><code>id</code> · PK　<code>visitor_id</code> · ต้องมีค่า</span></div>
+   <div class="dd-child"><strong><code>generations</code></strong><span class="dd-link">0..n ครั้งที่สร้างภาพ</span><span class="dd-desc"><code>id</code> · PK　<code>visitor_id</code> · ต้องมีค่า</span></div>
+   <div class="dd-child"><strong><code>outfits</code></strong><span class="dd-link">0..n ลุคที่ตั้งชื่อและบันทึก</span><span class="dd-desc"><code>id</code> · PK　<code>visitor_id</code> · ต้องมีค่า</span></div>
+   <div class="dd-child"><strong><code>photos</code></strong><span class="dd-link">0..n รายการภาพ</span><span class="dd-desc"><code>id</code> · PK　<code>visitor_id</code> · เป็น NULL ได้</span></div>
+   <div class="dd-child"><strong><code>activity_logs</code></strong><span class="dd-link">0..n เหตุการณ์</span><span class="dd-desc"><code>id</code> · PK　<code>visitor_id</code> · เป็น NULL ได้</span></div>
+  </div>
+ </div>
+ <figcaption>เส้นแสดงความสัมพันธ์ที่แอปใช้ค้นข้อมูลผ่าน <code>visitor_id</code> ผู้ใช้คนหนึ่งมีข้อมูลในแต่ละตารางได้ตั้งแต่ศูนย์ถึงหลายรายการ คำสั่งสร้างตารางไม่มีข้อบังคับ <code>FOREIGN KEY</code> ฐานข้อมูลจึงอนุญาตให้รหัสที่เก็บไว้ไม่มีผู้ใช้ตรงกัน ส่วนภาพและเหตุการณ์ยังบันทึกโดยเว้นรหัสผู้ใช้ได้</figcaption>
+</figure>
+<p class="dd-title">พจนานุกรมข้อมูลเฉพาะฟิลด์ที่ใช้ในผัง</p>
+<dl class="dd-dict">
+ <div class="dd-line"><dt><code>visitors</code></dt><dd><code>id</code> เป็นรหัสหลักของผู้ใช้ <code>session_id</code> ระบุเซสชัน <code>name</code> เก็บชื่อที่ใช้ในระบบ และ <code>face_url</code> ระบุที่อยู่ภาพโปรไฟล์</dd></div>
+ <div class="dd-line"><dt><code>collections</code></dt><dd><code>item_id</code> ระบุสินค้า <code>item_json</code> เก็บรายละเอียดสินค้าเป็นข้อความ JSON และ <code>image_url</code> ระบุที่อยู่ภาพ คู่ <code>(visitor_id, item_id)</code> ต้องไม่ซ้ำกันตามข้อกำหนด <code>UNIQUE</code></dd></div>
+ <div class="dd-line"><dt><code>generations</code></dt><dd><code>media_id</code> และ <code>image_url</code> ระบุรูปผลลัพธ์ <code>item_ids</code> เก็บรหัสสินค้าที่ใช้เป็นรายการ JSON <code>model</code>, <code>status</code> และ <code>generated_at</code> บอกโมเดล สถานะ และเวลาที่สร้าง</dd></div>
+ <div class="dd-line"><dt><code>outfits</code></dt><dd><code>name</code> และ <code>saved_at</code> เก็บชื่อลุคและเวลาบันทึก <code>item_ids</code> เป็นรายการรหัสสินค้าในข้อความ JSON ส่วน <code>image_url</code> เป็นที่อยู่ภาพของลุค</dd></div>
+ <div class="dd-line"><dt><code>photos</code></dt><dd><code>kind</code> แยกประเภทภาพ เช่น ภาพบุคคล (<code>face</code>) ภาพจากกล้องหรือการอัปโหลด (<code>camera</code>) และภาพลุค (<code>style</code>) ตารางเก็บ <code>media_id</code> พร้อม <code>image_url</code> โดยกำหนดให้มีค่าใน <code>image_url</code> เสมอ</dd></div>
+ <div class="dd-line"><dt><code>activity_logs</code></dt><dd><code>id</code> เป็นจำนวนเต็มที่เพิ่มอัตโนมัติ <code>kind</code>, <code>path</code> และ <code>logged_at</code> บอกชนิดเหตุการณ์ เส้นทาง และเวลาลงบันทึก เส้นทางลองชุดบางจุดส่งรหัสเซสชันเข้า <code>visitor_id</code> การหาผู้ใช้จากเหตุการณ์จึงต้องตรวจรหัสที่บันทึกจริง</dd></div>
+</dl>
+<p class="dd-source">PK หมายถึงคีย์หลักของแต่ละตาราง ทั้งห้าตารางนอกเหนือจาก <code>activity_logs</code> ใช้ <code>id</code> ชนิด TEXT หลักฐานจาก <code>src/lib/db.ts</code> ส่วนการบันทึกอ่านประกอบจาก <code>src/lib/usage.ts</code> และ <code>src/app/api/try-on/route.ts</code></p>
+</div>
+
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="portfolio-back" href="/#case-ootd">กลับไปหน้ากรณีศึกษา OOTDwithU<span>withU</span></a><a href="#start">กลับไปด้านบน ↑</a></div></footer>
+<dialog id="photo-viewer" aria-labelledby="photo-title"><form method="dialog"><img alt=""><p id="photo-title"></p><button type="submit" autofocus>ปิดภาพ</button></form></dialog><script defer src="viewer.js"></script></body>
+</html>
