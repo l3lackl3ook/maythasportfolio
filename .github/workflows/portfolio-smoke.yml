@@ -24,10 +24,13 @@ jobs:
         shell: bash
         run: |
           files=(index.html assets/portfolio-reader.js assets/portfolio-reader.css assets/tiger-menu.js assets/projects/orbital-earth.webp assets/projects/ootd-workspace.webp assets/projects/story-bridge.mp4 assets/projects/qoder-poster.webp assets/projects/atlas/office-floor.webp assets/projects/atlas/ootd-shirt-upload.webp assets/projects/atlas/thai-employee-dashboard.webp assets/projects/atlas/mustherd-aqs.webp assets/story/mustherd-trending.webp assets/projects/atlas/thaiwatsadu-login.webp assets/projects/atlas/sql-3.webp)
+          python tools/render_portfolio.py "$RUNNER_TEMP/index.html"
           for attempt in {1..48}; do
             matched=true
             for file in "${files[@]}"; do
-              if ! curl -fsS --max-time 12 "https://maythas.tech/$file" -o /tmp/release-file || ! cmp -s "$file" /tmp/release-file; then
+              expected="$file"
+              if [[ "$file" == index.html ]]; then expected="$RUNNER_TEMP/index.html"; fi
+              if ! curl -fsS --max-time 12 "https://maythas.tech/$file" -o /tmp/release-file || ! cmp -s "$expected" /tmp/release-file; then
                 matched=false
                 break
               fi

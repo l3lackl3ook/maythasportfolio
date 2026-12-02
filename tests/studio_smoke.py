@@ -4,9 +4,12 @@ import argparse
 import functools
 import os
 import re
+import subprocess
+import sys
 from contextlib import contextmanager
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
@@ -21,15 +24,24 @@ def site_url(url):
     if url:
         yield url.rstrip("/") + "/"
         return
-    handler = functools.partial(SimpleHTTPRequestHandler, directory=ROOT)
-    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
-        thread = Thread(target=server.serve_forever, daemon=True)
-        thread.start()
-        try:
-            yield f"http://127.0.0.1:{server.server_port}/"
-        finally:
-            server.shutdown()
-            thread.join()
+    with TemporaryDirectory() as directory:
+        rendered = Path(directory) / "index.html"
+        subprocess.run([sys.executable, str(ROOT / "tools/render_portfolio.py"), str(rendered)], check=True)
+
+        class PortfolioHandler(SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                local = Path(super().translate_path(path))
+                return str(rendered) if local in (ROOT, ROOT / "index.html") else str(local)
+
+        handler = functools.partial(PortfolioHandler, directory=ROOT)
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                yield f"http://127.0.0.1:{server.server_port}/"
+            finally:
+                server.shutdown()
+                thread.join()
 
 
 def check_pages(browser, url):
@@ -106,6 +118,26 @@ def check_pages(browser, url):
     for path in ("mustherd","snooplens","dencrm","leave","growfox","marketing","blogeveryday"):
         response = page.request.get(url + f"assets/live/{path}-public.webp")
         assert response.ok and response.body()[8:12] == b"WEBP"
+    # AI Response production evidence
+    page.goto(url + "#case-search")
+    ai_case = page.locator("#case-search")
+    expect(ai_case.locator(".case-hero .shot-frame:visible img")).to_have_attribute("src", 'assets/projects/ai-visibility/ai-overview-response-a6949f982743.webp')
+    expect(ai_case.locator(".case-hero .shot-frame:visible .en")).to_have_text('Google AI Overview describes how SCG Heim’s Air Factory System circulates fresh air in a sealed home. The saved answer lists the brand first and shows six sources.')
+    results = ai_case.locator("#case-search-provider-results")
+    expect(results.locator("h2 .en")).to_contain_text('SCG Heim')
+    assert results.locator("dt").all_text_contents() == ['ChatGPT', 'Gemini', 'AI Overview', 'Perplexity']
+    assert results.locator("dd strong").all_text_contents() == ['50%', '50%', '87.9%', '28.6%']
+    expect(ai_case.locator(".gallery-slides .shot-frame").nth(1).locator("img")).to_have_attribute("src", 'assets/projects/ai-visibility/four-engine-visibility-0056d9a677c7.webp')
+    assert results.locator("dd .en").all_text_contents() == [' · 7/14 answers · average position 1', ' · 7/14 answers · average position 1', ' · 58/66 answers · average position 1', ' · 4/14 answers · average position 1.2']
+    shots = ai_case.locator(".gallery-slides .shot-frame")
+    assert shots.evaluate_all("frames => frames.map(frame => frame.getAttribute('href'))") == [
+        'assets/projects/ai-visibility/ai-overview-response-a6949f982743.webp',
+        'assets/projects/ai-visibility/four-engine-visibility-0056d9a677c7.webp',
+        'assets/projects/ai-visibility/chatgpt-response-df67f8ab9005.webp',
+        'assets/projects/ai-visibility/gemini-response-d86424000314.webp',
+        'assets/projects/ai-visibility/perplexity-response-72b68ce88df2.webp',
+    ]
+    # End AI Response production evidence
     page.goto(url + "#case-marketing")
     page.locator("#case-marketing .module-link").click()
     expect(page.locator("#case-marketing-modules h2")).to_be_in_viewport()
@@ -142,11 +174,11 @@ def check_pages(browser, url):
 def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
-    for key, count in [("case-mustherd",7), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",13),
+    for key, count in [("case-mustherd",15), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",13),
                        ("case-leave",4), ("case-snooplens",11), ("case-coins",1),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",7), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",8),
-                       ("case-search",2), ("case-arena",2), ("case-media",1), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
+                       ("case-search",5), ("case-arena",2), ("case-media",1), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
                        ("case-storytelling",5), ("case-iot",5), ("case-qoder",1), ("case-intern-film",1), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
         entry = page.locator("#" + key)
@@ -174,6 +206,31 @@ def check_galleries(browser, url):
     page.locator('[data-tm-lang="en"]').click()
     page.locator('[data-tm-ask="hours"]').click()
     expect(page.locator('[data-tm-log]')).to_contain_text("17:00")
+    page.close()
+
+
+def check_mustherd_diagrams(browser, url):
+    page = browser.new_page(viewport={"width": 390, "height": 840})
+    page.goto(url + "#case-mustherd-diagrams")
+    diagram = page.locator("#case-mustherd-diagrams")
+    expect(diagram.locator("h2")).to_be_in_viewport()
+    expect(diagram.locator("#mh-tab-campaign")).to_be_checked()
+    views = [
+        ("campaign", "From sign-in to campaign results", "จากการเข้าสู่ระบบสู่ผลแคมเปญ"),
+        ("roles", "Who can do what", "แต่ละบทบาทใช้งานอะไรได้บ้าง"),
+        ("data", "From source data to reporting", "จากแหล่งข้อมูลสู่รายงาน"),
+    ]
+    for lang in ("en", "th"):
+        page.locator(f'[data-lang="{lang}"]').click()
+        for mode, english, thai in views:
+            diagram.locator(f'label[for="mh-tab-{mode}"]').click()
+            expect(diagram.locator(f"#mh-tab-{mode}")).to_be_checked()
+            expect(diagram.locator(".mh-panel:visible")).to_have_count(1)
+            panel = diagram.locator(f"#mh-panel-{mode}")
+            expect(panel.locator(f"h3 .{lang}")).to_be_visible()
+            expect(panel.locator(f"h3 .{lang}")).to_have_text(english if lang == "en" else thai)
+            assert panel.locator("h4:visible").count() >= 3
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.close()
 
 
@@ -212,6 +269,7 @@ if __name__ == "__main__":
         try:
             check_pages(chromium, base)
             check_galleries(chromium, base)
+            check_mustherd_diagrams(chromium, base)
             check_mobile(chromium, base)
         finally:
             chromium.close()

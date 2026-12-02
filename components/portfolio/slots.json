@@ -1,0 +1,160 @@
+[
+  {
+    "name": "mustherd-stylesheet",
+    "scope": "head",
+    "element": {
+      "tag": "link",
+      "href": "assets/projects/ootdwithu/roster-links.css"
+    },
+    "sha256": "373732830d3cef832c30e2c018bf368259555ce127be800acc048e6da7c6dccc",
+    "mode": "after"
+  },
+  {
+    "name": "mustherd-diagram-link",
+    "scope": "case-mustherd",
+    "element": {
+      "tag": "a",
+      "href": "#case-mustherd-screens"
+    },
+    "sha256": "46e0dc0f3642256ea7b763dc6a571478a99d378cb5a5a06f1a413487c58f8e24",
+    "mode": "after"
+  },
+  {
+    "name": "mustherd-profile-screens",
+    "scope": "case-mustherd",
+    "element": {
+      "tag": "a",
+      "href": "assets/projects/mustherd-live/discovery-twitter-5cca4728fc40.webp"
+    },
+    "sha256": "d7e30c2563aff839ad7edeb78a47cd255e4db1c234acc809e46b081faeedee52",
+    "mode": "after"
+  },
+  {
+    "name": "mustherd-system-flow",
+    "scope": "case-mustherd",
+    "element": {
+      "tag": "section",
+      "class": "workflow-links"
+    },
+    "sha256": "78aa5ae8269117812f1efb53523abd691b07e3c979476b068d2d0f81738589d2",
+    "mode": "before"
+  },
+  {
+    "name": "mustherd-old-flow",
+    "scope": "case-mustherd",
+    "element": {
+      "tag": "div",
+      "class": "flow-strip"
+    },
+    "sha256": "f22e555ee5cdcf6a3cd06d5277148cbeea97c3730181d7cb03372c8bb1199d4d",
+    "mode": "remove"
+  },
+  {
+    "name": "marketing-visibility-screen",
+    "scope": "case-marketing",
+    "element": {
+      "tag": "a",
+      "href": "assets/projects/mkt-ai-seo.webp"
+    },
+    "sha256": "877316ffe85121b3ef3c95dbc83b890b78f5a75f7ec128a1bdd5fed125734fc3",
+    "mode": "replace"
+  },
+  {
+    "name": "marketing-visibility-link",
+    "scope": "case-marketing",
+    "element": {
+      "tag": "a",
+      "href": "#case-search"
+    },
+    "sha256": "951e7e73d0c9c34456f0fc73b33de73c187d3f86693d0e3ae906033714539691",
+    "mode": "replace"
+  },
+  {
+    "name": "visibility-intro",
+    "scope": "case-search",
+    "element": {
+      "tag": "p"
+    },
+    "sha256": "dd05f9488ec3a4919ebb1ff3e3599d5235d2e490736eef479d0990f092f50bc8",
+    "mode": "replace"
+  },
+  {
+    "name": "visibility-provider-count",
+    "scope": "case-search",
+    "element": {
+      "tag": "div",
+      "class": "one-fact"
+    },
+    "sha256": "dd26d017b004bc24be0c4a7bd231017405425c47b8195bfe66b4181e1648cd6a",
+    "mode": "replace"
+  },
+  {
+    "name": "visibility-ai-responses",
+    "scope": "case-search",
+    "element": {
+      "tag": "div",
+      "class": "gallery-slides"
+    },
+    "sha256": "c00cd1ef6fbce1fded0ef64dfe57f1d7776c4518a5c919364dd166a711a2248d",
+    "mode": "replace"
+  },
+  {
+    "name": "visibility-workflows",
+    "scope": "case-search",
+    "element": {
+      "tag": "dl"
+    },
+    "sha256": "b1311d011c626c4642b80ddd9b6bda68e5461c0f0ef8284907683fbee7517401",
+    "mode": "replace"
+  },
+  {
+    "name": "visibility-summary-en",
+    "scope": "case-search",
+    "element": {
+      "tag": "p",
+      "class": "sys-summary en"
+    },
+    "sha256": "2c03b7b269eacc68ed91c511aa28f517ab02ee7d7fd7676c648bd2a9c1029743",
+    "mode": "replace"
+  },
+  {
+    "name": "visibility-summary-th",
+    "scope": "case-search",
+    "element": {
+      "tag": "p",
+      "class": "sys-summary th"
+    },
+    "sha256": "cb25a6f5b5e873b06084489f3d184622ec6bb48bca4b2e832ea29a163dbe6652",
+    "mode": "replace"
+  },
+  {
+    "name": "visibility-workflow-strip",
+    "scope": "case-search",
+    "element": {
+      "tag": "div",
+      "class": "flow-strip"
+    },
+    "sha256": "6cea1c6530cc0e35d30a43c33c1b2a5eec38920be94372617864e84addf8a971",
+    "mode": "replace"
+  },
+  {
+    "name": "visibility-provider-detail",
+    "scope": "case-search",
+    "element": {
+      "tag": "div",
+      "class": "sys-col"
+    },
+    "sha256": "25bcb3bded2ca5c3d674c04a1a02e473bcb30c8d49c4e98bd41b83c3577bc1ff",
+    "mode": "replace"
+  },
+  {
+    "name": "visibility-platform-results",
+    "scope": "case-search",
+    "element": {
+      "tag": "div",
+      "class": "case-hero"
+    },
+    "sha256": "da5d611752c45f0a24b56432be02e6e5dd84e468cad5c36a095a38f38698cd3c",
+    "mode": "after"
+  }
+]

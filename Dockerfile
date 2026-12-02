@@ -1,3 +1,10 @@
+FROM python:3.12-alpine AS render
+WORKDIR /source
+COPY index.html ./
+COPY components/portfolio/ ./components/portfolio/
+COPY tools/render_portfolio.py ./tools/render_portfolio.py
+RUN python tools/render_portfolio.py /output/index.html
+
 FROM caddy:2-alpine
 WORKDIR /srv
 COPY Caddyfile /etc/caddy/Caddyfile
@@ -6,4 +13,5 @@ COPY assets/live/ ./assets/live/
 COPY assets/story/ ./assets/story/
 COPY assets/projects/ ./assets/projects/
 COPY assets/certs/ ./assets/certs/
-COPY ["index.html", "portfolio.html", "favicon.ico", "Maythas-site-logo.png", "Maythas Bodkennari My Picture.png", "Maythas_Bodkennari_Portfolio_2026.pdf", "./"]
+COPY ["portfolio.html", "favicon.ico", "Maythas-site-logo.png", "Maythas Bodkennari My Picture.png", "Maythas_Bodkennari_Portfolio_2026.pdf", "./"]
+COPY --from=render /output/index.html ./index.html
