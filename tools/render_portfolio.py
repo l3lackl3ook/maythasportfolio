@@ -1,5 +1,7 @@
 """Compose reviewed portfolio fragments into the public HTML using the Python standard library."""
 import argparse
+from html import escape
+import re
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
@@ -8,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FRAGMENTS = ROOT / 'components/portfolio'
-SCOPES = {'head', 'case-mustherd', 'case-marketing', 'case-search'}
+SCOPES = {'head', 'cover', 'case-mustherd', 'case-marketing', 'case-search'}
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
 
 
@@ -21,6 +23,7 @@ class Elements(HTMLParser):
         for line in source.splitlines(keepends=True):
             self.line_offsets.append(self.line_offsets[-1] + len(line))
         self.stack = []
+        self.elements = []
         self.by_scope = {scope: [] for scope in SCOPES}
         self.feed(source)
         self.close()
@@ -34,10 +37,11 @@ class Elements(HTMLParser):
         scope = self.stack[-1][0] if self.stack else None
         if tag == 'head':
             scope = 'head'
-        elif tag == 'article':
+        elif tag == 'article' or (tag == 'section' and attributes.get('id') == 'cover'):
             scope = attributes.get('id')
         start = self.position()
         record = [tag, attributes, start, start + len(self.get_starttag_text())]
+        self.elements.append(record)
         if scope in self.by_scope:
             self.by_scope[scope].append(record)
         if tag not in VOID:
@@ -55,6 +59,111 @@ class Elements(HTMLParser):
         self.handle_starttag(tag, attrs)
         if tag not in VOID:
             self.handle_endtag(tag)
+
+
+DESIGN_PATH = "assets/projects/system-design/"
+ENGINEERING_NOTES = {
+    "case-data-ingestion": "case-mustherd",
+    "case-brand-affinity": "case-mustherd",
+    "case-lead-handoff": "case-dencrm",
+}
+REFUSS_SCREENS = [
+    ("refuss-dec-trend.jpg", "Daily Trend in Google Sheets tracks referring domains, domain rating and keyword positions by snapshot date.", "Daily Trend ใน Google Sheets แสดงโดเมนที่ลิงก์เข้า Domain Rating และอันดับคีย์เวิร์ดตามวันที่บันทึก"),
+    ("refuss-latest-crawl.jpg", "Latest Crawl records the crawl date, site health score, and counts of errors, warnings and notices.", "Latest Crawl แสดงวันที่ตรวจเว็บ คะแนนสุขภาพเว็บไซต์ และจำนวนข้อผิดพลาด คำเตือน และข้อสังเกต"),
+    ("refuss-latest-issues.jpg", "Latest Issues groups findings by severity and shows the affected URLs and changes from the previous crawl.", "Latest Issues แยกปัญหาตามความรุนแรง พร้อมจำนวน URL ที่ได้รับผลและการเปลี่ยนแปลงจากรอบก่อน"),
+    ("refuss-latest-overview.jpg", "Latest Overview puts the latest domain, search and crawl indicators on one reporting row.", "Latest Overview รวมตัวชี้วัดโดเมน ผลค้นหา และการตรวจเว็บไซต์ล่าสุดไว้ในรายงานแถวเดียว"),
+]
+
+
+def bilingual(english, thai):
+    return f'<span class="en" lang="en">{escape(english)}</span><span class="th" lang="th">{escape(thai)}</span>'
+
+
+def project_links(project, title=("System design", "เอกสารระบบ")):
+    options = [("flow", "Workflow", "ขั้นตอนการทำงาน"), ("architecture", "Architecture", "สถาปัตยกรรม"),
+               ("dictionary", "Data dictionary", "พจนานุกรมข้อมูล")]
+    links = []
+    for view, english, thai in options:
+        url = f'{DESIGN_PATH}index.html?project={project}&amp;view={view}'
+        links.append(f'<a href="{url}">{bilingual(english, thai)}</a>')
+    return (f'<nav class="design-links" aria-label="{escape(title[0], quote=True)} / {escape(title[1], quote=True)}" '
+            f'data-design-project="{project}"><strong>{bilingual(*title)}</strong>'
+            f'<div>{"".join(links)}</div></nav>')
+
+
+def refuss_gallery():
+    frames = []
+    for name, english, thai in REFUSS_SCREENS:
+        src = DESIGN_PATH + 'images/' + name
+        frames.append(f'<a class="shot-frame" data-cert="{src}" href="{src}">'
+                      f'<img loading="lazy" src="{src}" alt="{escape(english, quote=True)}">'
+                      f'<span>{bilingual(english, thai)}</span></a>')
+    return '<div class="case-media refuss-sheets"><div class="gallery-slides">' + ''.join(frames) + '</div></div>'
+
+
+def add_design_links(source, registry):
+    tree = Elements(source)
+    projects = {record["id"] for record in registry}
+    if len(projects) != len(registry) or not all(re.fullmatch(r"case-[a-z0-9-]+", p) for p in projects):
+        raise ValueError("Design registry contains an invalid or duplicate project ID")
+
+    def find(tag=None, cls=None, parent=None, **attributes):
+        return [r for r in tree.elements if (not parent or parent[2] < r[2] < parent[3])
+                and (not tag or r[0] == tag) and (not cls or cls in r[1].get("class", "").split())
+                and all(r[1].get(key) == value for key, value in attributes.items())]
+
+    def one(tag=None, cls=None, parent=None, **attributes):
+        records = find(tag, cls, parent, **attributes)
+        if len(records) != 1:
+            raise ValueError(f"Expected one design entry anchor for {tag}, {cls}, {attributes}. Found {len(records)}")
+        return records[0]
+
+    edits = []
+
+    def after(record, value):
+        edits.append((record[3], record[3], value))
+
+    def inside(record, value):
+        closing = source.rfind("</" + record[0], record[2], record[3])
+        if closing < record[2]:
+            raise ValueError("Expected an element closing tag")
+        edits.append((closing, closing, value))
+
+    def replace(record, value):
+        edits.append((record[2], record[3], value))
+
+    case_pages = {record[1]["id"]: record for record in find("article", "case-page")}
+    required = {*case_pages, "case-workspace", "case-ai-chat"}
+    if not required <= projects:
+        raise ValueError(f"Missing documentation for public cases: {sorted(required - projects)}")
+    for project, page in case_pages.items():
+        after(one("div", "case-hero", page), project_links(project))
+    for alias, project in ENGINEERING_NOTES.items():
+        note = one("article", id=alias)
+        after(one("h1", parent=note), project_links(project))
+    workspace = one("section", parent=case_pages["case-leave"], id="case-workspace")
+    inside(workspace, project_links("case-workspace", ("Workspace documentation", "เอกสารระบบ Workspace")))
+
+    modules = one("section", parent=case_pages["case-marketing"], id="case-marketing-modules")
+    ai_headings = [r for r in find("dt", parent=modules) if "Staff AI workspace" in source[r[2]:r[3]]]
+    if len(ai_headings) != 1:
+        raise ValueError("Expected the existing staff AI workspace module in Marketing")
+    definitions = [r for r in find("dd", parent=modules) if r[2] >= ai_headings[0][3]]
+    if not definitions:
+        raise ValueError("Expected the staff AI workspace description")
+    inside(definitions[0], '<div id="case-ai-chat" data-case-section>' +
+           project_links("case-ai-chat", ("AI Chat documentation", "เอกสารระบบ AI Chat")) + '</div>')
+
+    refuss = case_pages["case-refuss"]
+    replace(one("div", "workflow-hero", refuss), refuss_gallery())
+    card = one("a", "project-item", href="#case-refuss")
+    name, english, _ = REFUSS_SCREENS[0]
+    replace(one("div", "workflow-cover", card), f'<img loading="lazy" src="{DESIGN_PATH}images/{name}" alt="{escape(english, quote=True)}">')
+    inside(one("head"), f'<link rel="stylesheet" href="{DESIGN_PATH}links.css">\n')
+
+    for start, end, html in sorted(edits, reverse=True):
+        source = source[:start] + html + source[end:]
+    return source
 
 
 def render(source):
@@ -91,7 +200,8 @@ def render(source):
             raise ValueError('Overlapping portfolio fragments')
         source = source[:start] + value + source[end:]
         previous = start
-    return source
+    registry = json.loads((ROOT / DESIGN_PATH / "index.json").read_text())
+    return add_design_links(source, registry)
 
 
 if __name__ == '__main__':

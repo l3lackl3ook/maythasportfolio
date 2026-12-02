@@ -103,24 +103,32 @@
   const slides = [...document.querySelectorAll('.feature-slide')];
   const slideButtons = [...document.querySelectorAll('[data-slide]')];
   const feature = cover.querySelector('.feature');
+  const featureNotes = [...feature.querySelectorAll('[data-feature-note]')];
   let activeSlide = 0;
   function selectSlide(index) {
     activeSlide = (index + slides.length) % slides.length;
     slides.forEach((slide,n) => {
       const offset = (n - activeSlide + slides.length) % slides.length;
-      slide.hidden = false;
-      slide.dataset.depth = ['front','right','left'][offset];
+      let depth;
+      if (offset === 0) depth = 'front';
+      else if (offset === 1) depth = 'right';
+      else if (offset === slides.length - 1) depth = 'left';
+      slide.hidden = !depth;
+      if (depth) slide.dataset.depth = depth;
+      else delete slide.dataset.depth;
       slide.tabIndex = offset === 0 ? 0 : -1;
       slide.setAttribute('aria-hidden', String(offset !== 0));
     });
     slideButtons.forEach((button,n) => button.setAttribute('aria-pressed', String(n === activeSlide)));
+    featureNotes.forEach((note,n) => { note.hidden = n !== activeSlide; });
   }
   slideButtons.forEach((button,n) => {
     button.onclick = () => selectSlide(n);
     button.addEventListener('keydown',event => {
-      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      const targets = {ArrowLeft: n - 1, ArrowRight: n + 1, Home: 0, End: slides.length - 1};
+      if (!(event.key in targets)) return;
       event.preventDefault();
-      selectSlide(n + (event.key === 'ArrowRight' ? 1 : -1));
+      selectSlide(targets[event.key]);
       slideButtons[activeSlide].focus();
     });
   });

@@ -156,5 +156,15 @@
     },
     "sha256": "da5d611752c45f0a24b56432be02e6e5dd84e468cad5c36a095a38f38698cd3c",
     "mode": "after"
+  },
+  {
+    "name": "featured-projects",
+    "scope": "cover",
+    "element": {
+      "tag": "div",
+      "class": "feature"
+    },
+    "sha256": "63f3389d63b1c7e7d35358092e11db2efc168979536fe5bd1ef572f19be3c354",
+    "mode": "replace"
   }
 ]

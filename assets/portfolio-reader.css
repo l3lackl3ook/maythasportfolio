@@ -1291,3 +1291,16 @@ body {
 @media (max-width: 760px) {
   .office-story { grid-template-columns: 1fr; }
 }
+
+/* Keep the selected screenshot complete at every width, including wide dashboard captures. */
+.feature-slide[data-depth] img { object-fit: contain; object-position: center; background: #f7f8f9; }
+.feature-notes { text-align: center; color: var(--muted); font-size: .88rem; line-height: 1.45; min-height: 2.9em; }
+.feature-notes p { margin: 0; }
+.feature-switch { max-width: 100%; }
+.feature-fallback { text-align: center; }
+.feature-fallback a { color: inherit; }
+@media (max-width: 650px) {
+  .feature-switch { width: min(100%, 335px); gap: 4px; }
+  .feature-switch button { flex: 0 0 calc(33.333% - 4px); padding-inline: 4px; min-height: 44px; }
+  .feature-notes { padding-inline: 4px; font-size: .82rem; }
+}

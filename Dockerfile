@@ -2,6 +2,7 @@ FROM python:3.12-alpine AS render
 WORKDIR /source
 COPY index.html ./
 COPY components/portfolio/ ./components/portfolio/
+COPY assets/projects/system-design/index.json ./assets/projects/system-design/index.json
 COPY tools/render_portfolio.py ./tools/render_portfolio.py
 RUN python tools/render_portfolio.py /output/index.html
 

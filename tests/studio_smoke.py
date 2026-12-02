@@ -50,10 +50,7 @@ def check_pages(browser, url):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url, wait_until="domcontentloaded")
     expect(page.locator("#cover h1")).to_be_visible()
-    page.locator('[data-slide="1"]').click()
-    page.locator('[data-slide="1"]').press("ArrowRight")
-    expect(page.locator('[data-slide="2"]')).to_be_focused()
-    page.locator('[data-slide="2"]').press("ArrowLeft")
+    page.get_by_role("button", name="DenCRM", exact=True).click()
     page.locator('.feature-slide[data-depth="front"]').click()
     expect(page.locator("#case-dencrm h1")).to_have_text("DenCRM")
     expect(page.locator("#case-dencrm details")).not_to_have_attribute("open", "")
@@ -171,6 +168,55 @@ def check_pages(browser, url):
     page.close()
 
 
+def check_featured_projects(browser, url):
+    expected = [
+        ("mustherd", "Mustherd", "assets/projects/mustherd-live/discovery-all-64952d06bd15.webp"),
+        ("marketing", "Marketing", "assets/projects/ai-visibility/four-engine-visibility-0056d9a677c7.webp"),
+        ("leave", "Leave", "assets/story/leave-attendance.webp"),
+        ("dencrm", "DenCRM", "assets/story/dencrm-dashboard.webp"),
+        ("snooplens", "SnoopLens", "assets/story/snooplens-search.webp"),
+    ]
+    for width in (1360, 390, 320):
+        page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce")
+        page.goto(url)
+        feature = page.locator("#cover .feature")
+        buttons = feature.locator(".feature-switch button")
+        assert buttons.all_text_contents() == [name for _, name, _ in expected]
+        buttons.first.focus()
+        for key, index in [("ArrowLeft", 4), ("ArrowRight", 0), ("End", 4), ("Home", 0)]:
+            page.keyboard.press(key)
+            expect(buttons.nth(index)).to_be_focused()
+            expect(buttons.nth(index)).to_have_attribute("aria-pressed", "true")
+        for lang in ("en", "th"):
+            page.locator(f'[data-lang="{lang}"]').click()
+            for index, (case, name, src) in enumerate(expected):
+                control = buttons.nth(index)
+                control.click()
+                front = feature.get_by_role("link", name=name, exact=True)
+                expect(front).to_have_attribute("href", "#case-" + case)
+                expect(front).to_have_attribute("data-depth", "front")
+                expect(front).to_have_attribute("tabindex", "0")
+                expect(front.locator("img")).to_have_attribute("src", src)
+                assert front.locator("img").evaluate("async img => { await img.decode(); return getComputedStyle(img).objectFit === 'contain'; }")
+                expect(feature.locator('.feature-switch button[aria-pressed="true"]')).to_have_count(1)
+                expect(feature.locator(".feature-slide[hidden]")).to_have_count(2)
+                caption = feature.locator("[data-feature-note]:visible")
+                expect(caption.locator("." + lang)).to_be_visible()
+                expect(front).to_have_accessible_description(caption.inner_text().strip())
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                front.click()
+                expect(page.locator("#case-" + case + " h1")).to_be_visible()
+                page.go_back()
+                expect(page.locator("#cover h1")).to_be_visible()
+        page.close()
+    plain = browser.new_page(java_script_enabled=False)
+    plain.goto(url)
+    expect(plain.locator(".feature-fallback a")).to_have_count(5)
+    plain.locator('.feature-fallback a[href="#case-leave"]').click()
+    expect(plain).to_have_url(re.compile("#case-leave$"))
+    plain.close()
+
+
 def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
@@ -206,6 +252,42 @@ def check_galleries(browser, url):
     page.locator('[data-tm-lang="en"]').click()
     page.locator('[data-tm-ask="hours"]').click()
     expect(page.locator('[data-tm-log]')).to_contain_text("17:00")
+    page.close()
+
+
+def check_design_guides(browser, url):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, locale="th-TH")
+    page.goto(url + "#case-refuss")
+    cases = page.locator("article.case-page").evaluate_all("pages => pages.map(p => p.id)")
+    projects = {project: project for project in cases}
+    projects.update({"case-data-ingestion":"case-mustherd", "case-brand-affinity":"case-mustherd",
+                     "case-lead-handoff":"case-dencrm", "case-workspace":"case-workspace", "case-ai-chat":"case-ai-chat"})
+    for entry, project in projects.items():
+        nav = page.locator(f'#{entry} nav.design-links[data-design-project="{project}"]')
+        expect(nav).to_have_count(1)
+        expected = [f"assets/projects/system-design/index.html?project={project}&view={view}"
+                    for view in ("flow", "architecture", "dictionary")]
+        assert nav.locator("a").evaluate_all("links => links.map(a => a.getAttribute('href'))") == expected
+    refuss = page.locator("#case-refuss")
+    frames = refuss.locator(".gallery-slides a")
+    expected = ["refuss-dec-trend.jpg", "refuss-latest-crawl.jpg", "refuss-latest-issues.jpg", "refuss-latest-overview.jpg"]
+    images = frames.locator("img").evaluate_all("images => images.map(im => im.getAttribute('src'))")
+    assert images == ["assets/projects/system-design/images/" + name for name in expected]
+    expect(page.locator('a.project-item[href="#case-refuss"] img')).to_have_attribute("src", images[0])
+    for i, src in enumerate(images):
+        refuss.locator(".gallery-selector button").nth(i).click()
+        active = refuss.locator(".shot-frame:visible img")
+        expect(active).to_have_attribute("src", src)
+        assert active.evaluate("async image => { await image.decode(); return image.naturalWidth > 0; }")
+    refuss.locator(".shot-frame:visible").click()
+    expect(page.locator("#evidenceViewer .viewer-strip button")).to_have_count(4)
+    page.keyboard.press("Escape")
+    refuss.locator('nav.design-links a[href$="view=dictionary"]').click()
+    expect(page.locator("#sections a[aria-current]")).to_contain_text("พจนานุกรมข้อมูล")
+    expect(page.locator("#project")).to_have_value("case-refuss")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#back").click()
+    expect(page.locator("#case-refuss h1")).to_be_visible()
     page.close()
 
 
@@ -268,7 +350,9 @@ if __name__ == "__main__":
         chromium = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
         try:
             check_pages(chromium, base)
+            check_featured_projects(chromium, base)
             check_galleries(chromium, base)
+            check_design_guides(chromium, base)
             check_mustherd_diagrams(chromium, base)
             check_mobile(chromium, base)
         finally:
