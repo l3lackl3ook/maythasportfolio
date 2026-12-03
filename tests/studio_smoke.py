@@ -127,18 +127,28 @@ def check_pages(browser, url):
     expect(ai_case.locator(".gallery-slides .shot-frame").nth(1).locator("img")).to_have_attribute("src", 'assets/projects/ai-visibility/four-engine-visibility-0056d9a677c7.webp')
     assert results.locator("dd .en").all_text_contents() == [' · 7/14 answers · average position 1', ' · 7/14 answers · average position 1', ' · 58/66 answers · average position 1', ' · 4/14 answers · average position 1.2']
     shots = ai_case.locator(".gallery-slides .shot-frame")
-    assert shots.evaluate_all("frames => frames.map(frame => frame.getAttribute('href'))") == [
+    assert shots.evaluate_all("frames => frames.map(frame => frame.getAttribute('href')).filter(path => path.includes('/ai-visibility/'))") == [
         'assets/projects/ai-visibility/ai-overview-response-a6949f982743.webp',
         'assets/projects/ai-visibility/four-engine-visibility-0056d9a677c7.webp',
         'assets/projects/ai-visibility/chatgpt-response-df67f8ab9005.webp',
         'assets/projects/ai-visibility/gemini-response-d86424000314.webp',
         'assets/projects/ai-visibility/perplexity-response-72b68ce88df2.webp',
     ]
+    expect(ai_case.locator(".gallery-chapters button")).to_have_count(7)
+    ai_case.locator(".gallery-chapters button").nth(2).click()
+    expect(ai_case.locator(".shot-frame:visible")).to_have_attribute("href", re.compile(r"/competitors\.webp$"))
+    assert not re.search(r"WordPress|WooCommerce|Rusty|Easy Blog Networks", ai_case.text_content(), re.I)
+    page.goto(url + "#case-blog")
+    expect(page.locator("#case-blog .case-intro")).to_contain_text("PBN")
+    page.goto(url + "#case-arena")
+    expect(page.locator('#case-arena a[href="https://bit.ly/4bTKiAC"]')).to_be_visible()
+    page.locator("#case-arena .gallery-chapters button").last.click()
+    expect(page.locator("#case-arena .shot-frame:visible")).to_have_attribute("href", re.compile(r"/daily-rewards\.webp$"))
     # End AI Response production evidence
     page.goto(url + "#case-marketing")
     frames = page.locator("#case-marketing .gallery-slides .shot-frame")
     expect(frames.first).to_have_attribute("href", "assets/projects/marketing-live/login.webp")
-    expect(frames.nth(1)).to_have_attribute("href", "assets/projects/marketing-live/home.webp")
+    expect(frames.nth(1)).to_have_attribute("href", "assets/projects/marketing-live/evidence/dashboard-role.webp")
     assert all("/marketing-live/" in link or "/ai-visibility/" in link
                for link in frames.evaluate_all("items => items.map(item => item.href)"))
     page.locator("#case-marketing .module-link").click()
@@ -225,11 +235,11 @@ def check_featured_projects(browser, url):
 def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
-    for key, count in [("case-mustherd",16), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",15),
+    for key, count in [("case-mustherd",16), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",55),
                        ("case-leave",4), ("case-snooplens",11), ("case-coins",1),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",7), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",7),
-                       ("case-search",5), ("case-arena",2), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
+                       ("case-search",18), ("case-arena",23), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
                        ("case-storytelling",5), ("case-iot",5), ("case-qoder",1), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
         entry = page.locator("#" + key)

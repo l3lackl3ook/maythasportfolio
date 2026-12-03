@@ -472,6 +472,10 @@ main {
   color: #d6e5f4;
 }
 
+.gallery-chapters { display:flex; flex-wrap:wrap; gap:.35rem; margin:.6rem 0; }
+.gallery-chapters button { background:transparent; color:var(--muted,#bed0df); border:1px solid currentColor; border-radius:.4rem; padding:.28rem .55rem; font:inherit; font-size:.82rem; cursor:pointer; }
+.gallery-chapters button[aria-pressed="true"] { background:#b8eefe; color:#101d2c; }
+.gallery-chapters button:focus-visible { outline:2px solid #8ce6ff; outline-offset:2px; }
 .gallery-selector {
   display: flex;
   gap: 7px;

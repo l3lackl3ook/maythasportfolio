@@ -93,7 +93,17 @@
       selector.append(b);
       return b;
     });
+    const chapters = [...media.querySelectorAll('[data-gallery-index]')];
+    chapters.forEach(button => {
+      button.onclick = () => {
+        const index = Number(button.dataset.galleryIndex);
+        select(index);
+        selector.scrollLeft = buttons[index].offsetLeft - buttons[0].offsetLeft;
+      };
+    });
     function select(n) {
+      const current = chapters.filter(button => Number(button.dataset.galleryIndex) <= n).at(-1);
+      chapters.forEach(button => button.setAttribute('aria-pressed', String(button === current)));
       cards.forEach((c,i) => { c.hidden = i !== n; });
       buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(i === n)));
     }

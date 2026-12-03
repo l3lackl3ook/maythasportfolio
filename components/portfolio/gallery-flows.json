@@ -99,29 +99,310 @@
       "assets/projects/ootdwithu/images/try-on-workshop.webp",
       "A workshop example shows a generated outfit beside its three selected items. The tester can name and save the look.",
       "ตัวอย่างจากรอบทดสอบจริง หน้าผลลัพธ์แสดงลุคที่สร้างจากฮู้ด กางเกง และรองเท้าที่เลือก ผู้ทดสอบตั้งชื่อและบันทึกลุคได้"
+    ],
+    "dashboard-role": [
+      "assets/projects/marketing-live/evidence/dashboard-role.webp",
+      "The staff dashboard greets Book. His Marketing Data Specialist badge and fox appear on the right, above his individual score.",
+      "หลังเข้าสู่ระบบ หน้า Dashboard ของ Book แสดงจิ้งจอกประจำตำแหน่ง Marketing Data Specialist ที่มุมขวา ใต้ลงมาเป็นคะแนนส่วนบุคคล"
+    ],
+    "baking-posts": [
+      "assets/projects/marketing-live/evidence/baking-posts.webp",
+      "Baking Club has 132 comments across ten posts. The November breakfast post has 18 comments, split into 11 seeding and seven organic.",
+      "แคมเปญ Baking Club มี 132 คอมเมนต์จาก 10 โพสต์ ตัวอย่างโพสต์มื้อเช้าเดือนพฤศจิกายนมี 18 คอมเมนต์ แบ่งเป็น Seeding 11 และ Organic 7"
+    ],
+    "campaign-sentiment": [
+      "assets/projects/marketing-live/evidence/campaign-sentiment.webp",
+      "Baking Club’s campaign report classifies 79 comments as positive and 53 as neutral. The adjacent chart shows their shares of all 132 comments.",
+      "รายงานระดับแคมเปญ Baking Club จำแนกคอมเมนต์เป็นเชิงบวก 79 และเป็นกลาง 53 รายการ กราฟข้างกันแสดงสัดส่วนจากคอมเมนต์ทั้งหมด 132 รายการ"
+    ],
+    "overview": [
+      "assets/projects/marketing-live/evidence/overview.webp",
+      "1 · The AI Response dashboard tracks SCG Heim across ChatGPT, Google AI Overview, Gemini and Perplexity. SCG Heim ranks second among 15 brands in the selected period.",
+      "1 · หน้า AI Response ของ SCG Heim ติดตาม ChatGPT, Google AI Overview, Gemini และ Perplexity แบรนด์อยู่อันดับ 2 จาก 15 แบรนด์ในช่วงที่เลือก"
+    ],
+    "competitors": [
+      "assets/projects/marketing-live/evidence/competitors.webp",
+      "2 · Visibility Trend compares brands over time. Platform Visibility breaks out ChatGPT, Gemini, AI Overview and Perplexity.",
+      "2 · กราฟเส้นเปรียบเทียบการมองเห็นของแต่ละแบรนด์ ขวามือแยกผลของ ChatGPT, Gemini, AI Overview และ Perplexity"
+    ],
+    "sources": [
+      "assets/projects/marketing-live/evidence/sources.webp",
+      "3 · The sources table shows when AI retrieved a domain and when it cited it. SCG Heim’s own domain heads this list.",
+      "3 · ตารางแหล่งอ้างอิงแยกการเปิดอ่านเว็บออกจากการอ้างลิงก์ โดเมน scgheim.com อยู่แถวแรกในช่วงที่เลือก"
+    ],
+    "sentiment": [
+      "assets/projects/marketing-live/evidence/sentiment.webp",
+      "4 · Response Growth Rate tracks answer volume over time. The sentiment chart and recent mentions show how AI described the brand.",
+      "4 · กราฟอัตราการเติบโตติดตามจำนวนคำตอบตามเวลา กราฟวงแหวนแสดงสัดส่วน Sentiment พร้อมตัวอย่างการกล่าวถึงแบรนด์"
+    ],
+    "actions": [
+      "assets/projects/marketing-live/evidence/actions.webp",
+      "5 · The Content Gap table lists prompts where competitors appear and suggests content to address each gap.",
+      "5 · ตาราง Content Gap แสดงคำถามที่คู่แข่งปรากฏในคำตอบ พร้อมข้อเสนอแนะสำหรับเนื้อหาที่ทีมควรปรับ"
+    ],
+    "internal-project": [
+      "assets/projects/marketing-live/evidence/internal-project.webp",
+      "Internal Project introduces the GH Bank competition, the team draw and the twelve-month schedule.",
+      "หน้า Internal Project เปิดด้วยการแข่งขัน GH Bank การแบ่งทีม และกำหนดการแข่งขัน 12 เดือน"
+    ],
+    "employee-profile": [
+      "assets/projects/marketing-live/evidence/employee-profile.webp",
+      "The employee profile shows Book’s team, points and personal Bitly link used to attribute traffic to the campaign.",
+      "หน้าโปรไฟล์ของ Book แสดงทีม คะแนน และลิงก์ Bitly ประจำตัวที่ใช้ระบุที่มาของผู้เข้าชมแคมเปญ"
+    ],
+    "battle-arena": [
+      "assets/projects/marketing-live/evidence/battle-arena.webp",
+      "Battle Arena displays the current battle phase and the rules that govern the December deck.",
+      "หน้า Battle Arena แสดงช่วงการแข่งขันปัจจุบันและกติกาสำรับการ์ดประจำเดือนธันวาคม"
+    ],
+    "card-shop": [
+      "assets/projects/marketing-live/evidence/card-shop.webp",
+      "Card Shop shows the player’s balance, spend and available budget for cards.",
+      "หน้า Card Shop แสดงคะแนนของผู้เล่น ยอดที่ใช้ และงบคงเหลือสำหรับการ์ด"
+    ],
+    "daily-rewards": [
+      "assets/projects/marketing-live/evidence/daily-rewards.webp",
+      "Daily Rewards Arena tracks the weekly login streak, the four daily missions and progress towards the bonus box.",
+      "หน้า Daily Rewards Arena แสดงวันเข้าใช้งานต่อเนื่อง ภารกิจประจำวันทั้งสี่ และความคืบหน้าสำหรับรับกล่องโบนัส"
+    ],
+    "post-metrics": [
+      "assets/projects/marketing-live/evidence/post-metrics.webp",
+      "The breakfast post drew 18 comments. Eleven were classified as seeding and seven as organic. Reactions and shares are counted separately.",
+      "โพสต์มื้อเช้ามีคอมเมนต์ 18 รายการ แยกเป็น Seeding 11 และ Organic 7 ช่องถัดไปแสดงยอดปฏิกิริยาและแชร์ของโพสต์"
+    ],
+    "post-sentiment": [
+      "assets/projects/marketing-live/evidence/post-sentiment.webp",
+      "Of the 18 comments, 11 were positive (61.1%) and seven neutral (38.9%). No comments were classified as negative.",
+      "จาก 18 คอมเมนต์ ระบบจัด 11 รายการเป็นเชิงบวก (61.1%) และ 7 รายการเป็นกลาง (38.9%) กราฟซ้ายแสดงจำนวน กราฟขวาแสดงสัดส่วน"
+    ],
+    "post-categories": [
+      "assets/projects/marketing-live/evidence/post-categories.webp",
+      "The category and keyword-group charts show how comments on this post were categorized.",
+      "รายงานโพสต์เดียวกันแสดงจำนวนคอมเมนต์แยกตามหมวดและกลุ่มคำที่พบ"
+    ],
+    "post-template": [
+      "assets/projects/marketing-live/evidence/post-template.webp",
+      "The comment template displays each comment with its sentiment and groups seeding and organic activity. Names and avatars are covered.",
+      "เทมเพลตแสดงข้อความจริงพร้อมป้าย Sentiment ของแต่ละความเห็น ด้านบนแสดงยอด Seeding และ Organic แยกกัน ภาพนี้ปิดชื่อและรูปผู้แสดงความคิดเห็น"
+    ],
+    "comment-record": [
+      "assets/projects/marketing-live/evidence/comment-record.webp",
+      "The comment management table records sentiment and source in separate columns. This example is neutral and organic.",
+      "ตารางจัดการคอมเมนต์แยก Sentiment ออกจากประเภทของคอมเมนต์ ตัวอย่างนี้มีความเห็นเป็นกลางและจัดเป็น Organic"
+    ],
+    "brand-ranking": [
+      "assets/projects/marketing-live/evidence/brand-ranking.webp",
+      "The industry ranking compares visibility, share of voice and win rate for SCG Heim and other brands.",
+      "อันดับในอุตสาหกรรมเทียบ SCG Heim กับแบรนด์อื่นด้วย Visibility, Share of Voice และ Win Rate"
+    ],
+    "tracked-topics": [
+      "assets/projects/marketing-live/evidence/tracked-topics.webp",
+      "The Topics table pairs tracked questions with their platforms and indicates whether the brand was mentioned.",
+      "ตาราง Topics แสดงคำถามที่ติดตาม แพลตฟอร์ม และสถานะว่า AI กล่าวถึงแบรนด์ในคำตอบหรือไม่"
+    ],
+    "report-card": [
+      "assets/projects/marketing-live/evidence/report-card.webp",
+      "The report summarizes content gaps and the brand’s report metrics before PDF export.",
+      "ทีมตรวจหัวข้อที่ยังขาดพร้อมตัวเลขสรุปของแบรนด์ก่อนส่งออกรายงาน PDF"
+    ],
+    "answers": [
+      "assets/projects/marketing-live/evidence/answers.webp",
+      "6 · The 117 saved answers include 86 that mention SCG Heim and 31 that do not. The stacked chart shows both counts for the recorded date.",
+      "6 · คำตอบ 117 รายการแบ่งเป็นกล่าวถึง SCG Heim 86 และไม่กล่าวถึง 31 กราฟแท่งซ้อนแสดงสองกลุ่มในวันที่เก็บข้อมูล"
+    ],
+    "answer-records": [
+      "assets/projects/marketing-live/evidence/answer-records.webp",
+      "Each recorded answer links a question and AI platform with the response, mentioned brand and sources.",
+      "ตารางคำตอบจับคู่คำถามกับแพลตฟอร์ม ข้อความคำตอบ แบรนด์ที่ปรากฏ และแหล่งอ้างอิง"
+    ],
+    "response-citations": [
+      "assets/projects/marketing-live/evidence/response-citations.webp",
+      "The citations chart records 75 brand-site citations on 2 December. Each row below identifies the answer and its sources.",
+      "กราฟ Citations ของวันที่ 2 ธันวาคมแสดงการอ้างถึงเว็บไซต์แบรนด์ 75 ครั้ง ตารางด้านล่างใช้ตรวจแหล่งที่มาของแต่ละคำตอบ"
+    ],
+    "response-impressions": [
+      "assets/projects/marketing-live/evidence/response-impressions.webp",
+      "The impressions chart plots separate platform values on the one observed date in this view.",
+      "กราฟ Impressions แยกค่าของแต่ละแพลตฟอร์มด้วยสี ช่วงที่แสดงมีข้อมูลวันที่ 2 ธันวาคมหนึ่งวัน"
+    ],
+    "response-share": [
+      "assets/projects/marketing-live/evidence/response-share.webp",
+      "The AI Share of Voice view plots the positive, neutral and brand percentages for 2 December.",
+      "กราฟ AI Share of Voice แสดงค่า Positive, Neutral และ Brand เป็นเปอร์เซ็นต์ของวันที่ 2 ธันวาคม"
+    ],
+    "monthly-score": [
+      "assets/projects/marketing-live/evidence/monthly-score.webp",
+      "Monthly campaign and team scores",
+      "แคมเปญประจำเดือนและคะแนนของสามทีม"
+    ],
+    "leaderboard": [
+      "assets/projects/marketing-live/evidence/leaderboard.webp",
+      "Ranking and score breakdown by player",
+      "อันดับผู้เล่นและองค์ประกอบของคะแนนรายคน"
+    ],
+    "team-scores": [
+      "assets/projects/marketing-live/evidence/team-scores.webp",
+      "Team totals and the components of each score",
+      "คะแนนของแต่ละทีมและรายการที่นำมาคำนวณ"
+    ],
+    "team-roster": [
+      "assets/projects/marketing-live/evidence/team-roster.webp",
+      "Team members in the campaign",
+      "รายชื่อสมาชิกที่ร่วมการแข่งขัน"
+    ],
+    "player-deck": [
+      "assets/projects/marketing-live/evidence/player-deck.webp",
+      "The five cards in the player’s deck",
+      "การ์ดทั้งห้าใบที่ผู้เล่นจัดไว้ในสำรับ"
+    ],
+    "player-collection": [
+      "assets/projects/marketing-live/evidence/player-collection.webp",
+      "The player’s card collection",
+      "คลังการ์ดที่ผู้เล่นสะสมไว้"
+    ],
+    "player-gacha": [
+      "assets/projects/marketing-live/evidence/player-gacha.webp",
+      "The player’s gacha machine, tickets and draw controls",
+      "ตู้กาชาปองประจำตัว จำนวนตั๋ว และปุ่มสุ่ม"
+    ],
+    "player-gacha-rates": [
+      "assets/projects/marketing-live/evidence/player-gacha-rates.webp",
+      "Card artwork and draw probabilities for the personal gacha",
+      "หน้ากาชาปองแสดงภาพการ์ดและโอกาสได้รับการ์ดแต่ละใบ"
+    ],
+    "player-history": [
+      "assets/projects/marketing-live/evidence/player-history.webp",
+      "Dated history of drawn cards",
+      "ประวัติการสุ่มระบุการ์ดที่ได้รับและเวลาของแต่ละครั้ง"
+    ],
+    "battle-attack": [
+      "assets/projects/marketing-live/evidence/battle-attack.webp",
+      "The attack cards available to the three teams",
+      "การ์ดโจมตีของสามทีมในสนามแข่งขัน"
+    ],
+    "battle-defend": [
+      "assets/projects/marketing-live/evidence/battle-defend.webp",
+      "Attack and defense cards and their current states",
+      "การ์ดโจมตีและป้องกันพร้อมสถานะการใช้งานของแต่ละทีม"
+    ],
+    "battle-events": [
+      "assets/projects/marketing-live/evidence/battle-events.webp",
+      "Battle Log records card effects, player actions and times",
+      "Battle Log บันทึกการใช้การ์ด ผลที่เกิดกับผู้เล่น และเวลา"
+    ],
+    "shop-exchange": [
+      "assets/projects/marketing-live/evidence/shop-exchange.webp",
+      "Duplicate cards can be exchanged for a draw",
+      "ผู้เล่นเลือกการ์ดซ้ำเพื่อแลกสิทธิ์สุ่ม"
+    ],
+    "shop-gacha": [
+      "assets/projects/marketing-live/evidence/shop-gacha.webp",
+      "Silver and gold gacha machines and their prices",
+      "ร้านการ์ดแสดงตู้กาชาเงินและทอง พร้อมราคาต่อครั้ง"
+    ],
+    "shop-catalog": [
+      "assets/projects/marketing-live/evidence/shop-catalog.webp",
+      "Card effects and the silver and gold draw rates",
+      "แค็ตตาล็อกการ์ดแสดงเอฟเฟกต์และอัตราสุ่มจากแต่ละตู้"
+    ],
+    "daily-gacha": [
+      "assets/projects/marketing-live/evidence/daily-gacha.webp",
+      "The Daily machine uses login tokens to draw rewards",
+      "ตู้ Daily ใช้ Login Tokens ที่สะสมไว้แลกสิทธิ์สุ่ม"
+    ],
+    "daily-card-pool": [
+      "assets/projects/marketing-live/evidence/daily-card-pool.webp",
+      "Cards in the daily prize pool",
+      "การ์ดที่มีโอกาสได้รับจากตู้รางวัลประจำวัน"
+    ],
+    "daily-odds": [
+      "assets/projects/marketing-live/evidence/daily-odds.webp",
+      "The daily pool displays the probability for each reward",
+      "รายการรางวัลแสดงโอกาสสุ่มได้การ์ดแต่ละใบจากตู้ Daily"
     ]
   },
   "projects": {
     "case-marketing": [
       "login",
-      "home",
+      "dashboard-role",
       "campaign",
       "add",
       "page",
-      "posts",
-      "performance",
+      "baking-posts",
+      "post-metrics",
+      "post-sentiment",
+      "post-categories",
+      "post-template",
+      "comment-record",
+      "campaign-sentiment",
       "hashtag",
       "paid",
       "tiktok",
       "ga4",
       "chat",
+      "overview",
+      "competitors",
+      "brand-ranking",
+      "sources",
+      "tracked-topics",
+      "sentiment",
+      "actions",
+      "report-card",
+      "answers",
+      "response-citations",
+      "response-impressions",
+      "response-share",
+      "answer-records",
       "response",
       "media",
-      "arena"
+      "internal-project",
+      "monthly-score",
+      "leaderboard",
+      "team-scores",
+      "team-roster",
+      "employee-profile",
+      "player-deck",
+      "player-collection",
+      "player-gacha",
+      "player-gacha-rates",
+      "player-history",
+      "battle-arena",
+      "battle-attack",
+      "battle-defend",
+      "battle-events",
+      "card-shop",
+      "shop-exchange",
+      "shop-gacha",
+      "shop-catalog",
+      "daily-rewards",
+      "daily-gacha",
+      "daily-card-pool",
+      "daily-odds"
     ],
     "case-arena": [
-      "arena",
-      "shop"
+      "internal-project",
+      "monthly-score",
+      "leaderboard",
+      "team-scores",
+      "team-roster",
+      "employee-profile",
+      "player-deck",
+      "player-collection",
+      "player-gacha",
+      "player-gacha-rates",
+      "player-history",
+      "battle-arena",
+      "battle-attack",
+      "battle-defend",
+      "battle-events",
+      "card-shop",
+      "shop-exchange",
+      "shop-gacha",
+      "shop-catalog",
+      "daily-rewards",
+      "daily-gacha",
+      "daily-card-pool",
+      "daily-odds"
     ],
     "case-media": [
       "media",
@@ -212,6 +493,129 @@
       "tiger-member.webp",
       "tiger-locations.webp",
       "tiger-menu.webp"
+    ],
+    "case-search": [
+      "ai-overview-response-a6949f982743.webp",
+      "four-engine-visibility-0056d9a677c7.webp",
+      "overview",
+      "competitors",
+      "brand-ranking",
+      "sources",
+      "tracked-topics",
+      "sentiment",
+      "actions",
+      "report-card",
+      "answers",
+      "response-citations",
+      "response-impressions",
+      "response-share",
+      "answer-records",
+      "chatgpt-response-df67f8ab9005.webp",
+      "gemini-response-d86424000314.webp",
+      "perplexity-response-72b68ce88df2.webp"
+    ]
+  },
+  "chapters": {
+    "case-marketing": [
+      [
+        "login",
+        "Sign-in",
+        "เข้าสู่ระบบ"
+      ],
+      [
+        "dashboard-role",
+        "Dashboard",
+        "แดชบอร์ด"
+      ],
+      [
+        "campaign",
+        "Pages",
+        "เพจ"
+      ],
+      [
+        "baking-posts",
+        "Posts and comments",
+        "โพสต์และคอมเมนต์"
+      ],
+      [
+        "paid",
+        "Paid media",
+        "โฆษณา"
+      ],
+      [
+        "overview",
+        "AI Response",
+        "AI Response"
+      ],
+      [
+        "internal-project",
+        "Internal Project",
+        "เกมภายใน"
+      ]
+    ],
+    "case-search": [
+      [
+        "ai-overview-response-a6949f982743.webp",
+        "Saved answer",
+        "ตัวอย่างคำตอบ"
+      ],
+      [
+        "overview",
+        "1 · Overview",
+        "1 · ภาพรวม"
+      ],
+      [
+        "competitors",
+        "2 · Competitors",
+        "2 · คู่แข่ง"
+      ],
+      [
+        "sources",
+        "3 · Sources",
+        "3 · แหล่งอ้างอิง"
+      ],
+      [
+        "sentiment",
+        "4 · Sentiment",
+        "4 · Sentiment"
+      ],
+      [
+        "actions",
+        "5 · Actions",
+        "5 · ข้อเสนอแนะ"
+      ],
+      [
+        "answers",
+        "6 · Responses",
+        "6 · คำตอบ"
+      ]
+    ],
+    "case-arena": [
+      [
+        "internal-project",
+        "Competition",
+        "การแข่งขัน"
+      ],
+      [
+        "employee-profile",
+        "Profile and cards",
+        "โปรไฟล์และการ์ด"
+      ],
+      [
+        "battle-arena",
+        "Battle",
+        "สนามต่อสู้"
+      ],
+      [
+        "card-shop",
+        "Shop",
+        "ร้านการ์ด"
+      ],
+      [
+        "daily-rewards",
+        "Daily rewards",
+        "รางวัลประจำวัน"
+      ]
     ]
   }
 }

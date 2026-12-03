@@ -149,6 +149,18 @@ def add_design_links(source, registry):
         if not frames or len(set(steps)) != len(steps):
             raise ValueError(f'Empty or repeated gallery step for {project}')
         replace(gallery, '<div class="gallery-slides">\n' + '\n'.join(frames) + '\n</div>')
+        chapters = galleries.get('chapters', {}).get(project, [])
+        if chapters:
+            links = []
+            for step, english, thai in chapters:
+                index = steps.index(step)
+                links.append(f'<button type="button" data-gallery-index="{index}">{bilingual(english, thai)}</button>')
+            after(gallery, '<div class="gallery-chapters" role="group" aria-label="Gallery sections / เลือกหัวข้อ">'
+                  + ''.join(links) + '</div>')
+    arena = case_pages["case-arena"]
+    after(one("a", "module-link", arena), '<a class="web-link" href="https://bit.ly/4bTKiAC" '
+          'target="_blank" rel="noopener noreferrer">' + bilingual("Book’s campaign link", "ลิงก์แคมเปญของ Book")
+          + ' · bit.ly/4bTKiAC ↗</a>')
     marketing_card = one("a", "project-item", href="#case-marketing")
     replace(one("img", parent=marketing_card),
             '<img loading="lazy" src="assets/projects/marketing-live/login.webp" alt="Growfox staff sign-in">')
