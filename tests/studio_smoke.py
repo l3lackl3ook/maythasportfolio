@@ -136,6 +136,11 @@ def check_pages(browser, url):
     ]
     # End AI Response production evidence
     page.goto(url + "#case-marketing")
+    frames = page.locator("#case-marketing .gallery-slides .shot-frame")
+    expect(frames.first).to_have_attribute("href", "assets/projects/marketing-live/login.webp")
+    expect(frames.nth(1)).to_have_attribute("href", "assets/projects/marketing-live/home.webp")
+    assert all("/marketing-live/" in link or "/ai-visibility/" in link
+               for link in frames.evaluate_all("items => items.map(item => item.href)"))
     page.locator("#case-marketing .module-link").click()
     expect(page.locator("#case-marketing-modules h2")).to_be_in_viewport()
     expect(page.locator("#case-marketing .system-map dt")).to_have_count(13)
@@ -220,11 +225,11 @@ def check_featured_projects(browser, url):
 def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
-    for key, count in [("case-mustherd",15), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",13),
+    for key, count in [("case-mustherd",16), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",15),
                        ("case-leave",4), ("case-snooplens",11), ("case-coins",1),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
-                       ("case-ootd",7), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",8),
-                       ("case-search",5), ("case-arena",2), ("case-media",1), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
+                       ("case-ootd",7), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",7),
+                       ("case-search",5), ("case-arena",2), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
                        ("case-storytelling",5), ("case-iot",5), ("case-qoder",1), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
         entry = page.locator("#" + key)
@@ -323,7 +328,7 @@ def check_mobile(browser, url):
     expect(page.locator("#case-dencrm .case-intro")).to_contain_text("ฝ่ายขาย")
     expect(page.locator("#case-dencrm .shot-frame:visible img")).to_be_in_viewport()
     expect(page.locator("#case-dencrm .deep-body")).to_be_hidden()
-    page.locator("#case-dencrm .gallery-selector button").last.tap()
+    page.locator("#case-dencrm .gallery-selector button").first.tap()
     page.locator("#case-dencrm .shot-frame:visible").tap()
     expect(page.locator("#evidenceCaption")).to_contain_text("เข้าสู่ระบบ")
     page.locator("[data-close]").tap()
@@ -338,7 +343,7 @@ def check_mobile(browser, url):
     plain.goto(url + "#case-dencrm", wait_until="domcontentloaded")
     plain.locator("#case-dencrm .shot-frame").first.focus()
     plain.keyboard.press("Enter")
-    expect(plain).to_have_url(re.compile(r"/dencrm-dashboard.webp$"))
+    expect(plain).to_have_url(re.compile(r"/dencrm-public.webp$"))
     plain.close()
 
 

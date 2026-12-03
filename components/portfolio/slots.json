@@ -50,16 +50,6 @@
     "mode": "remove"
   },
   {
-    "name": "marketing-visibility-screen",
-    "scope": "case-marketing",
-    "element": {
-      "tag": "a",
-      "href": "assets/projects/mkt-ai-seo.webp"
-    },
-    "sha256": "877316ffe85121b3ef3c95dbc83b890b78f5a75f7ec128a1bdd5fed125734fc3",
-    "mode": "replace"
-  },
-  {
     "name": "marketing-visibility-link",
     "scope": "case-marketing",
     "element": {

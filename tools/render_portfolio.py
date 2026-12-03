@@ -80,6 +80,15 @@ def bilingual(english, thai):
     return f'<span class="en" lang="en">{escape(english)}</span><span class="th" lang="th">{escape(thai)}</span>'
 
 
+def screenshot_frame(src, english, thai):
+    if not src.startswith('assets/'):
+        raise ValueError(f'Expected a portfolio asset: {src}')
+    src = escape(src, quote=True)
+    return (f'<a class="shot-frame" data-cert="{src}" href="{src}">'
+            f'<img loading="lazy" src="{src}" alt="{escape(english, quote=True)}">'
+            f'<span>{bilingual(english, thai)}</span></a>')
+
+
 def project_links(project, title=("System design", "เอกสารระบบ")):
     options = [("flow", "Workflow", "ขั้นตอนการทำงาน"), ("architecture", "Architecture", "สถาปัตยกรรม"),
                ("dictionary", "Data dictionary", "พจนานุกรมข้อมูล")]
@@ -93,12 +102,8 @@ def project_links(project, title=("System design", "เอกสารระบ�
 
 
 def refuss_gallery():
-    frames = []
-    for name, english, thai in REFUSS_SCREENS:
-        src = DESIGN_PATH + 'images/' + name
-        frames.append(f'<a class="shot-frame" data-cert="{src}" href="{src}">'
-                      f'<img loading="lazy" src="{src}" alt="{escape(english, quote=True)}">'
-                      f'<span>{bilingual(english, thai)}</span></a>')
+    frames = [screenshot_frame(DESIGN_PATH + 'images/' + name, english, thai)
+              for name, english, thai in REFUSS_SCREENS]
     return '<div class="case-media refuss-sheets"><div class="gallery-slides">' + ''.join(frames) + '</div></div>'
 
 
@@ -134,6 +139,23 @@ def add_design_links(source, registry):
         edits.append((record[2], record[3], value))
 
     case_pages = {record[1]["id"]: record for record in find("article", "case-page")}
+    galleries = json.loads((FRAGMENTS / 'gallery-flows.json').read_text())
+    for project, steps in galleries['projects'].items():
+        gallery = one("div", "gallery-slides", case_pages[project])
+        existing = {Path(attrs['href']).name: source[start:end]
+                    for _, attrs, start, end in find("a", "shot-frame", gallery)}
+        frames = [screenshot_frame(*galleries['screens'][step]) if step in galleries['screens']
+                  else existing[step] for step in steps]
+        if not frames or len(set(steps)) != len(steps):
+            raise ValueError(f'Empty or repeated gallery step for {project}')
+        replace(gallery, '<div class="gallery-slides">\n' + '\n'.join(frames) + '\n</div>')
+    marketing_card = one("a", "project-item", href="#case-marketing")
+    replace(one("img", parent=marketing_card),
+            '<img loading="lazy" src="assets/projects/marketing-live/login.webp" alt="Growfox staff sign-in">')
+    marketing_tech = one("section", "architecture", case_pages["case-marketing"])
+    replace(one("p", "source-line", marketing_tech), '<p class="source-line">' + bilingual(
+        'Screens captured on marketing.growfox.co. Routes and tools checked against the Django project.',
+        'ภาพจาก marketing.growfox.co ตรวจสอบเส้นทางและเครื่องมือเทียบกับโค้ด Django ของระบบ') + '</p>')
     required = {*case_pages, "case-workspace", "case-ai-chat"}
     if not required <= projects:
         raise ValueError(f"Missing documentation for public cases: {sorted(required - projects)}")

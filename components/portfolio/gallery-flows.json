@@ -1,0 +1,212 @@
+{
+  "screens": {
+    "login": [
+      "assets/projects/marketing-live/login.webp",
+      "Sign in with a Growfox account to open the staff workspace.",
+      "เข้าสู่ระบบด้วยบัญชี Growfox เพื่อเปิดพื้นที่ทำงานของทีม"
+    ],
+    "home": [
+      "assets/projects/marketing-live/home.webp",
+      "Dashboard Home opens after sign-in. The sidebar leads to campaigns, while the home screen shows the AI assistant and team standings.",
+      "หลังเข้าสู่ระบบจะพบ Dashboard Home เมนูซ้ายใช้เปิดแคมเปญ ส่วนหน้าหลักมีผู้ช่วย AI และตารางอันดับทีม"
+    ],
+    "campaign": [
+      "assets/projects/marketing-live/campaign.webp",
+      "Choose a Page Campaign to compare its tracked Facebook pages over the selected dates. The AGS campaign shows three pages.",
+      "เลือกแคมเปญเพจและช่วงเวลาเพื่อเทียบผลงาน ตัวอย่าง AGS มีเพจ Facebook ที่ติดตามสามเพจ"
+    ],
+    "add": [
+      "assets/projects/marketing-live/add.webp",
+      "From the campaign, Add Page opens a form for up to ten URLs and detects the social platform from each link.",
+      "กด Add Page ในแคมเปญเพื่อเพิ่มลิงก์เพจได้ครั้งละสิบรายการ ระบบตรวจแพลตฟอร์มจากแต่ละลิงก์"
+    ],
+    "page": [
+      "assets/projects/marketing-live/page.webp",
+      "Open a tracked page to see its followers and engagement, then compare posts with the highest and lowest engagement.",
+      "เปิดเพจที่ติดตามเพื่อดูผู้ติดตามและการมีส่วนร่วม แล้วเทียบโพสต์ที่คนมีส่วนร่วมมากที่สุดกับน้อยที่สุด"
+    ],
+    "posts": [
+      "assets/projects/marketing-live/posts.webp",
+      "In Post Campaigns, Baking Club groups published posts with their reactions, comments and shares. Select a post to inspect it.",
+      "เมนู Post Campaigns ของ Baking Club รวมโพสต์ที่เผยแพร่แล้วพร้อมยอดไลก์ คอมเมนต์ และแชร์ เลือกโพสต์เพื่อดูรายละเอียด"
+    ],
+    "performance": [
+      "assets/projects/marketing-live/performance.webp",
+      "The selected Baking Club post opens with the original photo and separate counts for reactions, comments and shares.",
+      "เมื่อเปิดโพสต์ของ Baking Club จะเห็นภาพจากโพสต์ต้นทาง พร้อมยอดปฏิกิริยา คอมเมนต์ และแชร์แยกกัน"
+    ],
+    "hashtag": [
+      "assets/projects/marketing-live/hashtag.webp",
+      "Hashtag Analysis compares activity by brand and shows monthly post volume and the share of positive posts.",
+      "หน้า Hashtag Analysis เปรียบเทียบกิจกรรมรายแบรนด์ พร้อมกราฟจำนวนโพสต์รายเดือนและสัดส่วนโพสต์เชิงบวก"
+    ],
+    "paid": [
+      "assets/projects/marketing-live/paid.webp",
+      "Ads Campaigns opens Meta campaigns, ad sets, ads and insights. The table shows delivery status and reach. Spend and budget figures are covered.",
+      "เมนู Ads Campaigns แยกแคมเปญ Meta เป็นแคมเปญ ชุดโฆษณา และตัวโฆษณา ตารางแสดงสถานะและยอดเข้าถึง โดยปิดตัวเลขงบและค่าใช้จ่าย"
+    ],
+    "tiktok": [
+      "assets/projects/marketing-live/tiktok.webp",
+      "TikTok Ads Manager shows campaigns for the selected account with status, objective, impressions and clicks. Spend and budget figures are covered.",
+      "TikTok Ads Manager แสดงแคมเปญตามบัญชีที่เลือก พร้อมสถานะ วัตถุประสงค์ อิมเพรสชัน และคลิก โดยปิดตัวเลขงบและค่าใช้จ่าย"
+    ],
+    "ga4": [
+      "assets/projects/marketing-live/ga4.webp",
+      "In GA4 Explorer, filter by date, source, medium or channel to read active users, sessions, key events and engagement rate.",
+      "ใน GA4 Explorer เลือกวันที่ แหล่งที่มา สื่อ หรือช่องทาง เพื่อดูผู้ใช้ เซสชัน เหตุการณ์สำคัญ และอัตราการมีส่วนร่วม"
+    ],
+    "chat": [
+      "assets/projects/marketing-live/chat.webp",
+      "AI Chat opens a new conversation with options for text, images and video. Staff can start from a content brief or a campaign question.",
+      "หน้า AI Chat เปิดแชตใหม่ให้เลือกข้อความ รูปภาพ หรือวิดีโอ ทีมเริ่มได้จากบรีฟคอนเทนต์หรือคำถามเกี่ยวกับแคมเปญ"
+    ],
+    "response": [
+      "assets/projects/ai-visibility/ai-overview-response-a6949f982743.webp",
+      "In AI Response, open a saved Google AI Overview answer about SCG Heim and check its cited sources.",
+      "ใน AI Response เปิดคำตอบ Google AI Overview ที่บันทึกไว้สำหรับ SCG Heim เพื่ออ่านคำตอบและตรวจแหล่งอ้างอิง"
+    ],
+    "media": [
+      "assets/projects/marketing-live/media.webp",
+      "Media Studio accepts up to ten links. Choose a video quality before downloading.",
+      "Media Studio รับลิงก์ได้สูงสุดสิบรายการ เลือกความละเอียดวิดีโอก่อนดาวน์โหลด"
+    ],
+    "audio-formats": [
+      "assets/projects/marketing-live/audio-formats.webp",
+      "The audio tab offers MP3, M4A, WAV and FLAC, with a bitrate selector.",
+      "แท็บแปลงเป็นเสียงให้เลือก MP3, M4A, WAV หรือ FLAC พร้อมตัวเลือกบิตเรต"
+    ],
+    "arena": [
+      "assets/projects/marketing-live/arena.webp",
+      "Internal Project opens the GH Bank team competition with the team assignment and monthly competition plan.",
+      "หน้า Internal Project แสดงการแข่งขัน GH Bank ภายในทีม มีส่วนแบ่งทีมและแผนการแข่งขันรายเดือน"
+    ],
+    "shop": [
+      "assets/projects/marketing-live/shop.webp",
+      "In Card Shop, team members can read the December deck rules before selecting their cards.",
+      "ใน Card Shop สมาชิกทีมอ่านกติกาเดือนธันวาคมและเงื่อนไขจำนวนการ์ดก่อนเลือกการ์ด"
+    ],
+    "brand-login": [
+      "assets/projects/mustherd-live/brand-login.webp",
+      "Sign in as a brand or team member to access Mustherd’s creator discovery workspace.",
+      "เข้าสู่ระบบในฐานะแบรนด์หรือทีมงานเพื่อเปิดพื้นที่ค้นหาอินฟลูเอนเซอร์ของ Mustherd"
+    ],
+    "review": [
+      "assets/projects/leave-review-live.webp",
+      "A manager checks the leave type, dates and duration before approving or rejecting a request.",
+      "ผู้อนุมัติตรวจประเภทการลา วันที่ และระยะเวลาก่อนอนุมัติหรือปฏิเสธคำขอ"
+    ]
+  },
+  "projects": {
+    "case-marketing": [
+      "login",
+      "home",
+      "campaign",
+      "add",
+      "page",
+      "posts",
+      "performance",
+      "hashtag",
+      "paid",
+      "tiktok",
+      "ga4",
+      "chat",
+      "response",
+      "media",
+      "arena"
+    ],
+    "case-arena": [
+      "arena",
+      "shop"
+    ],
+    "case-media": [
+      "media",
+      "audio-formats"
+    ],
+    "case-mustherd": [
+      "brand-login",
+      "discovery-all-64952d06bd15.webp",
+      "discovery-tiktok-502fba53703a.webp",
+      "discovery-instagram-b0d1f9f8de66.webp",
+      "discovery-youtube-599fec0ea0e6.webp",
+      "discovery-facebook-f683490b1782.webp",
+      "discovery-lemon8-902434c153b3.webp",
+      "discovery-twitter-5cca4728fc40.webp",
+      "profile-overview-aa6ef6217b89.webp",
+      "profile-posts-8e652ec8932c.webp",
+      "profile-content-45613323d653.webp",
+      "profile-audience-682bf4326a69.webp",
+      "profile-brands-7f5754f43316.webp",
+      "profile-channels-ab5eb16153c3.webp",
+      "profile-notes-bbd47db50ceb.webp",
+      "profile-trending-ff86ca93958c.webp"
+    ],
+    "case-dencrm": [
+      "dencrm-public.webp",
+      "dencrm-dashboard.webp",
+      "dencrm-egp.webp",
+      "dencrm-reports.webp"
+    ],
+    "case-leave": [
+      "leave-public.webp",
+      "leave-dashboard.webp",
+      "leave-attendance.webp",
+      "review"
+    ],
+    "case-thaiwatsadu": [
+      "thaiwatsadu-login.webp",
+      "thaiwatsadu-mobile.webp",
+      "thaiwatsadu-rules.webp",
+      "thai-employee-dashboard.webp",
+      "thaiwatsadu-privacy.webp",
+      "thaiwatsadu-deletion.webp"
+    ],
+    "case-snooplens": [
+      "snooplens-public.webp",
+      "snoop-login.webp",
+      "snooplens-search.webp",
+      "snooplens-ai-overview.webp",
+      "snooplens-platform.webp",
+      "snoop-live.webp",
+      "snoop-method.webp",
+      "snoop-library.webp",
+      "snoop-energy.webp",
+      "snoop-pricing.webp",
+      "snoop-contact.webp"
+    ],
+    "case-cloudbar": [
+      "cloud-home.webp",
+      "cloud-sign-in.webp",
+      "cloud-guide.webp",
+      "cloud-creators.webp"
+    ],
+    "case-ootd": [
+      "ootd-home.webp",
+      "ootd-profile.webp",
+      "ootd-workspace.webp",
+      "ootd-shirt-upload.webp",
+      "ootd-uploaded-wardrobe.webp",
+      "ootd-selected-pair.webp",
+      "ootd-calendar.webp"
+    ],
+    "case-health-research": [
+      "yadee-prototype.webp",
+      "yadee-home.webp",
+      "yadee-chat.webp",
+      "yadee-flow.webp"
+    ],
+    "case-lychee-orders": [
+      "store-11.webp",
+      "store-19.webp",
+      "store-13.webp"
+    ],
+    "case-tiger-booking": [
+      "tiger-customer-public.webp",
+      "tiger-branches.webp",
+      "tiger-form.webp",
+      "tiger-manage.webp",
+      "tiger-member.webp",
+      "tiger-locations.webp",
+      "tiger-menu.webp"
+    ]
+  }
+}
