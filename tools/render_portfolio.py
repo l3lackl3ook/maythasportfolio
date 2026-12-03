@@ -10,7 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FRAGMENTS = ROOT / 'components/portfolio'
-SCOPES = {'head', 'cover', 'case-mustherd', 'case-marketing', 'case-search'}
+SCOPES = {'head', 'cover', 'directory', 'journey-timeline', 'case-blog', 'case-intern-film',
+          'case-mustherd', 'case-marketing', 'case-search'}
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
 
 
@@ -37,7 +38,7 @@ class Elements(HTMLParser):
         scope = self.stack[-1][0] if self.stack else None
         if tag == 'head':
             scope = 'head'
-        elif tag == 'article' or (tag == 'section' and attributes.get('id') == 'cover'):
+        elif tag == 'article' or (tag == 'section' and attributes.get('id') in SCOPES):
             scope = attributes.get('id')
         start = self.position()
         record = [tag, attributes, start, start + len(self.get_starttag_text())]

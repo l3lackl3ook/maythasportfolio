@@ -166,5 +166,66 @@
     },
     "sha256": "63f3389d63b1c7e7d35358092e11db2efc168979536fe5bd1ef572f19be3c354",
     "mode": "replace"
+  },
+  {
+    "name": "internship-stylesheet",
+    "scope": "head",
+    "element": {
+      "tag": "link",
+      "href": "assets/portfolio-reader.css"
+    },
+    "sha256": "5e42204406005906d815ff683cc56c79df9d79e1569db95923157a4784ae3ce0",
+    "mode": "after"
+  },
+  {
+    "name": "internship-directory-entry",
+    "scope": "directory",
+    "element": {
+      "tag": "a",
+      "class": "project-item",
+      "href": "#case-intern-film"
+    },
+    "sha256": "50014a37f26ad996fca039003eb1958c7c55df334ff6e8772496d36129d55d52",
+    "mode": "replace"
+  },
+  {
+    "name": "internship-intro",
+    "scope": "case-intern-film",
+    "element": {
+      "tag": "div",
+      "class": "case-intro"
+    },
+    "sha256": "aab089c00226a91cc2a27cfe1870dd3adfec6e3b4b14223cc6409d833cda9528",
+    "mode": "replace"
+  },
+  {
+    "name": "internship-work",
+    "scope": "case-intern-film",
+    "element": {
+      "tag": "div",
+      "class": "end-links"
+    },
+    "sha256": "037cc442df2295a6418563375a9145ea8fa79e6c6eb02adef5182f26dea0f5bd",
+    "mode": "before"
+  },
+  {
+    "name": "internship-navigation",
+    "scope": "journey-timeline",
+    "element": {
+      "tag": "h3",
+      "class": "th"
+    },
+    "sha256": "f74485739a86a09b83429751be3a145f34678767343f76825dff7b54605c9a69",
+    "mode": "after"
+  },
+  {
+    "name": "internship-blog-link",
+    "scope": "case-blog",
+    "element": {
+      "tag": "a",
+      "href": "#case-blog-modules"
+    },
+    "sha256": "dbe35b4759f401bdc19dac9676ae2611f2a41da6809b59063fcc4f2fdb31bdb6",
+    "mode": "after"
   }
 ]

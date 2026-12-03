@@ -225,10 +225,10 @@ def check_galleries(browser, url):
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",7), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",8),
                        ("case-search",5), ("case-arena",2), ("case-media",1), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
-                       ("case-storytelling",5), ("case-iot",5), ("case-qoder",1), ("case-intern-film",1), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
+                       ("case-storytelling",5), ("case-iot",5), ("case-qoder",1), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
         entry = page.locator("#" + key)
-        if count > 1 and key != "journey-credentials":
+        if count > 1 and key not in {"journey-credentials", "case-intern-film"}:
             entry.locator(".gallery-selector button").last.click()
             expect(entry.locator(".shot-frame:visible")).to_have_count(1)
         opener = entry.locator("[data-cert]:visible").first
