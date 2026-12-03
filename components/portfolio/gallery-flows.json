@@ -94,6 +94,11 @@
       "assets/projects/leave-review-live.webp",
       "A manager checks the leave type, dates and duration before approving or rejecting a request.",
       "ผู้อนุมัติตรวจประเภทการลา วันที่ และระยะเวลาก่อนอนุมัติหรือปฏิเสธคำขอ"
+    ],
+    "workshop-look": [
+      "assets/projects/ootdwithu/images/try-on-workshop.webp",
+      "A workshop example shows a generated outfit beside its three selected items. The tester can name and save the look.",
+      "ตัวอย่างจากรอบทดสอบจริง หน้าผลลัพธ์แสดงลุคที่สร้างจากฮู้ด กางเกง และรองเท้าที่เลือก ผู้ทดสอบตั้งชื่อและบันทึกลุคได้"
     ]
   },
   "projects": {
@@ -181,11 +186,11 @@
     ],
     "case-ootd": [
       "ootd-home.webp",
-      "ootd-profile.webp",
       "ootd-workspace.webp",
       "ootd-shirt-upload.webp",
       "ootd-uploaded-wardrobe.webp",
       "ootd-selected-pair.webp",
+      "workshop-look",
       "ootd-calendar.webp"
     ],
     "case-health-research": [
