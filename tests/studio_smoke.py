@@ -250,7 +250,8 @@ def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
     for case, cover in [("ootd", "assets/projects/ootd-home.webp"),
-                        ("qoder", "assets/projects/qoder-trendlens/radar.webp")]:
+                        ("qoder", "assets/projects/qoder-trendlens/radar.webp"),
+                        ("cloudbar", "assets/projects/cloudbar-tour/entrance.webp")]:
         card = page.locator(f'.project-item[href="#case-{case}"] img')
         expect(card).to_have_attribute("src", cover)
         first_slide = page.locator(f"#case-{case} .shot-frame img").first
@@ -258,7 +259,7 @@ def check_galleries(browser, url):
     for key, count in [("case-mustherd",16), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",57),
                        ("case-leave",4), ("case-snooplens",11), ("case-coins",1),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
-                       ("case-ootd",7), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",7),
+                       ("case-ootd",7), ("case-cloudbar",14), ("case-health-research",4), ("case-tiger-booking",7),
                        ("case-search",18), ("case-arena",23), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
                        ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")

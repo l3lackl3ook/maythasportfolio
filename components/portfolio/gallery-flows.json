@@ -472,10 +472,20 @@
       "snoop-contact.webp"
     ],
     "case-cloudbar": [
-      "cloud-home.webp",
-      "cloud-sign-in.webp",
-      "cloud-guide.webp",
-      "cloud-creators.webp"
+      "entrance.webp",
+      "sign-in.webp",
+      "rooms.webp",
+      "source-bodies.webp",
+      "male-front.webp",
+      "female-front.webp",
+      "source-parts.webp",
+      "jacket-first.webp",
+      "wardrobe.webp",
+      "decor.webp",
+      "common-room.webp",
+      "bar-room.webp",
+      "camera-and-mic.webp",
+      "call-controls.webp"
     ],
     "case-ootd": [
       "ootd-home.webp",
@@ -637,6 +647,48 @@
         "daily-rewards",
         "Daily rewards",
         "รางวัลประจำวัน"
+      ]
+    ],
+    "case-cloudbar": [
+      [
+        "entrance.webp",
+        "Entrance",
+        "ทางเข้า"
+      ],
+      [
+        "rooms.webp",
+        "Rooms",
+        "เลือกห้อง"
+      ],
+      [
+        "source-bodies.webp",
+        "Bodies",
+        "เบสชายและหญิง"
+      ],
+      [
+        "source-parts.webp",
+        "Wardrobe",
+        "ชิ้นส่วนและสี"
+      ],
+      [
+        "decor.webp",
+        "Room art",
+        "ของตกแต่ง"
+      ],
+      [
+        "common-room.webp",
+        "Common room",
+        "ห้องกลาง"
+      ],
+      [
+        "bar-room.webp",
+        "Bar room",
+        "ห้องบาร์"
+      ],
+      [
+        "camera-and-mic.webp",
+        "Camera and mic",
+        "กล้องและไมค์"
       ]
     ]
   }
