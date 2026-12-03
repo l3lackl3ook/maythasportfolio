@@ -151,6 +151,20 @@ def check_pages(browser, url):
     expect(frames.nth(1)).to_have_attribute("href", "assets/projects/marketing-live/evidence/dashboard-role.webp")
     assert all("/marketing-live/" in link or "/ai-visibility/" in link
                for link in frames.evaluate_all("items => items.map(item => item.href)"))
+    for key, count in (("campaign", 19), ("page", 22)):
+        anchor = "#case-marketing-" + key + "-charts"
+        page.locator(f'.chart-jumps a[href="{anchor}"]').click()
+        report = page.locator(anchor)
+        expect(report.locator("h2")).to_be_in_viewport()
+        expect(report.locator("figure")).to_have_count(count)
+        report.locator('nav a').last.click()
+        expect(report.locator("h3").last).to_be_in_viewport()
+        report.locator("figure a").last.click()
+        viewer = page.locator("#evidenceViewer")
+        expect(viewer.locator(".viewer-strip button")).to_have_count(count)
+        viewer.locator("#evidenceImage").evaluate("image => image.decode()")
+        page.keyboard.press("Escape")
+        page.goto(url + "#case-marketing")
     page.locator("#case-marketing .module-link").click()
     expect(page.locator("#case-marketing-modules h2")).to_be_in_viewport()
     expect(page.locator("#case-marketing .system-map dt")).to_have_count(13)
@@ -235,7 +249,7 @@ def check_featured_projects(browser, url):
 def check_galleries(browser, url):
     page = browser.new_page(reduced_motion="reduce")
     page.goto(url, wait_until="domcontentloaded")
-    for key, count in [("case-mustherd",16), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",55),
+    for key, count in [("case-mustherd",16), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",57),
                        ("case-leave",4), ("case-snooplens",11), ("case-coins",1),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",7), ("case-cloudbar",4), ("case-health-research",4), ("case-tiger-booking",7),

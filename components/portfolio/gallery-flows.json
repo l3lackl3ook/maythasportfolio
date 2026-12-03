@@ -319,6 +319,16 @@
       "assets/projects/marketing-live/evidence/daily-odds.webp",
       "The daily pool displays the probability for each reward",
       "รายการรางวัลแสดงโอกาสสุ่มได้การ์ดแต่ละใบจากตู้ Daily"
+    ],
+    "hartbeat-campaign": [
+      "assets/projects/marketing-live/hartbeat/campaign-engagement.webp",
+      "The Hartbeat campaign tracks four competing pages. SUNSU’s engagement rate peaks at 4.39% on 18 November.",
+      "แคมเปญ Hartbeat เทียบสี่เพจ กราฟแสดงว่า SUNSU มีอัตราปฏิสัมพันธ์สูงถึง 4.39% วันที่ 18 พฤศจิกายน"
+    ],
+    "hartbeat-page": [
+      "assets/projects/marketing-live/hartbeat/page-weekly-trends.webp",
+      "Opening the Hartbeat page reveals its own history. This weekly chart compares engagement with net follower growth on separate axes.",
+      "เมื่อเปิดเพจฮาร์ทบีทจะเห็นประวัติของเพจโดยเฉพาะ กราฟรายสัปดาห์เทียบปฏิสัมพันธ์กับจำนวนผู้ติดตามสุทธิบนแกนตั้งคนละด้าน"
     ]
   },
   "projects": {
@@ -328,6 +338,8 @@
       "campaign",
       "add",
       "page",
+      "hartbeat-campaign",
+      "hartbeat-page",
       "baking-posts",
       "post-metrics",
       "post-sentiment",
@@ -531,6 +543,16 @@
         "campaign",
         "Pages",
         "เพจ"
+      ],
+      [
+        "hartbeat-campaign",
+        "Hartbeat · campaign",
+        "Hartbeat · แคมเปญ"
+      ],
+      [
+        "hartbeat-page",
+        "Hartbeat · page",
+        "Hartbeat · รายเพจ"
       ],
       [
         "baking-posts",

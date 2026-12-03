@@ -68,7 +68,7 @@
     if (subpage) subpage.scrollIntoView({block:'start',behavior:'instant'});
     else window.scrollTo({top:0,behavior:'instant'});
     if (focus) {
-      const h = (subpage || current).querySelector('h1,h2');
+      const h = (subpage || current).querySelector('h1,h2,h3');
       h.tabIndex = -1;
       h.focus({preventScroll:true});
     }
@@ -207,9 +207,11 @@
   }
   function openGallery(card) {
     opener = card;
-    const group = card.closest('[data-entry]') || card.closest('section');
+    const boundary = card.closest('[data-evidence-group],[data-entry]');
+    const group = boundary || card.closest('section');
     const seen = new Set();
     images = [...group.querySelectorAll('[data-cert]')].filter(el => {
+      if (el.closest('[data-evidence-group],[data-entry]') !== boundary) return false;
       if (seen.has(el.dataset.cert)) return false;
       seen.add(el.dataset.cert);
       return true;

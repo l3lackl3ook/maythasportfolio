@@ -107,6 +107,36 @@ def refuss_gallery():
     return '<div class="case-media refuss-sheets"><div class="gallery-slides">' + ''.join(frames) + '</div></div>'
 
 
+def marketing_chart_report(report):
+    anchor = 'case-marketing-' + report['key'] + '-charts'
+    jumps = []
+    sections = []
+    for section in report['sections']:
+        section_id = anchor + '-' + section['key']
+        heading = bilingual(*section['title'])
+        jumps.append(f'<a href="#{section_id}">{heading}</a>')
+        figures = []
+        for chart in section['figures']:
+            src = 'assets/projects/marketing-live/hartbeat/' + escape(chart['file'], quote=True)
+            width, height = chart['size']
+            english, thai = chart['caption']
+            figures.append(
+                f'<figure><a href="{src}" data-cert="{src}" '
+                f'data-caption-en="{escape(english, quote=True)}" data-caption-th="{escape(thai, quote=True)}">'
+                f'<img loading="lazy" decoding="async" width="{width}" height="{height}" '
+                f'src="{src}" alt="{escape(chart["title"][0], quote=True)}"></a>'
+                f'<figcaption><strong>{bilingual(*chart["title"])}</strong>'
+                f'<p>{bilingual(english, thai)}</p></figcaption></figure>')
+        sections.append(f'<section id="{section_id}" data-case-section><h3>{heading}</h3>'
+                        f'<div class="report-figures">{"".join(figures)}</div></section>')
+    return (f'<section class="chart-report" id="{anchor}" data-case-section data-evidence-group>'
+            f'<h2>{bilingual(*report["title"])}</h2><p>{bilingual(*report["intro"])}</p>'
+            f'<nav aria-label="Report sections / หัวข้อรายงาน">{"".join(jumps)}</nav>'
+            + ''.join(sections) + f'<a class="web-link" href="https://marketing.growfox.co{report["path"]}" '
+            'target="_blank" rel="noopener noreferrer">' + bilingual('Open the staff report', 'เปิดรายงานในระบบพนักงาน')
+            + ' ↗</a></section>')
+
+
 def add_design_links(source, registry):
     tree = Elements(source)
     projects = {record["id"] for record in registry}
@@ -180,6 +210,12 @@ def add_design_links(source, registry):
     inside(workspace, project_links("case-workspace", ("Workspace documentation", "เอกสารระบบ Workspace")))
 
     modules = one("section", parent=case_pages["case-marketing"], id="case-marketing-modules")
+    reports = json.loads((FRAGMENTS / 'marketing-charts.json').read_text())
+    chart_links = ''.join(f'<a href="#case-marketing-{report["key"]}-charts">{bilingual(*report["title"])}</a>'
+                          for report in reports)
+    after(one("a", "module-link", case_pages["case-marketing"]), '<nav class="chart-jumps" '
+          'aria-label="Hartbeat analytics / กราฟฮาร์ทบีท">' + chart_links + '</nav>')
+    after(modules, ''.join(marketing_chart_report(report) for report in reports))
     ai_headings = [r for r in find("dt", parent=modules) if "Staff AI workspace" in source[r[2]:r[3]]]
     if len(ai_headings) != 1:
         raise ValueError("Expected the existing staff AI workspace module in Marketing")

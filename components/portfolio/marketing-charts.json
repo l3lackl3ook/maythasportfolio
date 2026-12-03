@@ -1,0 +1,717 @@
+[
+  {
+    "key": "campaign",
+    "title": [
+      "Hartbeat · Campaign comparison",
+      "Hartbeat · เปรียบเทียบเพจในแคมเปญ"
+    ],
+    "intro": [
+      "The campaign tracks Hartbeat, SUNSU, Halls Thailand and Playmore Thailand. Compare their audiences, then follow the interaction peaks to individual posts and products. The dashboard was set to 6 November–3 December 2026.",
+      "แคมเปญนี้ติดตามฮาร์ทบีท SUNSU, Halls Thailand และ Playmore Thailand ทีมเทียบฐานผู้ติดตามของทั้งสี่เพจ แล้วดูว่าโพสต์หรือสินค้าใดสัมพันธ์กับวันที่ปฏิสัมพันธ์สูง ภาพจากแดชบอร์ดที่เลือกช่วง 6 พฤศจิกายน–3 ธันวาคม 2569"
+    ],
+    "path": "/group/29/",
+    "sections": [
+      {
+        "key": "audience",
+        "title": [
+          "Audience and interactions",
+          "ฐานผู้ติดตามและสัดส่วนปฏิสัมพันธ์"
+        ],
+        "figures": [
+          {
+            "file": "campaign-overview.webp",
+            "size": [
+              1343,
+              1045
+            ],
+            "title": [
+              "Campaign overview",
+              "ภาพรวมแคมเปญ"
+            ],
+            "caption": [
+              "The four-page overview puts followers, growth, posts and interactions on the same reporting period.",
+              "ตารางรวมทั้งสี่เพจใช้ช่วงเวลาเดียวกันในการเทียบผู้ติดตาม การเติบโต จำนวนโพสต์ และปฏิสัมพันธ์"
+            ]
+          },
+          {
+            "file": "campaign-followers.webp",
+            "size": [
+              662,
+              573
+            ],
+            "title": [
+              "Followers by page",
+              "จำนวนผู้ติดตามแต่ละเพจ"
+            ],
+            "caption": [
+              "Playmore Thailand has the largest audience in this snapshot. The bars rank the four pages by follower count.",
+              "กราฟแท่งเรียงทั้งสี่เพจตามจำนวนผู้ติดตาม ในช่วงที่เก็บภาพ Playmore Thailand มีฐานผู้ติดตามมากที่สุด"
+            ]
+          },
+          {
+            "file": "campaign-interaction.webp",
+            "size": [
+              661,
+              573
+            ],
+            "title": [
+              "Share of interaction",
+              "สัดส่วนปฏิสัมพันธ์"
+            ],
+            "caption": [
+              "The ring divides 23,171 interactions among the three pages with recorded interactions. SUNSU accounts for 94.6%.",
+              "กราฟวงแหวนแบ่งปฏิสัมพันธ์ 23,171 ครั้งระหว่างสามเพจที่มียอดในช่วงนี้ โดย SUNSU มีสัดส่วน 94.6%"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "timing",
+        "title": [
+          "Publishing and trends",
+          "การลงโพสต์และแนวโน้ม"
+        ],
+        "figures": [
+          {
+            "file": "campaign-weekdays.webp",
+            "size": [
+              662,
+              564
+            ],
+            "title": [
+              "Posts by weekday",
+              "จำนวนโพสต์ตามวัน"
+            ],
+            "caption": [
+              "Friday has the most posts across the campaign. Comparing the weekday bars shows when the four pages publish most often.",
+              "กราฟแท่งรวมจำนวนโพสต์ตามวันในสัปดาห์ วันศุกร์เป็นวันที่เพจในแคมเปญลงโพสต์มากที่สุด"
+            ]
+          },
+          {
+            "file": "campaign-best-times.webp",
+            "size": [
+              661,
+              564
+            ],
+            "title": [
+              "Posting hours",
+              "ช่วงเวลาลงโพสต์"
+            ],
+            "caption": [
+              "Each bubble sits at a weekday and hour. Read this beside post volume to distinguish a busy day from a particular publishing window.",
+              "แกนนอนคือวันในสัปดาห์ แกนตั้งคือชั่วโมงที่ลงโพสต์ ใช้คู่กับกราฟจำนวนโพสต์เพื่อดูว่ากิจกรรมกระจุกอยู่ช่วงใดของวัน"
+            ]
+          },
+          {
+            "file": "campaign-engagement.webp",
+            "size": [
+              1343,
+              784
+            ],
+            "title": [
+              "Engagement timeline",
+              "อัตราปฏิสัมพันธ์ตามเวลา"
+            ],
+            "caption": [
+              "The daily rate peaks at 4.39% for SUNSU on 18 November. The other lines show how the remaining pages performed on the same dates.",
+              "วันที่ 18 พฤศจิกายน SUNSU มีอัตราปฏิสัมพันธ์รายวันสูงสุดที่ 4.39% เส้นของอีกสามเพจช่วยให้เทียบผลในวันเดียวกันได้"
+            ]
+          },
+          {
+            "file": "campaign-growth.webp",
+            "size": [
+              1343,
+              665
+            ],
+            "title": [
+              "Follower growth",
+              "แนวโน้มผู้ติดตามแต่ละเพจ"
+            ],
+            "caption": [
+              "The lines compare percentage changes from the start of the period, so audience growth can be compared across different page sizes.",
+              "แต่ละเส้นแสดงเปอร์เซ็นต์การเปลี่ยนแปลงจากต้นช่วง จึงเทียบการเติบโตระหว่างเพจที่มีฐานผู้ติดตามต่างกันได้"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "content",
+        "title": [
+          "Posts, language and content strategy",
+          "โพสต์ แฮชแท็ก และกลยุทธ์เนื้อหา"
+        ],
+        "figures": [
+          {
+            "file": "campaign-ranked-posts.webp",
+            "size": [
+              1343,
+              776
+            ],
+            "title": [
+              "Top posts",
+              "โพสต์ที่ได้ปฏิสัมพันธ์สูง"
+            ],
+            "caption": [
+              "The ranked cards retain the creative, publication date and reactions so the team can inspect the content behind a peak.",
+              "การ์ดอันดับโพสต์แสดงภาพชิ้นงาน วันที่เผยแพร่ และปฏิกิริยา ทีมจึงย้อนดูได้ว่าคอนเทนต์ใดเกี่ยวข้องกับยอดที่พุ่งขึ้น"
+            ]
+          },
+          {
+            "file": "campaign-post-table.webp",
+            "size": [
+              1343,
+              898
+            ],
+            "title": [
+              "Post engagement table",
+              "ตารางผลรายโพสต์"
+            ],
+            "caption": [
+              "The table places each published post beside its page and interaction metrics for a row-by-row comparison.",
+              "ตารางวางชื่อเพจและตัวชี้วัดไว้ในแถวเดียวกับโพสต์ เพื่อเทียบยอดปฏิกิริยาและคอมเมนต์ทีละชิ้น"
+            ]
+          },
+          {
+            "file": "campaign-hashtag-cloud.webp",
+            "size": [
+              1810,
+              803
+            ],
+            "title": [
+              "Hashtag cloud",
+              "กลุ่มแฮชแท็ก"
+            ],
+            "caption": [
+              "Larger tags occur more often. Colour distinguishes tags associated with higher or lower engagement.",
+              "ขนาดตัวอักษรบอกความถี่ของแฮชแท็ก ส่วนสีบอกระดับปฏิสัมพันธ์ของโพสต์ที่ใช้แท็กนั้น"
+            ]
+          },
+          {
+            "file": "campaign-word-cloud.webp",
+            "size": [
+              1810,
+              803
+            ],
+            "title": [
+              "Words in captions",
+              "คำที่พบในแคปชัน"
+            ],
+            "caption": [
+              "The word cloud highlights repeated words in post text across pages. Size shows frequency and colour reflects engagement.",
+              "ดูคำที่หลายเพจใช้ซ้ำในแคปชัน ขนาดคำแสดงความถี่และสีสะท้อนปฏิสัมพันธ์ที่เกี่ยวข้อง"
+            ]
+          },
+          {
+            "file": "campaign-hashtag-rank.webp",
+            "size": [
+              662,
+              445
+            ],
+            "title": [
+              "Hashtags by interaction",
+              "อันดับแฮชแท็กตามปฏิสัมพันธ์"
+            ],
+            "caption": [
+              "The bars rank hashtags by total engagement across posts carrying each tag. #sunsu leads this campaign view.",
+              "กราฟเรียงแฮชแท็กตามยอดปฏิสัมพันธ์รวมของโพสต์ที่ใช้แท็กนั้น โดย #sunsu อยู่ในอันดับแรก"
+            ]
+          },
+          {
+            "file": "campaign-formats.webp",
+            "size": [
+              661,
+              445
+            ],
+            "title": [
+              "Post formats",
+              "สัดส่วนรูปแบบโพสต์"
+            ],
+            "caption": [
+              "Of 53 campaign posts, 29 were Reels and 24 were photos.",
+              "จาก 53 โพสต์ในแคมเปญ เป็น Reels 29 โพสต์ และรูปภาพ 24 โพสต์"
+            ]
+          },
+          {
+            "file": "campaign-pillars.webp",
+            "size": [
+              1343,
+              761
+            ],
+            "title": [
+              "Content pillar summary",
+              "สรุปหมวดเนื้อหา"
+            ],
+            "caption": [
+              "The strategy table distributes posts across eight editorial categories, including Product, Activity and Recipe.",
+              "ตารางแสดงจำนวนโพสต์ในแปดหมวดเนื้อหา เช่น Product, Activity และ Recipe เพื่อดูว่าทีมให้น้ำหนักกับเรื่องใด"
+            ]
+          },
+          {
+            "file": "campaign-ai-pillars.webp",
+            "size": [
+              1343,
+              937
+            ],
+            "title": [
+              "Posts behind each pillar",
+              "ตัวอย่างโพสต์ในแต่ละหมวด"
+            ],
+            "caption": [
+              "Brand and pillar filters lead from the summary to individual creatives and their AI analysis.",
+              "ทีมกรองตามแบรนด์และหมวด แล้วเปิดดูภาพโพสต์พร้อมคำวิเคราะห์ของ AI เพื่อทบทวนเหตุผลที่จัดโพสต์ไว้ในกลุ่มนั้น"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "products",
+        "title": [
+          "Product focus by brand and month",
+          "สินค้าแยกตามแบรนด์และเดือน"
+        ],
+        "figures": [
+          {
+            "file": "campaign-product-radar.webp",
+            "size": [
+              1343,
+              1264
+            ],
+            "title": [
+              "Brand-by-month radar",
+              "สินค้าในแต่ละแบรนด์และเดือน"
+            ],
+            "caption": [
+              "The matrix covers three brands over two months. Selecting a brand and month reveals the product mix in the adjacent ring.",
+              "เมทริกซ์แสดงสามแบรนด์ในสองเดือน เมื่อเลือกช่องแบรนด์กับเดือน กราฟวงแหวนด้านข้างจะแจกแจงสินค้าในช่องนั้น"
+            ]
+          },
+          {
+            "file": "campaign-product-matrix.webp",
+            "size": [
+              1343,
+              1830
+            ],
+            "title": [
+              "Product-by-month radar",
+              "สิบสินค้าเทียบรายเดือน"
+            ],
+            "caption": [
+              "Switching the radar to products shows which months each of the top items appeared in. Bubble size encodes post volume.",
+              "เมื่อเปลี่ยนจากแบรนด์เป็นสินค้า จะเห็นว่าสินค้าอันดับต้น ๆ ปรากฏเดือนไหนบ้าง ขนาดวงกลมแทนจำนวนโพสต์"
+            ]
+          },
+          {
+            "file": "campaign-product-brands.webp",
+            "size": [
+              1343,
+              1613
+            ],
+            "title": [
+              "Product mix within each brand",
+              "สัดส่วนสินค้าภายในแต่ละแบรนด์"
+            ],
+            "caption": [
+              "Ranked bars show how often each brand featured a product, alongside its share and average interaction per post.",
+              "กราฟแท่งของแต่ละแบรนด์แสดงจำนวนโพสต์ สัดส่วนของสินค้า และปฏิสัมพันธ์เฉลี่ยต่อโพสต์"
+            ]
+          },
+          {
+            "file": "campaign-product-rank.webp",
+            "size": [
+              1343,
+              1874
+            ],
+            "title": [
+              "Product rankings and trends",
+              "อันดับสินค้าและแนวโน้ม"
+            ],
+            "caption": [
+              "Read the monthly sparkline with the post count, share, total engagement and average engagement to compare products across brands.",
+              "ตารางเทียบสินค้าข้ามแบรนด์ โดยวางเส้นแนวโน้มรายเดือนคู่กับจำนวนโพสต์ สัดส่วน ปฏิสัมพันธ์รวม และค่าเฉลี่ยต่อโพสต์"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "page",
+    "title": [
+      "Hartbeat · Page analytics",
+      "ฮาร์ทบีท สื่อรักรูปหัวใจ · วิเคราะห์รายเพจ"
+    ],
+    "intro": [
+      "Opening Hartbeat from the campaign narrows the report to one Facebook page. The selected period contains five posts. Weekly history and product mentions are labelled separately in their own charts.",
+      "เมื่อเปิดเพจฮาร์ทบีทจากแคมเปญ รายงานจะแสดงเฉพาะ Facebook เพจนี้ ช่วง 6 พฤศจิกายน–3 ธันวาคม 2569 มีห้าโพสต์ ส่วนกราฟประวัติรายสัปดาห์และรายงานสินค้าระบุช่วงเวลาและหน่วยไว้ในแต่ละภาพ"
+    ],
+    "path": "/page/479/",
+    "sections": [
+      {
+        "key": "posts",
+        "title": [
+          "Page and post performance",
+          "ภาพรวมเพจและผลรายโพสต์"
+        ],
+        "figures": [
+          {
+            "file": "page-overview.webp",
+            "size": [
+              1672,
+              631
+            ],
+            "title": [
+              "Page overview",
+              "ภาพรวมเพจฮาร์ทบีท"
+            ],
+            "caption": [
+              "The profile and KPI row identify the page, its audience and its five posts during the selected period.",
+              "ภาพโปรไฟล์และแถวตัวชี้วัดระบุเพจ ฐานผู้ติดตาม และผลของห้าโพสต์ในช่วงที่เลือก"
+            ]
+          },
+          {
+            "file": "page-top-posts.webp",
+            "size": [
+              819,
+              945
+            ],
+            "title": [
+              "Highest-engagement posts",
+              "โพสต์ที่ได้ปฏิสัมพันธ์สูงสุด"
+            ],
+            "caption": [
+              "The ranking begins with the posts that earned the most interaction. The preview keeps the caption and publication time beside each result.",
+              "เรียงโพสต์จากปฏิสัมพันธ์สูงไปต่ำ พร้อมแคปชันและเวลาเผยแพร่ให้เทียบกับตัวชิ้นงาน"
+            ]
+          },
+          {
+            "file": "page-flop-posts.webp",
+            "size": [
+              818,
+              945
+            ],
+            "title": [
+              "Lowest-engagement posts",
+              "โพสต์ที่ได้ปฏิสัมพันธ์ต่ำสุด"
+            ],
+            "caption": [
+              "The reverse ranking starts with the least interaction. With five posts in this period the same set appears in a different order.",
+              "อันดับนี้เริ่มจากโพสต์ที่มีปฏิสัมพันธ์ต่ำสุด เมื่อช่วงที่เลือกมีห้าโพสต์ จึงเห็นห้าโพสต์ชุดเดียวกับตารางอันดับสูงในลำดับกลับกัน"
+            ]
+          },
+          {
+            "file": "page-post-table.webp",
+            "size": [
+              1672,
+              752
+            ],
+            "title": [
+              "Recent posts and metrics",
+              "ตัวชี้วัดของโพสต์ล่าสุด"
+            ],
+            "caption": [
+              "Each row connects a post to reach, impressions and interactions. The recent-posts view lists the five matching records.",
+              "แต่ละแถวจับคู่โพสต์กับการเข้าถึง อิมเพรสชัน และปฏิสัมพันธ์ ตารางโพสต์ล่าสุดแสดงห้ารายการที่ตรงกับช่วงเวลา"
+            ]
+          },
+          {
+            "file": "page-scatter.webp",
+            "size": [
+              1672,
+              747
+            ],
+            "title": [
+              "Engagement by post",
+              "การกระจายของปฏิสัมพันธ์รายโพสต์"
+            ],
+            "caption": [
+              "Each point represents a published post. Its date and engagement reveal which posts account for spikes in the timeline.",
+              "แต่ละจุดแทนโพสต์หนึ่งชิ้น ตำแหน่งตามวันที่และยอดปฏิสัมพันธ์ช่วยชี้ว่าโพสต์ใดทำให้กราฟแนวโน้มพุ่งขึ้น"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "timing",
+        "title": [
+          "Publishing, engagement and audience growth",
+          "การลงโพสต์ ปฏิสัมพันธ์ และการเติบโตของเพจ"
+        ],
+        "figures": [
+          {
+            "file": "page-weekdays.webp",
+            "size": [
+              819,
+              672
+            ],
+            "title": [
+              "Posts by weekday",
+              "จำนวนโพสต์ในแต่ละวัน"
+            ],
+            "caption": [
+              "Three of the five posts appeared on Friday. Monday and Wednesday each account for one.",
+              "จากห้าโพสต์ มีสามโพสต์ลงวันศุกร์ อีกสองโพสต์ลงวันจันทร์และวันพุธอย่างละหนึ่ง"
+            ]
+          },
+          {
+            "file": "page-best-times.webp",
+            "size": [
+              818,
+              672
+            ],
+            "title": [
+              "Publishing windows",
+              "ช่วงเวลาลงโพสต์ของฮาร์ทบีท"
+            ],
+            "caption": [
+              "The bubbles locate publishing activity by weekday and hour, adding a time-of-day view to the weekday counts.",
+              "กราฟวางจุดตามวันและชั่วโมงที่เพจเผยแพร่ ช่วยดูต่อจากจำนวนโพสต์รายวันว่าเพจใช้ช่วงเวลาใด"
+            ]
+          },
+          {
+            "file": "page-engagement.webp",
+            "size": [
+              1672,
+              879
+            ],
+            "title": [
+              "Daily engagement rate",
+              "อัตราปฏิสัมพันธ์รายวัน"
+            ],
+            "caption": [
+              "The daily rate shows when interaction concentrated. The controls also let the team switch to total engagement or engagement per post.",
+              "เส้นรายวันช่วยระบุวันที่ปฏิสัมพันธ์กระจุกตัว ทีมสลับไปดูยอดรวม ค่าเฉลี่ยต่อโพสต์ หรืออัตราปฏิสัมพันธ์ได้"
+            ]
+          },
+          {
+            "file": "page-weekly-trends.webp",
+            "size": [
+              1672,
+              703
+            ],
+            "title": [
+              "Engagement and follower growth",
+              "ปฏิสัมพันธ์เทียบผู้ติดตามสุทธิรายสัปดาห์"
+            ],
+            "caption": [
+              "The orange line tracks engagement and the blue line tracks net follower growth. Each has its own scale on the shared weekly timeline.",
+              "เส้นสีส้มแสดงปฏิสัมพันธ์ เส้นสีน้ำเงินแสดงผู้ติดตามสุทธิ ใช้แกนตั้งคนละด้านและอ่านตามสัปดาห์เดียวกัน"
+            ]
+          },
+          {
+            "file": "page-weekly-tables.webp",
+            "size": [
+              1672,
+              649
+            ],
+            "title": [
+              "Weekly source figures",
+              "ตัวเลขประกอบกราฟรายสัปดาห์"
+            ],
+            "caption": [
+              "The left table gives posts, engagement and engagement rate. The right records opening and closing follower counts and the net change.",
+              "ตารางซ้ายแสดงจำนวนโพสต์ ปฏิสัมพันธ์ และอัตรารายสัปดาห์ ตารางขวาแสดงผู้ติดตามต้นสัปดาห์ ปลายสัปดาห์ และผลต่างสุทธิ"
+            ]
+          },
+          {
+            "file": "page-followers.webp",
+            "size": [
+              1672,
+              737
+            ],
+            "title": [
+              "Daily follower count",
+              "ยอดผู้ติดตามรายวัน"
+            ],
+            "caption": [
+              "The orange line plots recorded follower counts across the selected dates, including the rise in mid-November and the subsequent decline.",
+              "เส้นสีส้มแสดงจำนวนผู้ติดตามที่บันทึกในแต่ละวัน เห็นทั้งช่วงที่ยอดเพิ่มกลางเดือนพฤศจิกายนและช่วงที่ค่อย ๆ ลดลง"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "content",
+        "title": [
+          "Hashtags, formats and content strategy",
+          "แฮชแท็ก รูปแบบโพสต์ และกลยุทธ์เนื้อหา"
+        ],
+        "figures": [
+          {
+            "file": "page-hashtag-cloud.webp",
+            "size": [
+              819,
+              539
+            ],
+            "title": [
+              "Hashtag cloud",
+              "กลุ่มแฮชแท็กของเพจ"
+            ],
+            "caption": [
+              "Tag size shows frequency within this page’s posts. The largest tag is #ฮาร์ทบีทดีต่อใจได้ทุกวัน.",
+              "ขนาดตัวอักษรแสดงความถี่เฉพาะโพสต์ของเพจนี้ โดย #ฮาร์ทบีทดีต่อใจได้ทุกวัน ปรากฏเด่นที่สุด"
+            ]
+          },
+          {
+            "file": "page-word-cloud.webp",
+            "size": [
+              818,
+              539
+            ],
+            "title": [
+              "Caption vocabulary",
+              "คำที่ใช้ในแคปชัน"
+            ],
+            "caption": [
+              "The cloud highlights vocabulary recurring in Hartbeat captions and colours the words by their associated engagement.",
+              "กลุ่มคำแสดงคำที่พบซ้ำในแคปชันของฮาร์ทบีท สีสะท้อนระดับปฏิสัมพันธ์ของโพสต์ที่ใช้คำนั้น"
+            ]
+          },
+          {
+            "file": "page-hashtag-rank.webp",
+            "size": [
+              1810,
+              1003
+            ],
+            "title": [
+              "Hashtag frequency",
+              "อันดับความถี่ของแฮชแท็ก"
+            ],
+            "caption": [
+              "The bars compare how many times the leading tags occur in the page’s selected posts.",
+              "ความสูงของแท่งแสดงจำนวนครั้งที่พบแต่ละแฮชแท็กในโพสต์ของเพจช่วงที่เลือก"
+            ]
+          },
+          {
+            "file": "page-formats.webp",
+            "size": [
+              1810,
+              1050
+            ],
+            "title": [
+              "Post formats",
+              "สัดส่วนรูปแบบโพสต์ของเพจ"
+            ],
+            "caption": [
+              "Four of the five posts are photos and one is a Reel, giving an 80% to 20% split.",
+              "จากห้าโพสต์ เป็นรูปภาพสี่โพสต์และ Reel หนึ่งโพสต์ คิดเป็น 80% และ 20% ตามลำดับ"
+            ]
+          },
+          {
+            "file": "page-ranked-posts.webp",
+            "size": [
+              1672,
+              562
+            ],
+            "title": [
+              "Post creative and engagement",
+              "ภาพชิ้นงานกับปฏิสัมพันธ์"
+            ],
+            "caption": [
+              "The card view keeps the creative, publication date and interaction metrics together for each of the five posts.",
+              "มุมมองการ์ดแสดงภาพชิ้นงาน วันที่เผยแพร่ และตัวเลขปฏิสัมพันธ์คู่กันครบห้าโพสต์"
+            ]
+          },
+          {
+            "file": "page-pillars.webp",
+            "size": [
+              1810,
+              1003
+            ],
+            "title": [
+              "Content pillar summary",
+              "สัดส่วนหมวดเนื้อหา"
+            ],
+            "caption": [
+              "The five posts span Product, Recipe, Realtime and Lifestyle. Product accounts for two posts.",
+              "ห้าโพสต์กระจายอยู่ในหมวด Product, Recipe, Realtime และ Lifestyle โดย Product มีสองโพสต์"
+            ]
+          },
+          {
+            "file": "page-ai-pillars.webp",
+            "size": [
+              1672,
+              1196
+            ],
+            "title": [
+              "AI analysis by pillar",
+              "AI วิเคราะห์โพสต์ตามหมวด"
+            ],
+            "caption": [
+              "The active Lifestyle filter shows the corresponding post and the analysis below its creative. The same view offers Product and Realtime filters.",
+              "ภาพแสดงโพสต์ในหมวด Lifestyle พร้อมคำวิเคราะห์ใต้ชิ้นงาน ทีมเลือกดูหมวด Product และ Realtime จากหน้าเดียวกันได้"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "products",
+        "title": [
+          "Products mentioned by the page",
+          "สินค้าที่เพจกล่าวถึง"
+        ],
+        "figures": [
+          {
+            "file": "page-product-radar.webp",
+            "size": [
+              1672,
+              1917
+            ],
+            "title": [
+              "Monthly product mix",
+              "สัดส่วนสินค้ารายเดือน"
+            ],
+            "caption": [
+              "The product report identifies five distinct products across seven mentions. Selecting November opens the breakdown in the ring.",
+              "รายงานตรวจพบสินค้าห้ารายการจากการกล่าวถึงเจ็ดครั้ง เมื่อเลือกเดือนพฤศจิกายน กราฟวงแหวนจะแสดงสัดส่วนสินค้าในเดือนนั้น"
+            ]
+          },
+          {
+            "file": "page-product-matrix.webp",
+            "size": [
+              1810,
+              1167
+            ],
+            "title": [
+              "Products by month",
+              "สินค้าเทียบรายเดือน"
+            ],
+            "caption": [
+              "Each row is a product. Selecting its monthly bubble shows the corresponding breakdown on the right.",
+              "แต่ละแถวคือสินค้า เมื่อเลือกวงกลมของเดือนนั้น ระบบแสดงรายละเอียดของสินค้าที่เลือกด้านขวา"
+            ]
+          },
+          {
+            "file": "page-product-brands.webp",
+            "size": [
+              1810,
+              879
+            ],
+            "title": [
+              "Product share within Hartbeat",
+              "สัดส่วนสินค้าในเพจฮาร์ทบีท"
+            ],
+            "caption": [
+              "The longest bar belongs to ฮาร์ทบีทดีต่อใจได้ทุกวัน with three mentions. Each of the other four products has one.",
+              "ฮาร์ทบีทดีต่อใจได้ทุกวันมีแถบยาวที่สุดจากการกล่าวถึงสามครั้ง สินค้าอีกสี่รายการปรากฏอย่างละหนึ่งครั้ง"
+            ]
+          },
+          {
+            "file": "page-product-rank.webp",
+            "size": [
+              1810,
+              776
+            ],
+            "title": [
+              "Product performance table",
+              "ตารางจัดอันดับสินค้า"
+            ],
+            "caption": [
+              "The five product rows compare mention volume, share, total engagement and average engagement in one view.",
+              "ตารางเทียบสินค้าทั้งห้ารายการด้วยจำนวนโพสต์ที่กล่าวถึง สัดส่วน ปฏิสัมพันธ์รวม และปฏิสัมพันธ์เฉลี่ย"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
