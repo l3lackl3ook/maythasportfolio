@@ -495,9 +495,8 @@
       "tiger-menu.webp"
     ],
     "case-search": [
-      "ai-overview-response-a6949f982743.webp",
-      "four-engine-visibility-0056d9a677c7.webp",
       "overview",
+      "four-engine-visibility-0056d9a677c7.webp",
       "competitors",
       "brand-ranking",
       "sources",
@@ -510,6 +509,7 @@
       "response-impressions",
       "response-share",
       "answer-records",
+      "ai-overview-response-a6949f982743.webp",
       "chatgpt-response-df67f8ab9005.webp",
       "gemini-response-d86424000314.webp",
       "perplexity-response-72b68ce88df2.webp"
@@ -555,11 +555,6 @@
     ],
     "case-search": [
       [
-        "ai-overview-response-a6949f982743.webp",
-        "Saved answer",
-        "ตัวอย่างคำตอบ"
-      ],
-      [
         "overview",
         "1 · Overview",
         "1 · ภาพรวม"
@@ -588,6 +583,11 @@
         "answers",
         "6 · Responses",
         "6 · คำตอบ"
+      ],
+      [
+        "ai-overview-response-a6949f982743.webp",
+        "Answers by platform",
+        "คำตอบแต่ละแพลตฟอร์ม"
       ]
     ],
     "case-arena": [

@@ -118,8 +118,8 @@ def check_pages(browser, url):
     # AI Response production evidence
     page.goto(url + "#case-search")
     ai_case = page.locator("#case-search")
-    expect(ai_case.locator(".case-hero .shot-frame:visible img")).to_have_attribute("src", 'assets/projects/ai-visibility/ai-overview-response-a6949f982743.webp')
-    expect(ai_case.locator(".case-hero .shot-frame:visible .en")).to_have_text('Google AI Overview describes how SCG Heim’s Air Factory System circulates fresh air in a sealed home. The saved answer lists the brand first and shows six sources.')
+    expect(ai_case.locator(".case-hero .shot-frame:visible img")).to_have_attribute("src", 'assets/projects/marketing-live/evidence/overview.webp')
+    expect(ai_case.locator(".case-hero .shot-frame:visible .en")).to_contain_text('The AI Response dashboard tracks SCG Heim')
     results = ai_case.locator("#case-search-provider-results")
     expect(results.locator("h2 .en")).to_contain_text('SCG Heim')
     assert results.locator("dt").all_text_contents() == ['ChatGPT', 'Gemini', 'AI Overview', 'Perplexity']
@@ -128,14 +128,14 @@ def check_pages(browser, url):
     assert results.locator("dd .en").all_text_contents() == [' · 7/14 answers · average position 1', ' · 7/14 answers · average position 1', ' · 58/66 answers · average position 1', ' · 4/14 answers · average position 1.2']
     shots = ai_case.locator(".gallery-slides .shot-frame")
     assert shots.evaluate_all("frames => frames.map(frame => frame.getAttribute('href')).filter(path => path.includes('/ai-visibility/'))") == [
-        'assets/projects/ai-visibility/ai-overview-response-a6949f982743.webp',
         'assets/projects/ai-visibility/four-engine-visibility-0056d9a677c7.webp',
+        'assets/projects/ai-visibility/ai-overview-response-a6949f982743.webp',
         'assets/projects/ai-visibility/chatgpt-response-df67f8ab9005.webp',
         'assets/projects/ai-visibility/gemini-response-d86424000314.webp',
         'assets/projects/ai-visibility/perplexity-response-72b68ce88df2.webp',
     ]
     expect(ai_case.locator(".gallery-chapters button")).to_have_count(7)
-    ai_case.locator(".gallery-chapters button").nth(2).click()
+    ai_case.locator(".gallery-chapters button").nth(1).click()
     expect(ai_case.locator(".shot-frame:visible")).to_have_attribute("href", re.compile(r"/competitors\.webp$"))
     assert not re.search(r"WordPress|WooCommerce|Rusty|Easy Blog Networks", ai_case.text_content(), re.I)
     page.goto(url + "#case-blog")
