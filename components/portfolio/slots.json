@@ -217,5 +217,54 @@
     },
     "sha256": "dbe35b4759f401bdc19dac9676ae2611f2a41da6809b59063fcc4f2fdb31bdb6",
     "mode": "after"
+  },
+  {
+    "name": "remove-unrelated-wordpress",
+    "scope": "case-search",
+    "element": {
+      "tag": "div",
+      "class": "sys-col"
+    },
+    "sha256": "b9aeeb19c70d211b30d7832751b45f371e48b38d87c27794a01722e33b33b294",
+    "mode": "remove"
+  },
+  {
+    "name": "visibility-tools",
+    "scope": "case-search",
+    "element": {
+      "tag": "div",
+      "class": "stack-row"
+    },
+    "sha256": "2dfe932d98496b062bd08a1b30cd36775372dbcd368d6d2176a699510eb15328",
+    "mode": "replace"
+  },
+  {
+    "name": "pbn-site-intro",
+    "scope": "case-blog",
+    "element": {
+      "tag": "p"
+    },
+    "sha256": "94e193c10df417cf6a254bbd1f07725d54df8aa856ca9fe6e61f27bca6eb754b",
+    "mode": "replace"
+  },
+  {
+    "name": "journey-platforms-en",
+    "scope": "journey-timeline",
+    "element": {
+      "tag": "p",
+      "class": "en"
+    },
+    "sha256": "211860b1bd7054433b2db00c29fb4410c41d71531ce61fb63e97398c1575c152",
+    "mode": "replace"
+  },
+  {
+    "name": "journey-platforms-th",
+    "scope": "journey-timeline",
+    "element": {
+      "tag": "p",
+      "class": "th"
+    },
+    "sha256": "d67c86e8a78099a0c1232a365e55729c263509e9de33ca4ffea70fecc7edc229",
+    "mode": "replace"
   }
 ]
