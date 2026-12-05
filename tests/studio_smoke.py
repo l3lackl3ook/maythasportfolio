@@ -64,6 +64,8 @@ def check_pages(browser, url):
         links = page.locator("#directory .project-item:visible")
         expect(page.locator(f'.catalog-group[data-origin="{key}"]')).to_be_visible()
         expect(links).to_have_count(count)
+        if key == "projects":
+            expect(links.first).to_have_attribute("href", "#case-one-life")
         expect(page.locator(".catalog-group:visible")).to_have_count(1)
         for target in links.evaluate_all("links => links.map(a => a.hash)"):
             links.locator(f'xpath=self::a[@href="{target}"]').click()
@@ -376,7 +378,7 @@ def check_mobile(browser, url):
     page.locator('[data-lang="en"]').tap()
     page.reload()
     expect(page.locator("html")).to_have_attribute("lang","en")
-    for target in ("directory","work","projects","university","case-thaiwatsadu","case-mustherd-screens","case-sql-lab","case-dencrm","case-marketing","case-tiger-line","case-search","profile","contact"):
+    for target in ("directory","work","projects","university","case-thaiwatsadu","case-mustherd-screens","case-sql-lab","case-dencrm","case-marketing","case-tiger-line","case-search","case-one-life","profile","contact"):
         page.goto(url+"#"+target,wait_until="domcontentloaded")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), target
     page.close()
