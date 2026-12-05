@@ -75,13 +75,16 @@ def check_pages(browser, url):
     page.goto(url + "#case-one-life")
     one_life = page.locator("#case-one-life")
     expect(one_life.get_by_role("heading", name="One Life", exact=True)).to_be_visible()
-    expect(one_life.locator(".one-life-gallery img")).to_have_count(3)
+    expect(one_life.locator(".ol-scene-gallery .gallery-slides img")).to_have_count(6)
     expect(one_life.locator(".system-map a[href^='https://github.com/']")).to_have_count(4)
     expect(one_life.locator("a[href='https://one-life-ashy.vercel.app/']")).to_be_visible()
-    for shot in one_life.locator("img").all():
+    for index, region in enumerate(("Thailand", "Thailand", "Japan", "Nigeria", "Brazil", "Thailand")):
+        one_life.locator(f'[data-gallery-index="{index}"]').click()
+        shot = one_life.locator(".gallery-slides .shot-frame:visible img")
+        expect(shot).to_have_attribute("alt", re.compile(region))
         shot.scroll_into_view_if_needed()
         expect(shot).to_have_js_property("complete", True)
-        assert shot.evaluate("img => img.naturalWidth") > 100
+        assert shot.evaluate("img => [img.naturalWidth,img.naturalHeight]") == [1280,860]
     expect(page.locator('.project-item[href="#case-workspace"]')).to_have_count(0)
     page.goto(url + "#case-workspace")
     expect(page.locator("#case-leave #case-workspace h2")).to_be_in_viewport()
