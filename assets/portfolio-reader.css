@@ -1309,7 +1309,8 @@ body {
   .feature-notes { padding-inline: 4px; font-size: .82rem; }
 }
 
-/* One Life evidence gallery */
-#case-one-life .case-media h2 { color:#eef4ff; }
-#case-one-life .case-media p { color:#d6e5f4; }
-.one-life-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; margin-top:16px; }
+/* One Life: real, uniformly sized game frames; reuse existing gallery interactions. */
+.ol-scene-gallery .shot-frame img { width:100%; aspect-ratio:1280/860; max-height:none; object-fit:contain; }
+.ol-scene-gallery .shot-frame > span { min-block-size:4em; }
+.ol-scene-gallery .shot-frame > span strong { display:block; }
+.ol-scene-gallery .gallery-chapters button { min-height:44px; }
