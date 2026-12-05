@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"work": 9, "projects": 8, "university": 8}
+CATEGORIES = {"work": 9, "projects": 9, "university": 8}
 
 
 @contextmanager
@@ -70,6 +70,16 @@ def check_pages(browser, url):
             expect(page.locator(target + " h1")).to_be_visible()
             page.go_back()
             expect(page.locator("#directory")).to_be_visible()
+    page.goto(url + "#case-one-life")
+    one_life = page.locator("#case-one-life")
+    expect(one_life.get_by_role("heading", name="One Life", exact=True)).to_be_visible()
+    expect(one_life.locator(".one-life-gallery img")).to_have_count(3)
+    expect(one_life.locator(".system-map a[href^='https://github.com/']")).to_have_count(4)
+    expect(one_life.locator("a[href='https://one-life-ashy.vercel.app/']")).to_be_visible()
+    for shot in one_life.locator("img").all():
+        shot.scroll_into_view_if_needed()
+        expect(shot).to_have_js_property("complete", True)
+        assert shot.evaluate("img => img.naturalWidth") > 100
     expect(page.locator('.project-item[href="#case-workspace"]')).to_have_count(0)
     page.goto(url + "#case-workspace")
     expect(page.locator("#case-leave #case-workspace h2")).to_be_in_viewport()

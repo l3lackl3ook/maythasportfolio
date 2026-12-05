@@ -1308,3 +1308,8 @@ body {
   .feature-switch button { flex: 0 0 calc(33.333% - 4px); padding-inline: 4px; min-height: 44px; }
   .feature-notes { padding-inline: 4px; font-size: .82rem; }
 }
+
+/* One Life evidence gallery */
+#case-one-life .case-media h2 { color:#eef4ff; }
+#case-one-life .case-media p { color:#d6e5f4; }
+.one-life-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; margin-top:16px; }
