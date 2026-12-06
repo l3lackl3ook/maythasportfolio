@@ -95,7 +95,7 @@ def check_pages(browser, url):
     page.locator('.project-item[href="#case-thaiwatsadu"]').click()
     thai = page.locator("#case-thaiwatsadu")
     expect(thai.locator(".case-intro")).to_contain_text("through Growfox")
-    expect(thai.locator("a[href='https://thaivassaduweb-production-8247.up.railway.app/']")).to_be_visible()
+    expect(thai.locator("a[href*='thaivassaduweb-production']")).to_have_count(0)
     expect(thai.locator(".architecture")).to_contain_text("Facebook Login")
     expect(thai.locator(".system-map dt")).to_have_count(5)
     page.goto(url + "#case-mustherd-screens")
@@ -103,7 +103,7 @@ def check_pages(browser, url):
     expect(matrix.locator("h2")).to_be_in_viewport()
     expect(matrix.locator(".platform-card")).to_have_count(7)
     expect(matrix.locator('a[href*="/app/brand/explore"]')).to_have_count(0)
-    expect(matrix.locator('a[href$="/app/brand/discovery"]')).to_have_count(1)
+    expect(matrix.locator('a[href$="/app/brand/discovery"]')).to_have_count(0)
     expect(matrix.locator(".atlas-sort")).to_have_count(0)
     expected = {"all", "twitter", "tiktok", "instagram", "youtube", "facebook", "lemon8"}
     states = matrix.locator(".platform-card").evaluate_all("cards => cards.map(c => c.dataset.platform)")
@@ -156,7 +156,7 @@ def check_pages(browser, url):
     page.goto(url + "#case-blog")
     expect(page.locator("#case-blog .case-intro")).to_contain_text("PBN")
     page.goto(url + "#case-arena")
-    expect(page.locator('#case-arena a[href="https://bit.ly/4bTKiAC"]')).to_be_visible()
+    expect(page.locator('#case-arena a[href="https://bit.ly/4bTKiAC"]')).to_have_count(0)
     page.locator("#case-arena .gallery-chapters button").last.click()
     expect(page.locator("#case-arena .shot-frame:visible")).to_have_attribute("href", re.compile(r"/daily-rewards\.webp$"))
     # End AI Response production evidence
@@ -321,7 +321,7 @@ def check_design_guides(browser, url):
         nav = page.locator(f'#{entry} nav.design-links[data-design-project="{project}"]')
         expect(nav).to_have_count(1)
         expected = [f"assets/projects/system-design/index.html?project={project}&view={view}"
-                    for view in ("flow", "architecture", "dictionary")]
+                    for view in ("requirements", "flow", "architecture", "design", "dictionary")]
         assert nav.locator("a").evaluate_all("links => links.map(a => a.getAttribute('href'))") == expected
     refuss = page.locator("#case-refuss")
     frames = refuss.locator(".gallery-slides a")
@@ -341,6 +341,14 @@ def check_design_guides(browser, url):
     expect(page.locator("#sections a[aria-current]")).to_contain_text("พจนานุกรมข้อมูล")
     expect(page.locator("#project")).to_have_value("case-refuss")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for proj, view, heading in [("case-search", "requirements", "ข้อกำหนดระบบ"),
+                                ("case-ai-chat", "design", "ออกแบบโค้ดและ AI"),
+                                ("case-snooplens", "architecture", "สถาปัตยกรรม")]:
+        page.goto(url + f"assets/projects/system-design/index.html?project={proj}&view={view}")
+        expect(page.locator("#sections a[aria-current]")).to_contain_text(heading)
+        expect(page.locator("#view .spec-card").first).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (proj, view)
+    page.goto(url + "assets/projects/system-design/index.html?project=case-refuss&view=dictionary")
     page.locator("#back").click()
     expect(page.locator("#case-refuss h1")).to_be_visible()
     page.close()

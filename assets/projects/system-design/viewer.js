@@ -11,9 +11,16 @@
   const array = value => Array.isArray(value) ? value : value ? [value] : [];
   const format = value => text(value).trim() || '—';
   const normalize = value => text(value).toLocaleLowerCase('th').trim();
-  const tabs = {flow:'ขั้นตอนการทำงาน',architecture:'สถาปัตยกรรม',dictionary:'พจนานุกรมข้อมูล'};
+  const tabs = {
+    requirements: 'ข้อกำหนดระบบ',
+    flow: 'ขั้นตอนการทำงาน',
+    architecture: 'สถาปัตยกรรม',
+    design: 'ออกแบบโค้ดและ AI',
+    dictionary: 'พจนานุกรมข้อมูล'
+  };
   let registry = [], current = null, stores = [], sequence = 0, search = '';
   const documents = new Map();
+
   function state() {
     const url = new URL(location.href);
     const id = url.searchParams.get('project') || url.searchParams.get('case') || registry[0]?.id;
@@ -126,6 +133,157 @@
     if(limits.length){details.append(el('h3','','ขอบเขตข้อมูล'));const list=el('ul');for(const limit of limits)list.append(el('li','',text(limit)));details.append(list);}
     if(stores.length || limits.length || sources.length)info.append(details);
   }
+  function drawRequirements(view, head) {
+    const req = current.requirements;
+    if (!req) {
+      view.append(el('p', 'empty', 'กำลังรวบรวมเอกสารข้อกำหนดระบบของโปรเจกต์นี้'));
+      return;
+    }
+    const funcList = array(req.functional);
+    const nfrList = array(req.nonFunctional);
+    const secList = array(req.securityAndConstraints);
+    const total = funcList.length + nfrList.length + secList.length;
+    if (total) head.append(el('span', 'count', total + ' ข้อกำหนด'));
+
+    const wrap = el('div', 'spec-stack');
+    if (req.objective || req.problem) {
+      const summary = el('section', 'spec-card spec-lead');
+      if (req.problem) {
+        summary.append(el('h3', '', 'ปัญหาและโจทย์ทางธุรกิจ (Problem Statement)'));
+        summary.append(el('p', '', req.problem));
+      }
+      if (req.objective) {
+        summary.append(el('h3', '', 'เป้าหมายระบบ (System Objective)'));
+        summary.append(el('p', '', req.objective));
+      }
+      if (array(req.users).length) {
+        const pills = el('div', 'pill-row');
+        for (const u of array(req.users)) pills.append(el('span', 'spec-pill', u));
+        summary.append(el('h3', '', 'กลุ่มผู้ใช้งาน (Target Users)'));
+        summary.append(pills);
+      }
+      wrap.append(summary);
+    }
+
+    if (funcList.length) {
+      const sec = el('section', 'spec-card');
+      sec.append(el('h3', '', 'ข้อกำหนดเชิงฟังก์ชันทุกโมดูล (Functional Requirements)'));
+      const list = el('ol', 'spec-list');
+      for (const item of funcList) {
+        const li = el('li');
+        if (typeof item === 'string') {
+          li.textContent = item;
+        } else {
+          if (item.id || item.module) {
+            const meta = el('div', 'spec-item-head');
+            if (item.id) meta.append(el('code', 'req-id', item.id));
+            if (item.module) meta.append(el('strong', '', item.module));
+            li.append(meta);
+          }
+          if (item.detail) li.append(el('p', '', item.detail));
+          if (item.acceptance) li.append(el('p', 'spec-accept', 'เกณฑ์ผ่าน: ' + item.acceptance));
+        }
+        list.append(li);
+      }
+      sec.append(list);
+      wrap.append(sec);
+    }
+
+    const twoCol = el('div', 'spec-grid');
+    if (nfrList.length) {
+      const sec = el('section', 'spec-card');
+      sec.append(el('h3', '', 'ข้อกำหนดเชิงคุณภาพและประสิทธิภาพ (Non-Functional & SLA)'));
+      const ul = el('ul', 'spec-bullets');
+      for (const n of nfrList) ul.append(el('li', '', text(n)));
+      sec.append(ul);
+      twoCol.append(sec);
+    }
+    if (secList.length) {
+      const sec = el('section', 'spec-card');
+      sec.append(el('h3', '', 'ความปลอดภัย ขอบเขต และ FinOps (Security & Constraints)'));
+      const ul = el('ul', 'spec-bullets');
+      for (const s of secList) ul.append(el('li', '', text(s)));
+      sec.append(ul);
+      twoCol.append(sec);
+    }
+    if (twoCol.childElementCount) wrap.append(twoCol);
+    view.append(wrap);
+  }
+  function drawFunctionArchitecture(view) {
+    const modules = array(current.functionArchitecture);
+    if (!modules.length) return;
+    const sec = el('section', 'spec-card arch-modules');
+    sec.append(el('h3', '', 'สถาปัตยกรรมการทำงานแยกตามฟังก์ชัน (Per-Function Architecture)'));
+    const grid = el('div', 'module-grid');
+    for (const mod of modules) {
+      const card = el('article', 'module-card');
+      const topRow = el('div', 'module-head');
+      topRow.append(el('h4', '', format(mod.name)));
+      if (mod.layer) topRow.append(el('span', 'spec-pill', mod.layer));
+      card.append(topRow);
+      const dl = el('dl', 'module-meta');
+      for (const [label, key] of [
+        ['อินพุต / ตัวกระตุ้น', 'trigger'],
+        ['ลำดับการทำงาน', 'pipeline'],
+        ['API / โมเดลที่ใช้', 'apis'],
+        ['การจัดเก็บข้อมูล', 'storage'],
+        ['การรับมือข้อผิดพลาด', 'resilience']
+      ]) {
+        if (mod[key]) {
+          dl.append(el('dt', '', label), el('dd', '', text(mod[key])));
+        }
+      }
+      card.append(dl);
+      grid.append(card);
+    }
+    sec.append(grid);
+    view.append(sec);
+  }
+  function drawCodeDesign(view, head) {
+    const design = current.codeDesign;
+    if (!design) {
+      view.append(el('p', 'empty', 'ยังไม่มีเอกสารออกแบบโค้ดสำหรับโปรเจกต์นี้'));
+      return;
+    }
+    const sections = array(design.sections);
+    if (sections.length) head.append(el('span', 'count', sections.length + ' รูปแบบการออกแบบ'));
+    const wrap = el('div', 'spec-stack');
+    if (design.summary || array(design.stack).length) {
+      const intro = el('section', 'spec-card spec-lead');
+      if (design.summary) {
+        intro.append(el('h3', '', 'แนวคิดการออกแบบวิศวกรรมและ AI (Engineering & AI Design Overview)'));
+        intro.append(el('p', '', design.summary));
+      }
+      if (array(design.stack).length) {
+        const pills = el('div', 'pill-row');
+        for (const tech of array(design.stack)) pills.append(el('span', 'spec-pill', tech));
+        intro.append(pills);
+      }
+      wrap.append(intro);
+    }
+    for (const block of sections) {
+      const card = el('section', 'spec-card code-card');
+      const header = el('div', 'module-head');
+      header.append(el('h3', '', format(block.title)));
+      if (block.language) header.append(el('code', 'lang-badge', block.language));
+      card.append(header);
+      if (block.explanation) card.append(el('p', 'code-explain', block.explanation));
+      if (array(block.steps).length) {
+        const ol = el('ol', 'spec-bullets');
+        for (const step of array(block.steps)) ol.append(el('li', '', text(step)));
+        card.append(ol);
+      }
+      if (block.code) {
+        const pre = el('pre', 'code-block');
+        const code = el('code', '', block.code);
+        pre.append(code);
+        card.append(pre);
+      }
+      if (block.why) card.append(el('p', 'spec-accept', 'เหตุผลเชิงวิศวกรรม: ' + block.why));
+      wrap.append(card);
+    }
+    view.append(wrap);
+  }
   const searchableFields=['name','type','description','key','width'];
   function matchesField(field, term) {return searchableFields.some(key=>normalize(field[key]).includes(term));}
   function drawDictionary(view, requested) {
@@ -220,10 +378,16 @@
       }
       const view=$('view');for (const region of view.querySelectorAll('.network-view')) region.stopObserving?.();view.replaceChildren();const head=el('header','view-head'),title=el('h2','',tabs[target.view]);
       head.append(title);view.append(head);
-      if(target.view==='dictionary')drawDictionary(view,target);
-      else {
+      if(target.view==='dictionary') {
+        drawDictionary(view,target);
+      } else if(target.view==='requirements') {
+        drawRequirements(view,head);
+      } else if(target.view==='design') {
+        drawCodeDesign(view,head);
+      } else {
         const n=window.PortfolioGraph.draw(view,current[target.view]);
         if(n)head.append(el('span','count',n+' ความเชื่อมโยง'));
+        if(target.view==='architecture') drawFunctionArchitecture(view);
       }
       evidence();
     } catch(error) {

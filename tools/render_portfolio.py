@@ -90,7 +90,10 @@ def screenshot_frame(src, english, thai):
 
 
 def project_links(project, title=("System design", "เอกสารระบบ")):
-    options = [("flow", "Workflow", "ขั้นตอนการทำงาน"), ("architecture", "Architecture", "สถาปัตยกรรม"),
+    options = [("requirements", "Requirements", "ข้อกำหนดระบบ"),
+               ("flow", "Workflow", "ขั้นตอนการทำงาน"),
+               ("architecture", "Architecture", "สถาปัตยกรรม"),
+               ("design", "Code & AI design", "ออกแบบโค้ดและ AI"),
                ("dictionary", "Data dictionary", "พจนานุกรมข้อมูล")]
     links = []
     for view, english, thai in options:
@@ -132,9 +135,8 @@ def marketing_chart_report(report):
     return (f'<section class="chart-report" id="{anchor}" data-case-section data-evidence-group>'
             f'<h2>{bilingual(*report["title"])}</h2><p>{bilingual(*report["intro"])}</p>'
             f'<nav aria-label="Report sections / หัวข้อรายงาน">{"".join(jumps)}</nav>'
-            + ''.join(sections) + f'<a class="web-link" href="https://marketing.growfox.co{report["path"]}" '
-            'target="_blank" rel="noopener noreferrer">' + bilingual('Open the staff report', 'เปิดรายงานในระบบพนักงาน')
-            + ' ↗</a></section>')
+            + ''.join(sections) + '<span class="web-link">' + bilingual('Internal staff report (access restricted)', 'รายงานภายในองค์กร (จำกัดสิทธิ์พนักงาน)')
+            + '</span></section>')
 
 
 def add_design_links(source, registry):
@@ -188,16 +190,16 @@ def add_design_links(source, registry):
             after(gallery, '<div class="gallery-chapters" role="group" aria-label="Gallery sections / เลือกหัวข้อ">'
                   + ''.join(links) + '</div>')
     arena = case_pages["case-arena"]
-    after(one("a", "module-link", arena), '<a class="web-link" href="https://bit.ly/4bTKiAC" '
-          'target="_blank" rel="noopener noreferrer">' + bilingual("Book’s campaign link", "ลิงก์แคมเปญของ Book")
-          + ' · bit.ly/4bTKiAC ↗</a>')
+    after(one("a", "module-link", arena), '<span class="web-link">'
+          + bilingual("Internal staff referral campaign flow", "โฟลว์แคมเปญลิงก์แนะนำภายในองค์กร")
+          + '</span>')
     marketing_card = one("a", "project-item", href="#case-marketing")
     replace(one("img", parent=marketing_card),
             '<img loading="lazy" src="assets/projects/marketing-live/login.webp" alt="Growfox staff sign-in">')
     marketing_tech = one("section", "architecture", case_pages["case-marketing"])
     replace(one("p", "source-line", marketing_tech), '<p class="source-line">' + bilingual(
-        'Screens captured on marketing.growfox.co. Routes and tools checked against the Django project.',
-        'ภาพจาก marketing.growfox.co ตรวจสอบเส้นทางและเครื่องมือเทียบกับโค้ด Django ของระบบ') + '</p>')
+        'Sanitized screens from the internal marketing platform. Routes and tools verified against the Django codebase.',
+        'ภาพหน้าจอที่เซนเซอร์ข้อมูลอ่อนไหวจากระบบการตลาดภายใน ตรวจสอบเส้นทางและเครื่องมือเทียบกับโค้ด Django ของระบบ') + '</p>')
     required = {*case_pages, "case-workspace", "case-ai-chat"}
     if not required <= projects:
         raise ValueError(f"Missing documentation for public cases: {sorted(required - projects)}")
