@@ -406,7 +406,7 @@ def check_mobile(browser, url):
     assert stack_imgs.count() >= 100
     assert stack_imgs.evaluate_all("async imgs => (await Promise.all(imgs.map(async im => { im.loading = 'eager'; if (!im.complete) await new Promise((res, rej) => { im.onload = res; im.onerror = rej; }); return im.naturalWidth > 0; }))).every(Boolean)")
     page.goto(url + "#case-qoder", wait_until="domcontentloaded")
-    expect(page.locator("#case-qoder .project-kind-award")).to_be_visible()
+    expect(page.locator("#case-qoder .project-kind")).to_be_visible()
     page.close()
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(url + "#case-dencrm", wait_until="domcontentloaded")

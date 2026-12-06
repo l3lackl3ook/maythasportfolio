@@ -1,6 +1,6 @@
 {
   "id": "case-qoder",
-  "title": "TrendLens · Alibaba Cloud Qoder Workshop (Award-Winning Project)",
+  "title": "TrendLens · Alibaba Cloud Qoder Workshop",
   "sources": [
     "HelloQoder/pyproject.toml",
     "HelloQoder/app/main.py",
@@ -23,118 +23,493 @@
         {
           "name": "sessions",
           "description": "หัวข้อห้องสนทนาของ Molty (1 แถวต่อ 1 แชต) พร้อมดัชนี idx_sessions_updated_at (updated_at DESC)",
-          "pk": ["id"],
+          "pk": [
+            "id"
+          ],
           "fields": [
-            {"name": "id", "type": "TEXT", "width": "", "description": "รหัสห้องสนทนา", "key": "PK", "nullable": false},
-            {"name": "title", "type": "TEXT", "width": "", "description": "ชื่อหัวข้อของห้องแชต", "key": "", "nullable": false},
-            {"name": "provider", "type": "TEXT", "width": "", "description": "ชื่อค่ายโมเดลที่ใช้ เช่น vertex", "key": "", "nullable": false},
-            {"name": "model", "type": "TEXT", "width": "", "description": "รหัสโมเดล เช่น gemini-2.5-flash หรือ gemini-3.5-flash", "key": "", "nullable": false},
-            {"name": "created_at", "type": "TEXT", "width": "", "description": "เวลาสร้างห้องในรูปแบบ ISO-8601 โซน Asia/Bangkok", "key": "", "nullable": false},
-            {"name": "updated_at", "type": "TEXT", "width": "", "description": "เวลาอัปเดตล่าสุด (มีดัชนีเรียง DESC)", "key": "INDEX", "nullable": false}
+            {
+              "name": "id",
+              "type": "TEXT",
+              "width": "",
+              "description": "รหัสห้องสนทนา",
+              "key": "PK",
+              "nullable": false
+            },
+            {
+              "name": "title",
+              "type": "TEXT",
+              "width": "",
+              "description": "ชื่อหัวข้อของห้องแชต",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "provider",
+              "type": "TEXT",
+              "width": "",
+              "description": "ชื่อค่ายโมเดลที่ใช้ เช่น vertex",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "model",
+              "type": "TEXT",
+              "width": "",
+              "description": "รหัสโมเดล เช่น gemini-2.5-flash หรือ gemini-3.5-flash",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "created_at",
+              "type": "TEXT",
+              "width": "",
+              "description": "เวลาสร้างห้องในรูปแบบ ISO-8601 โซน Asia/Bangkok",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "updated_at",
+              "type": "TEXT",
+              "width": "",
+              "description": "เวลาอัปเดตล่าสุด (มีดัชนีเรียง DESC)",
+              "key": "INDEX",
+              "nullable": false
+            }
           ]
         },
         {
           "name": "messages",
           "description": "ประวัติข้อความในห้องแชต พร้อมดัชนี idx_messages_session_created (session_id, created_at)",
-          "pk": ["id"],
+          "pk": [
+            "id"
+          ],
           "fields": [
-            {"name": "id", "type": "INTEGER", "width": "", "description": "ลำดับข้อความอัตโนมัติ (AUTOINCREMENT)", "key": "PK", "nullable": false},
-            {"name": "session_id", "type": "TEXT", "width": "", "description": "อ้างอิง sessions.id แบบ ON DELETE CASCADE", "key": "FK", "nullable": false},
-            {"name": "role", "type": "TEXT", "width": "", "description": "บทบาทผู้ส่ง (CHECK role IN ('user','assistant'))", "key": "", "nullable": false},
-            {"name": "content", "type": "TEXT", "width": "", "description": "เนื้อหาข้อความสนทนาภาษาไทย/อังกฤษ", "key": "", "nullable": false},
-            {"name": "provider", "type": "TEXT", "width": "", "description": "ชื่อค่ายโมเดลที่สร้างข้อความตอบกลับ", "key": "", "nullable": true},
-            {"name": "model", "type": "TEXT", "width": "", "description": "ชื่อโมเดลที่ใช้ตอบในเทิร์นนั้น", "key": "", "nullable": true},
-            {"name": "products_json", "type": "TEXT", "width": "", "description": "JSON เก็บรหัสและข้อมูลสินค้าที่แนะนำ (ไม่เก็บรูปหรือ base64)", "key": "", "nullable": true},
-            {"name": "is_error", "type": "INTEGER", "width": "", "description": "แฟล็ก 0/1 ระบุว่าข้อความเป็นสถานะข้อผิดพลาดหรือไม่ (ค่าเริ่มต้น 0)", "key": "", "nullable": false},
-            {"name": "created_at", "type": "TEXT", "width": "", "description": "เวลาบันทึกข้อความในโซน Asia/Bangkok", "key": "INDEX", "nullable": false}
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "width": "",
+              "description": "ลำดับข้อความอัตโนมัติ (AUTOINCREMENT)",
+              "key": "PK",
+              "nullable": false
+            },
+            {
+              "name": "session_id",
+              "type": "TEXT",
+              "width": "",
+              "description": "อ้างอิง sessions.id แบบ ON DELETE CASCADE",
+              "key": "FK",
+              "nullable": false
+            },
+            {
+              "name": "role",
+              "type": "TEXT",
+              "width": "",
+              "description": "บทบาทผู้ส่ง (CHECK role IN ('user','assistant'))",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "content",
+              "type": "TEXT",
+              "width": "",
+              "description": "เนื้อหาข้อความสนทนาภาษาไทย/อังกฤษ",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "provider",
+              "type": "TEXT",
+              "width": "",
+              "description": "ชื่อค่ายโมเดลที่สร้างข้อความตอบกลับ",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "model",
+              "type": "TEXT",
+              "width": "",
+              "description": "ชื่อโมเดลที่ใช้ตอบในเทิร์นนั้น",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "products_json",
+              "type": "TEXT",
+              "width": "",
+              "description": "JSON เก็บรหัสและข้อมูลสินค้าที่แนะนำ (ไม่เก็บรูปหรือ base64)",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "is_error",
+              "type": "INTEGER",
+              "width": "",
+              "description": "แฟล็ก 0/1 ระบุว่าข้อความเป็นสถานะข้อผิดพลาดหรือไม่ (ค่าเริ่มต้น 0)",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "created_at",
+              "type": "TEXT",
+              "width": "",
+              "description": "เวลาบันทึกข้อความในโซน Asia/Bangkok",
+              "key": "INDEX",
+              "nullable": false
+            }
           ]
         },
         {
           "name": "profile",
           "description": "โปรไฟล์ผู้ใช้แบบแถวเดียว (CHECK id=1) เก็บเฉพาะผลลัพธ์ข้อความสรุปตามนโยบาย PDPA แบบ ephemeral biometric ไม่เก็บไฟล์รูปหรือ base64",
-          "pk": ["id"],
+          "pk": [
+            "id"
+          ],
           "fields": [
-            {"name": "id", "type": "INTEGER", "width": "", "description": "บังคับค่าคงที่ id = 1 เพื่อมีโปรไฟล์เดียวต่ออินสแตนซ์", "key": "PK", "nullable": false},
-            {"name": "loved_name", "type": "TEXT", "width": "", "description": "ชื่อเรียกที่ผู้ใช้ต้องการให้ Molty ใช้", "key": "", "nullable": true},
-            {"name": "gender", "type": "TEXT", "width": "", "description": "ข้อมูลเพศสำหรับปรับคำแนะนำสไตล์", "key": "", "nullable": true},
-            {"name": "age_range", "type": "TEXT", "width": "", "description": "ช่วงอายุของผู้ใช้", "key": "", "nullable": true},
-            {"name": "style_brief", "type": "TEXT", "width": "", "description": "สรุปสไตล์การแต่งตัวที่ชอบ", "key": "", "nullable": true},
-            {"name": "face_shape", "type": "TEXT", "width": "", "description": "ข้อความสรุปรูปหน้า (เช่น รูปไข่) โดยทิ้งไฟล์ภาพทันทีหลังโมเดลวิเคราะห์เสร็จ", "key": "", "nullable": true},
-            {"name": "skin_depth", "type": "TEXT", "width": "", "description": "ระดับความเข้มสีผิวในรูปข้อความ", "key": "", "nullable": true},
-            {"name": "skin_undertone", "type": "TEXT", "width": "", "description": "โทนสีผิวในรูปข้อความ", "key": "", "nullable": true},
-            {"name": "budget_tier", "type": "TEXT", "width": "", "description": "ระดับงบประมาณที่ผู้ใช้เลือก", "key": "", "nullable": true},
-            {"name": "updated_at", "type": "TEXT", "width": "", "description": "เวลาอัปเดตโปรไฟล์ล่าสุด (Asia/Bangkok ISO-8601)", "key": "", "nullable": true}
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "width": "",
+              "description": "บังคับค่าคงที่ id = 1 เพื่อมีโปรไฟล์เดียวต่ออินสแตนซ์",
+              "key": "PK",
+              "nullable": false
+            },
+            {
+              "name": "loved_name",
+              "type": "TEXT",
+              "width": "",
+              "description": "ชื่อเรียกที่ผู้ใช้ต้องการให้ Molty ใช้",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "gender",
+              "type": "TEXT",
+              "width": "",
+              "description": "ข้อมูลเพศสำหรับปรับคำแนะนำสไตล์",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "age_range",
+              "type": "TEXT",
+              "width": "",
+              "description": "ช่วงอายุของผู้ใช้",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "style_brief",
+              "type": "TEXT",
+              "width": "",
+              "description": "สรุปสไตล์การแต่งตัวที่ชอบ",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "face_shape",
+              "type": "TEXT",
+              "width": "",
+              "description": "ข้อความสรุปรูปหน้า (เช่น รูปไข่) โดยทิ้งไฟล์ภาพทันทีหลังโมเดลวิเคราะห์เสร็จ",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "skin_depth",
+              "type": "TEXT",
+              "width": "",
+              "description": "ระดับความเข้มสีผิวในรูปข้อความ",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "skin_undertone",
+              "type": "TEXT",
+              "width": "",
+              "description": "โทนสีผิวในรูปข้อความ",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "budget_tier",
+              "type": "TEXT",
+              "width": "",
+              "description": "ระดับงบประมาณที่ผู้ใช้เลือก",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "updated_at",
+              "type": "TEXT",
+              "width": "",
+              "description": "เวลาอัปเดตโปรไฟล์ล่าสุด (Asia/Bangkok ISO-8601)",
+              "key": "",
+              "nullable": true
+            }
           ]
         },
         {
           "name": "memories",
           "description": "ความจำข้ามเซสชันแบบ key/value (ห้ามเก็บ secret ลงคอลัมน์ value)",
-          "pk": ["id"],
+          "pk": [
+            "id"
+          ],
           "fields": [
-            {"name": "id", "type": "INTEGER", "width": "", "description": "รหัสอัตโนมัติ (AUTOINCREMENT)", "key": "PK", "nullable": false},
-            {"name": "key", "type": "TEXT", "width": "", "description": "คีย์ความจำที่ไม่ซ้ำกัน (UNIQUE)", "key": "UNIQUE", "nullable": false},
-            {"name": "value", "type": "TEXT", "width": "", "description": "ข้อความบริบทที่ต้องการจดจำข้ามเซสชัน", "key": "", "nullable": false},
-            {"name": "source", "type": "TEXT", "width": "", "description": "ที่มาของความจำ (CHECK source IN ('user','auto'))", "key": "", "nullable": false},
-            {"name": "updated_at", "type": "TEXT", "width": "", "description": "เวลาอัปเดตล่าสุด (Asia/Bangkok ISO-8601)", "key": "", "nullable": false}
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "width": "",
+              "description": "รหัสอัตโนมัติ (AUTOINCREMENT)",
+              "key": "PK",
+              "nullable": false
+            },
+            {
+              "name": "key",
+              "type": "TEXT",
+              "width": "",
+              "description": "คีย์ความจำที่ไม่ซ้ำกัน (UNIQUE)",
+              "key": "UNIQUE",
+              "nullable": false
+            },
+            {
+              "name": "value",
+              "type": "TEXT",
+              "width": "",
+              "description": "ข้อความบริบทที่ต้องการจดจำข้ามเซสชัน",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "source",
+              "type": "TEXT",
+              "width": "",
+              "description": "ที่มาของความจำ (CHECK source IN ('user','auto'))",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "updated_at",
+              "type": "TEXT",
+              "width": "",
+              "description": "เวลาอัปเดตล่าสุด (Asia/Bangkok ISO-8601)",
+              "key": "",
+              "nullable": false
+            }
           ]
         },
         {
           "name": "audit_log",
           "description": "บันทึกประวัติการเรียกใช้ tool และการตัดสินใจ โดย detail_json ต้องผ่าน app.security.redact() ก่อนบันทึกเสมอ",
-          "pk": ["id"],
+          "pk": [
+            "id"
+          ],
           "fields": [
-            {"name": "id", "type": "INTEGER", "width": "", "description": "รหัสลำดับบันทึก (AUTOINCREMENT)", "key": "PK", "nullable": false},
-            {"name": "ts", "type": "TEXT", "width": "", "description": "เวลาเกิดเหตุการณ์ในโซน Asia/Bangkok", "key": "", "nullable": false},
-            {"name": "actor", "type": "TEXT", "width": "", "description": "ผู้ดำเนินการ เช่น user, molty หรือ system", "key": "", "nullable": true},
-            {"name": "tool", "type": "TEXT", "width": "", "description": "ชื่อ tool ที่ถูกเรียกใช้งาน", "key": "", "nullable": true},
-            {"name": "risk", "type": "TEXT", "width": "", "description": "ระดับความเสี่ยง เช่น read, write หรือ purchase", "key": "", "nullable": true},
-            {"name": "target", "type": "TEXT", "width": "", "description": "เป้าหมายที่ถูกกระทำ เช่น รหัสสินค้าหรือ session_id", "key": "", "nullable": true},
-            {"name": "decision", "type": "TEXT", "width": "", "description": "ผลการตัดสินใจ เช่น confirmed, denied หรือ expired", "key": "", "nullable": true},
-            {"name": "result", "type": "TEXT", "width": "", "description": "ผลลัพธ์ย่อ เช่น ok หรือ failed", "key": "", "nullable": true},
-            {"name": "detail_json", "type": "TEXT", "width": "", "description": "รายละเอียด JSON ที่ผ่านการปิดบัง secret ด้วย redact() แล้ว", "key": "", "nullable": true}
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "width": "",
+              "description": "รหัสลำดับบันทึก (AUTOINCREMENT)",
+              "key": "PK",
+              "nullable": false
+            },
+            {
+              "name": "ts",
+              "type": "TEXT",
+              "width": "",
+              "description": "เวลาเกิดเหตุการณ์ในโซน Asia/Bangkok",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "actor",
+              "type": "TEXT",
+              "width": "",
+              "description": "ผู้ดำเนินการ เช่น user, molty หรือ system",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "tool",
+              "type": "TEXT",
+              "width": "",
+              "description": "ชื่อ tool ที่ถูกเรียกใช้งาน",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "risk",
+              "type": "TEXT",
+              "width": "",
+              "description": "ระดับความเสี่ยง เช่น read, write หรือ purchase",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "target",
+              "type": "TEXT",
+              "width": "",
+              "description": "เป้าหมายที่ถูกกระทำ เช่น รหัสสินค้าหรือ session_id",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "decision",
+              "type": "TEXT",
+              "width": "",
+              "description": "ผลการตัดสินใจ เช่น confirmed, denied หรือ expired",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "result",
+              "type": "TEXT",
+              "width": "",
+              "description": "ผลลัพธ์ย่อ เช่น ok หรือ failed",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "detail_json",
+              "type": "TEXT",
+              "width": "",
+              "description": "รายละเอียด JSON ที่ผ่านการปิดบัง secret ด้วย redact() แล้ว",
+              "key": "",
+              "nullable": true
+            }
           ]
         },
         {
           "name": "confirmations",
           "description": "โทเคนยืนยันแบบใช้ครั้งเดียวและมีวันหมดอายุสำหรับ action ที่มีความเสี่ยง",
-          "pk": ["token"],
+          "pk": [
+            "token"
+          ],
           "fields": [
-            {"name": "token", "type": "TEXT", "width": "", "description": "รหัสยืนยันแบบใช้ครั้งเดียว", "key": "PK", "nullable": false},
-            {"name": "session_id", "type": "TEXT", "width": "", "description": "รหัสห้องสนทนาที่ร้องขอการยืนยัน", "key": "", "nullable": true},
-            {"name": "tool", "type": "TEXT", "width": "", "description": "ชื่อ tool ที่รอการยืนยัน", "key": "", "nullable": true},
-            {"name": "args_json", "type": "TEXT", "width": "", "description": "พารามิเตอร์ของคำสั่งที่รอยืนยัน", "key": "", "nullable": true},
-            {"name": "expires_at", "type": "TEXT", "width": "", "description": "เวลาหมดอายุของโทเคน (ISO-8601 Asia/Bangkok)", "key": "", "nullable": false},
-            {"name": "used", "type": "INTEGER", "width": "", "description": "แฟล็ก 0/1 ระบุว่าถูกใช้งานไปแล้วหรือไม่ (ค่าเริ่มต้น 0)", "key": "", "nullable": false}
+            {
+              "name": "token",
+              "type": "TEXT",
+              "width": "",
+              "description": "รหัสยืนยันแบบใช้ครั้งเดียว",
+              "key": "PK",
+              "nullable": false
+            },
+            {
+              "name": "session_id",
+              "type": "TEXT",
+              "width": "",
+              "description": "รหัสห้องสนทนาที่ร้องขอการยืนยัน",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "tool",
+              "type": "TEXT",
+              "width": "",
+              "description": "ชื่อ tool ที่รอการยืนยัน",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "args_json",
+              "type": "TEXT",
+              "width": "",
+              "description": "พารามิเตอร์ของคำสั่งที่รอยืนยัน",
+              "key": "",
+              "nullable": true
+            },
+            {
+              "name": "expires_at",
+              "type": "TEXT",
+              "width": "",
+              "description": "เวลาหมดอายุของโทเคน (ISO-8601 Asia/Bangkok)",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "used",
+              "type": "INTEGER",
+              "width": "",
+              "description": "แฟล็ก 0/1 ระบุว่าถูกใช้งานไปแล้วหรือไม่ (ค่าเริ่มต้น 0)",
+              "key": "",
+              "nullable": false
+            }
           ]
         }
       ]
     }
   ],
   "flow": [
-    ["ผู้ใช้บนหน้าเว็บ TrendLens (static/app.js)", "เลือกโหมด Trend Radar หรือ Molty Chat", "FastAPI Router (app/main.py)"],
-    ["FastAPI Router (app/main.py)", "POST /api/trend (timeout 25s ใน threadpool)", "Vertex AI Grounded Trend (vertex.py)"],
-    ["Vertex AI Grounded Trend (vertex.py)", "Gemini + Google Search Grounding (JSON schema + clamp)", "TrendLens Dashboard & Terminal Report"],
-    ["Vertex AI Grounded Trend (vertex.py)", "หาก timeout/error สลับใช้ SHA-256 deterministic fallback_trend()", "TrendLens Dashboard & Terminal Report"],
-    ["FastAPI Router (app/main.py)", "POST /api/chat (daemon thread -> asyncio.Queue SSE)", "Vertex AI Stream + Molty Persona"],
-    ["Vertex AI Stream + Molty Persona", "ส่ง SSE frames (meta -> ping -> delta -> done/error) ผ่าน security.safe_error()", "Molty Live Chat UI"]
+    [
+      "ผู้ใช้บนหน้าเว็บ TrendLens (static/app.js)",
+      "เลือกโหมด Trend Radar หรือ Molty Chat",
+      "FastAPI Router (app/main.py)"
+    ],
+    [
+      "FastAPI Router (app/main.py)",
+      "POST /api/trend (timeout 25s ใน threadpool)",
+      "Vertex AI Grounded Trend (vertex.py)"
+    ],
+    [
+      "Vertex AI Grounded Trend (vertex.py)",
+      "Gemini + Google Search Grounding (JSON schema + clamp)",
+      "TrendLens Dashboard & Terminal Report"
+    ],
+    [
+      "Vertex AI Grounded Trend (vertex.py)",
+      "หาก timeout/error สลับใช้ SHA-256 deterministic fallback_trend()",
+      "TrendLens Dashboard & Terminal Report"
+    ],
+    [
+      "FastAPI Router (app/main.py)",
+      "POST /api/chat (daemon thread -> asyncio.Queue SSE)",
+      "Vertex AI Stream + Molty Persona"
+    ],
+    [
+      "Vertex AI Stream + Molty Persona",
+      "ส่ง SSE frames (meta -> ping -> delta -> done/error) ผ่าน security.safe_error()",
+      "Molty Live Chat UI"
+    ]
   ],
   "architecture": [
-    ["Zero-Build Vanilla JS UI (static/index.html, app.js)", "เรียก GET /api/health, POST /api/trend และ SSE POST /api/chat", "FastAPI + Uvicorn (Python 3.12)"],
-    ["FastAPI + Uvicorn (Python 3.12)", "บังคับ endpoint ผ่าน 3-Layer FORCED_LOCATION='global' (app/config.py)", "Google Vertex AI SDK (google-genai)"],
-    ["Google Vertex AI SDK (google-genai)", "Google Search Grounding (thinking_budget=0, AFC disabled) + JSON Clamping", "Live Trend Payload / Deterministic SHA-256 Fallback"],
-    ["Google Vertex AI SDK (google-genai)", "generate_content_stream() + 9-Rule MOLTY_SYSTEM_PROMPT (personas.py)", "Daemon-Thread -> asyncio.Queue SSE Streamer"],
-    ["FastAPI + Uvicorn (Python 3.12)", "app/security.py (redact PEM, sk-sp-*, sk-*, AIza*, JWT, Bearer)", "Safe Thai Errors & Redacted Audit Log"],
-    ["FastAPI + Uvicorn (Python 3.12)", "stdlib sqlite3 WAL + FK ON + PDPA Ephemeral-Biometric Policy", "data/molty.sqlite (6 Tables)"]
+    [
+      "Zero-Build Vanilla JS UI (static/index.html, app.js)",
+      "เรียก GET /api/health, POST /api/trend และ SSE POST /api/chat",
+      "FastAPI + Uvicorn (Python 3.12)"
+    ],
+    [
+      "FastAPI + Uvicorn (Python 3.12)",
+      "บังคับ endpoint ผ่าน 3-Layer FORCED_LOCATION='global' (app/config.py)",
+      "Google Vertex AI SDK (google-genai)"
+    ],
+    [
+      "Google Vertex AI SDK (google-genai)",
+      "Google Search Grounding (thinking_budget=0, AFC disabled) + JSON Clamping",
+      "Live Trend Payload / Deterministic SHA-256 Fallback"
+    ],
+    [
+      "Google Vertex AI SDK (google-genai)",
+      "generate_content_stream() + 9-Rule MOLTY_SYSTEM_PROMPT (personas.py)",
+      "Daemon-Thread -> asyncio.Queue SSE Streamer"
+    ],
+    [
+      "FastAPI + Uvicorn (Python 3.12)",
+      "app/security.py (redact PEM, sk-sp-*, sk-*, AIza*, JWT, Bearer)",
+      "Safe Thai Errors & Redacted Audit Log"
+    ],
+    [
+      "FastAPI + Uvicorn (Python 3.12)",
+      "stdlib sqlite3 WAL + FK ON + PDPA Ephemeral-Biometric Policy",
+      "data/molty.sqlite (6 Tables)"
+    ]
   ],
   "limits": [
-    "พัฒนาด้วย Alibaba Cloud Qoder Agentic IDE และได้รับรางวัลในงาน [Alibaba Cloud Agentic Workshop Series Thailand] Qoder Hands-On Workshop วันที่ 5 กันยายน 2026 (2569) ที่กรุงเทพฯ",
+    "พัฒนาด้วย Alibaba Cloud Qoder Agentic IDE ในงาน [Alibaba Cloud Agentic Workshop Series Thailand] Qoder Hands-On Workshop วันที่ 5 กันยายน 2026 (2569) ที่กรุงเทพฯ",
     "ภาพหน้าจอในหน้าพอร์ตโฟลิโอมาจากการรันแอปเวิร์กช็อปบนเครื่อง โดยคำค้นตัวอย่าง \"กาแฟ\" เป็นชุดข้อมูลตั้งต้น และคำค้น \"มัทฉะ\" แสดงผลผ่านโหมดตัวอย่างแบบ deterministic (grounded=false)",
     "endpoint GET /api/health จงใจไม่เรียก Vertex AI เพื่อตอบทันทีและไม่เผา quota โดยปิดบัง Project ID ด้วย Settings.project_masked และปิด Qwen provider ไว้เป็นค่าเริ่มต้น (QWEN_ENABLED=false)",
     "ไฟล์ app/demo_routes.py แยกไว้เป็น router สำรองสำหรับช่วงเดโมระหว่างพัฒนาแกนหลัก ส่วนเซิร์ฟเวอร์จริงใน app/main.py เสิร์ฟทั้ง /api/trend และ /api/chat โดย mount StaticFiles ที่ / เป็นลำดับสุดท้ายเสมอ"
   ],
   "requirements": {
     "problem": "การสร้างแอปวิเคราะห์เทรนด์การตลาดไทยด้วย AI ภายในเวลาจำกัดของเวิร์กช็อปมักสะดุด 4 จุดสำคัญ: โมเดล Gemini 3.x คืน 404 เมื่อ environment เดิมของเครื่องชี้ไปที่ us-central1, การใช้ response_mime_type ร่วมกับ Google Search grounding ทำให้ grounding ล้มเหลว, การเดโมสดบนเวทีพังเมื่อเครือข่ายหรือ API หน่วง, และความเสี่ยงที่ API key (รวมถึงคีย์ Alibaba DashScope Coding Plan sk-sp-*) หรือข้อมูลชีวมิติจะหลุดลง log และไฟล์ SQLite",
-    "objective": "พัฒนา TrendLens (พร้อมผู้ช่วย Molty) ด้วย Alibaba Cloud Qoder Agentic IDE ในงาน [Alibaba Cloud Agentic Workshop Series Thailand] Qoder Hands-On Workshop (5 กันยายน 2026, กรุงเทพฯ) จนได้รับรางวัล โดยออกแบบสถาปัตยกรรม Python 3.12 + FastAPI + Vertex AI ที่ค้นเทรนด์จริงผ่าน Google Search Grounding ได้, สตรีมแชตแบบ SSE แท้, ไม่มีทางคืน HTTP 500 บนเวทีเดโม และคุมความปลอดภัยระดับ secret redaction และ PDPA ตั้งแต่วันแรก",
+    "objective": "พัฒนา TrendLens (พร้อมผู้ช่วย Molty) ด้วย Alibaba Cloud Qoder Agentic IDE ในงาน [Alibaba Cloud Agentic Workshop Series Thailand] Qoder Hands-On Workshop (5 กันยายน 2026, กรุงเทพฯ) ในงาน โดยออกแบบสถาปัตยกรรม Python 3.12 + FastAPI + Vertex AI ที่ค้นเทรนด์จริงผ่าน Google Search Grounding ได้, สตรีมแชตแบบ SSE แท้, ไม่มีทางคืน HTTP 500 บนเวทีเดโม และคุมความปลอดภัยระดับ secret redaction และ PDPA ตั้งแต่วันแรก",
     "users": [
       "นักการตลาดดิจิทัลและทีมคอนเทนต์ไทยที่ต้องการเช็กกระแสพร้อมแผนลงมือทำทันที",
       "ผู้เข้าร่วมและคณะกรรมการงาน [Alibaba Cloud Agentic Workshop Series Thailand] Qoder Hands-On Workshop"
@@ -221,7 +596,7 @@
     }
   ],
   "codeDesign": {
-    "summary": "สถาปัตยกรรม Backend-First ที่สร้างด้วย Alibaba Cloud Qoder Agentic IDE และคว้ารางวัลในงาน Qoder Hands-On Workshop (5 กันยายน 2026, กรุงเทพฯ): แยกชั้นความรับผิดชอบชัดเจนใน Python 3.12 + FastAPI ได้แก่ (1) 3-Layer Global Endpoint Guard สำหรับ Vertex AI, (2) Google Search Grounding พร้อมตัว sanitize JSON และ SHA-256 fallback ที่ไม่มีทาง 500, (3) สะพานเชื่อม sync stream สู่ async SSE แท้, และ (4) ระบบ secret redaction + SQLite แบบ PDPA ephemeral-biometric",
+    "summary": "สถาปัตยกรรม Backend-First ที่สร้างด้วย Alibaba Cloud Qoder Agentic IDE ในงาน Qoder Hands-On Workshop (5 กันยายน 2026, กรุงเทพฯ): แยกชั้นความรับผิดชอบชัดเจนใน Python 3.12 + FastAPI ได้แก่ (1) 3-Layer Global Endpoint Guard สำหรับ Vertex AI, (2) Google Search Grounding พร้อมตัว sanitize JSON และ SHA-256 fallback ที่ไม่มีทาง 500, (3) สะพานเชื่อม sync stream สู่ async SSE แท้, และ (4) ระบบ secret redaction + SQLite แบบ PDPA ephemeral-biometric",
     "stack": [
       "Python 3.12",
       "FastAPI",
