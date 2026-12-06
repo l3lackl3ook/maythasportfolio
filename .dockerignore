@@ -1,0 +1,33 @@
+# Deny-by-default build context for production Docker image
+*
+
+# Allow only build inputs required by Dockerfile
+!Caddyfile
+!index.html
+!portfolio.html
+!robots.txt
+!sitemap.xml
+!favicon.ico
+!Maythas-site-logo.png
+!Maythas Bodkennari My Picture.png
+!Maythas_Bodkennari_Portfolio_2026.pdf
+!tools/
+!tools/render_portfolio.py
+!components/
+!components/portfolio/**
+!assets/
+!assets/*.png
+!assets/*.ico
+!assets/*.svg
+!assets/*.webmanifest
+!assets/portfolio-reader.css
+!assets/portfolio-reader.js
+!assets/tiger-menu.js
+!assets/live/**
+!assets/story/**
+!assets/projects/**
+!assets/certs/**
+
+# Never include local scratch, OS junk, or secrets even inside allowed trees
+**/.DS_Store
+**/.env*

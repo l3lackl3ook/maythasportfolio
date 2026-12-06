@@ -14,5 +14,5 @@ COPY assets/live/ ./assets/live/
 COPY assets/story/ ./assets/story/
 COPY assets/projects/ ./assets/projects/
 COPY assets/certs/ ./assets/certs/
-COPY ["portfolio.html", "favicon.ico", "Maythas-site-logo.png", "Maythas Bodkennari My Picture.png", "Maythas_Bodkennari_Portfolio_2026.pdf", "./"]
+COPY ["portfolio.html", "robots.txt", "sitemap.xml", "favicon.ico", "Maythas-site-logo.png", "Maythas Bodkennari My Picture.png", "Maythas_Bodkennari_Portfolio_2026.pdf", "./"]
 COPY --from=render /output/index.html ./index.html

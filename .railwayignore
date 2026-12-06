@@ -1,7 +1,16 @@
-cert-images/
+.git/
+.github/
+.cursor/
 .qwen/
 .env
+.env.*
 .DS_Store
+tests/
+cert-images/
+assets/3d/
+assets/vendor/
+concepts/
+OOTDwithU-*.csv
 mybabetookthispicforme.jpg
 portfolio-for intern.pdf
 Project จบ*
@@ -12,4 +21,3 @@ Performance Marketing*
 Certificate Data Science Bootcamp.png
 certified professional data analyst digital badge.png
 lemon8logo.png
-concepts/

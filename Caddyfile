@@ -1,10 +1,48 @@
+{
+	auto_https off
+	log default {
+		level WARN
+	}
+}
+
 :{$PORT:3000} {
 	bind 0.0.0.0
-	root * .
-	file_server
-	encode gzip
-	log {
-		output stdout
-		format console
+	root * /srv
+	encode zstd gzip
+
+	# Canonical redirect away from raw Railway domain to custom domain
+	@railwayHost host maythas-portfolio-production.up.railway.app
+	redir @railwayHost https://maythas.tech{uri} 301
+
+	# Clean HTTP 301 for legacy entry path
+	redir /portfolio.html / 301
+
+	# Defense-in-depth: block dotfiles and build/config files even if ever copied
+	@blocked {
+		path /.* /Dockerfile /Caddyfile /README.md /*.csv /*.env* /cert-images/* /railway.json
 	}
+	respond @blocked 404
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+	}
+
+	@html {
+		path / *.html
+	}
+	header @html Cache-Control "public, max-age=0, must-revalidate"
+
+	@static {
+		path /assets/* /favicon.ico /Maythas-site-logo.png
+		not path *.html *.json
+	}
+	header @static Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+
+	file_server
 }

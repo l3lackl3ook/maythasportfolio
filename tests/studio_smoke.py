@@ -266,13 +266,17 @@ def check_galleries(browser, url):
     page.goto(url, wait_until="domcontentloaded")
     for case, cover in [("ootd", "assets/projects/ootd-home.webp"),
                         ("qoder", "assets/projects/qoder-trendlens/radar.webp"),
-                        ("cloudbar", "assets/projects/cloudbar-tour/entrance.webp")]:
+                        ("cloudbar", "assets/projects/cloudbar-tour/entrance.webp"),
+                        ("nexus", "assets/projects/nexusnote/workspace-qa.webp"),
+                        ("smart-tv", "assets/projects/smart-tv/dashboard-home.webp"),
+                        ("aquaworld", "assets/projects/aquaworld/fishing-action.webp")]:
         card = page.locator(f'.project-item[href="#case-{case}"] img')
         expect(card).to_have_attribute("src", cover)
         first_slide = page.locator(f"#case-{case} .shot-frame img").first
         expect(first_slide).to_have_attribute("src", cover)
     for key, count in [("case-mustherd",16), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",57),
-                       ("case-leave",4), ("case-snooplens",11), ("case-coins",1),
+                       ("case-leave",4), ("case-snooplens",11), ("case-coins",2),
+                       ("case-nexus",3), ("case-smart-tv",2), ("case-aquaworld",3), ("case-webhooks",2),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",7), ("case-cloudbar",14), ("case-health-research",4), ("case-tiger-booking",7),
                        ("case-search",18), ("case-arena",23), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
