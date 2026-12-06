@@ -77,7 +77,7 @@ window.PortfolioGraph = (() => {
     }));
     const graph = svg('svg', {width, height, viewBox: '0 0 '+width+' '+height, role: 'img', 'aria-label': edges.map(e => e.join(' → ')).join(' · ')});
     const defs = svg('defs'), marker = svg('marker', {id, markerWidth:8, markerHeight:8, refX:7, refY:4, orient:'auto', markerUnits:'userSpaceOnUse'});
-    marker.append(svg('path',{d:'M0 0L8 4L0 8',fill:'#577d61'})); defs.append(marker); graph.append(defs);
+    marker.append(svg('path',{d:'M0 0L8 4L0 8',fill:'#0B6B78'})); defs.append(marker); graph.append(defs);
     const labels = svg('g'); let returnLane = 0;
     const usedLabels = [];
     for (const [a, relation, b] of edges) {
@@ -92,7 +92,7 @@ window.PortfolioGraph = (() => {
         path = 'M'+x1+' '+start.y+' V'+y+' H'+x2+' V'+(end.y-1);
         lx = (x1+x2)/2; ly = y;
       }
-      graph.append(svg('path',{d:path,fill:'none',stroke:'#64896e','stroke-width':1.7,'marker-end':'url(#'+id+')'}));
+      graph.append(svg('path',{d:path,fill:'none',stroke:'#5C8D94','stroke-width':1.8,'marker-end':'url(#'+id+')'}));
       while (usedLabels.some(p => Math.abs(p.x-lx)<146 && Math.abs(p.y-ly)<29)) ly+=30;
       usedLabels.push({x:lx,y:ly});
       const box = svg('foreignObject',{x:Math.max(1,lx-89),y:Math.max(0,ly-11),width:178,height:48});
@@ -100,8 +100,8 @@ window.PortfolioGraph = (() => {
     }
     graph.append(labels);
     for (const [name,{x,y}] of pos) {
-      graph.append(svg('rect',{x,y,width:nodeW,height:nodeH,rx:8,fill:'#fff',stroke:'#a7bbac'}));
-      graph.append(svg('rect',{x:x+1,y:y+8,width:3,height:nodeH-16,rx:1,fill:'#78a386'}));
+      graph.append(svg('rect',{x,y,width:nodeW,height:nodeH,rx:10,fill:'#FFFFFF',stroke:'#D4E6E8'}));
+      graph.append(svg('rect',{x:x+1,y:y+8,width:3.5,height:nodeH-16,rx:1.5,fill:'#85CED1'}));
       const box = svg('foreignObject',{x:x+5,y:y+1,width:nodeW-10,height:nodeH-2});
       box.append(html('div','graph-node',name)); graph.append(box);
     }

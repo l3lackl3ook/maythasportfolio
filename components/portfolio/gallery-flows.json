@@ -511,6 +511,17 @@
       "camera-and-mic.webp",
       "call-controls.webp"
     ],
+    "case-tiny-world": [
+      "world-gameplay.webp",
+      "godot-engine.webp",
+      "concept-characters.webp",
+      "garden-map.webp"
+    ],
+    "case-meshy-3d": [
+      "meshy-walk-run-anim.webp",
+      "meshy-avatar-studio.webp",
+      "meshy-pipeline-variants.webp"
+    ],
     "case-ootd": [
       "ootd-home.webp",
       "ootd-workspace.webp",
@@ -718,6 +729,45 @@
         "camera-and-mic.webp",
         "Camera and mic",
         "กล้องและไมค์"
+      ]
+    ],
+    "case-tiny-world": [
+      [
+        "world-gameplay.webp",
+        "Live gameplay",
+        "ฉากเล่น 3D จริง"
+      ],
+      [
+        "godot-engine.webp",
+        "Godot 4.3 architecture",
+        "สถาปัตยกรรม Godot 4.3"
+      ],
+      [
+        "concept-characters.webp",
+        "Concept art",
+        "คอนเซปต์ตัวละคร"
+      ],
+      [
+        "garden-map.webp",
+        "Garden & missions",
+        "แผนที่และ 8 ภารกิจ"
+      ]
+    ],
+    "case-meshy-3d": [
+      [
+        "meshy-walk-run-anim.webp",
+        "Walk & run rigging",
+        "ริกกระดูกและแอนิเมชัน"
+      ],
+      [
+        "meshy-avatar-studio.webp",
+        "Studio turnaround",
+        "มุมมองรอบตัว 3D"
+      ],
+      [
+        "meshy-pipeline-variants.webp",
+        "Pipeline & variants",
+        "ไปป์ไลน์และลุคตัวละคร"
       ]
     ]
   }

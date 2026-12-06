@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"work": 9, "projects": 11, "university": 8}
+CATEGORIES = {"enterprise": 5, "commercial": 4, "ai-games": 9, "creative-tools": 4, "university": 8}
 
 
 @contextmanager
@@ -64,7 +64,7 @@ def check_pages(browser, url):
         links = page.locator("#directory .project-item:visible")
         expect(page.locator(f'.catalog-group[data-origin="{key}"]')).to_be_visible()
         expect(links).to_have_count(count)
-        if key == "projects":
+        if key == "ai-games":
             expect(links.first).to_have_attribute("href", "#case-one-life")
         expect(page.locator(".catalog-group:visible")).to_have_count(1)
         for target in links.evaluate_all("links => links.map(a => a.hash)"):
@@ -269,6 +269,8 @@ def check_galleries(browser, url):
                         ("antigravity-theme", "assets/projects/antigravity-theme/full-matcha.webp"),
                         ("claude-lofi", "assets/projects/claude-lofi/backdrop-scene.webp"),
                         ("cloudbar", "assets/projects/cloudbar-tour/entrance.webp"),
+                        ("tiny-world", "assets/projects/tiny-world/world-gameplay.webp"),
+                        ("meshy-3d", "assets/projects/meshy-3d/meshy-walk-run-anim.webp"),
                         ("nexus", "assets/projects/nexusnote/workspace-qa.webp"),
                         ("smart-tv", "assets/projects/smart-tv/dashboard-home.webp"),
                         ("aquaworld", "assets/projects/aquaworld/fishing-action.webp")]:
@@ -280,7 +282,7 @@ def check_galleries(browser, url):
                        ("case-leave",4), ("case-snooplens",11), ("case-coins",2),
                        ("case-nexus",3), ("case-smart-tv",2), ("case-aquaworld",3), ("case-webhooks",2),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
-                       ("case-ootd",7), ("case-cloudbar",18), ("case-health-research",4), ("case-tiger-booking",7),
+                       ("case-ootd",7), ("case-cloudbar",18), ("case-tiny-world",4), ("case-meshy-3d",3), ("case-health-research",4), ("case-tiger-booking",7),
                        ("case-search",18), ("case-arena",23), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
                        ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-antigravity-theme",5), ("case-claude-lofi",2), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")

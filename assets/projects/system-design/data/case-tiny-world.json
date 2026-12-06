@@ -1,0 +1,284 @@
+{
+  "id": "case-tiny-world",
+  "title": "ครัวใต้ถุน: Tiny World · Godot 4.3 & Three.js 3D Adventure",
+  "sources": [
+    "tiny-world-godot/project.godot",
+    "tiny-world-godot/README.md",
+    "tiny-world-godot/play.sh",
+    "tiny-world-godot/scenes/main.tscn",
+    "tiny-world-godot/scenes/characters/player_ant.tscn",
+    "tiny-world-godot/scripts/core/game_manager.gd",
+    "tiny-world-godot/scripts/core/input_manager.gd",
+    "tiny-world-godot/scripts/core/mission_system.gd",
+    "tiny-world-godot/scripts/dialogue/dialogue_system.gd",
+    "tiny-world-godot/scripts/player/ant_player.gd",
+    "tiny-world-godot/scripts/world/house_generator.gd",
+    "tiny-world-godot/scripts/world/garden_generator.gd",
+    "tiny-world-godot/scripts/ai/ai_base.gd",
+    "tiny-world-godot/scripts/ai/creature_spawner.gd",
+    "tiny-world-godot/scripts/camera/follow_camera.gd",
+    "tiny-world-godot/scripts/ui/hud.gd",
+    "tiny-world/STORY_BIBLE.md",
+    "tiny-world/index.html",
+    "tiny-world/js/main.js",
+    "tiny-world/js/ant.js",
+    "tiny-world/js/house.js",
+    "tiny-world/js/creatures.js",
+    "tiny-world/js/mission.js",
+    "tiny-world/js/atmosphere.js",
+    "tiny-world/js/controls.js"
+  ],
+  "stores": [
+    {
+      "name": "Godot 4.3 Autoload Runtime State",
+      "engine": "Godot 4.3 Autoload Singletons (In-Memory GDScript)",
+      "source": "project.godot · scripts/core/game_manager.gd · scripts/core/mission_system.gd · scripts/dialogue/dialogue_system.gd",
+      "note": "สถานะเกมทั้งหมดทำงานในหน่วยความจำผ่าน Autoload Singleton 4 ตัวที่ลงทะเบียนใน project.godot โดยไม่มีฐานข้อมูลหรือเซิร์ฟเวอร์ภายนอก",
+      "tables": [
+        {
+          "name": "GameManagerState",
+          "description": "สถานะหลักของผู้เล่น ติ๊ก ระบบเวลา ช่องเก็บของ และโซนปัจจุบันใน GameManager",
+          "pk": [],
+          "fields": [
+            {"name": "player_hp / player_max_hp", "type": "float", "width": "", "description": "พลังชีวิตปัจจุบันและค่าสูงสุด (100.0) ลดเมื่อถูกแมลงศัตรูโจมตีและสลับสู่ GAME_OVER เมื่อเหลือ 0", "key": "", "nullable": false},
+            {"name": "player_stamina / player_max_stamina", "type": "float", "width": "", "description": "พลังงานวิ่ง (100.0) ลดอัตรา 20 ต่อวินาทีเมื่อกด Shift และฟื้นฟู 15 ต่อวินาทีเมื่อเดินหรือหยุด", "key": "", "nullable": false},
+            {"name": "inventory (max 4 slots)", "type": "Array<Dictionary>", "width": "", "description": "รายการไอเท็มที่ถือได้สูงสุด 4 ชนิด แต่ละช่องเก็บ {type, count} เช่น sugar, bread, leaf, wing_scaling", "key": "", "nullable": false},
+            {"name": "time_of_day / day_speed", "type": "float", "width": "", "description": "วัฏจักรเวลา 0.0 ถึง 1.0 เริ่มที่ 0.25 (MORNING) เดินเร็ว 0.005 ต่อวินาที (ครบ 1 วันใน 200 วินาที) แบ่งเป็น DAWN, MORNING, AFTERNOON, DUSK, NIGHT", "key": "", "nullable": false},
+            {"name": "state", "type": "enum GameState", "width": "", "description": "สถานะเกมหลัก 4 ค่า ได้แก่ PLAYING, PAUSED, GAME_OVER และ DIALOGUE", "key": "", "nullable": false},
+            {"name": "current_room", "type": "String", "width": "", "description": "โซนปัจจุบันที่คำนวณจากแกน Z: z < -10 คือ KITCHEN, -10..10 คือ HALLWAY, 10..42 คือ LIVING ROOM และ z > 42 คือ GARDEN", "key": "", "nullable": false},
+            {"name": "met_creatures", "type": "Array<String>", "width": "", "description": "รายชื่อประเภทสัตว์ที่ติ๊กเคยพูดคุยด้วยแล้ว ใช้ตรวจเงื่อนไขภารกิจประเภท talk", "key": "", "nullable": false}
+          ]
+        },
+        {
+          "name": "MissionRecord (MissionSystem)",
+          "description": "รายการภารกิจตามลำดับเนื้อเรื่อง 7 ภารกิจใน _init_missions() พร้อมสัญญาณแจ้งความคืบหน้า",
+          "pk": [],
+          "fields": [
+            {"name": "id / title / description", "type": "String", "width": "", "description": "รหัสและข้อความภารกิจ เช่น collect_sugar, talk_jin, find_leaf_maliwan, signal_ping, find_wing_scaling, evade_spider, deliver_message", "key": "ID", "nullable": false},
+            {"name": "type", "type": "String", "width": "", "description": "ประเภทเงื่อนไขการผ่านภารกิจ 6 รูปแบบ ได้แก่ collect, talk, fetch, signal, evade และ deliver", "key": "", "nullable": false},
+            {"name": "target", "type": "Dictionary", "width": "", "description": "พารามิเตอร์เป้าหมายของแต่ละภารกิจ เช่น {item: 'sugar', count: 3}, {npc: 'cricket'}, {duration: 30} หรือ {count: 3}", "key": "", "nullable": false},
+            {"name": "progress / completed", "type": "int / bool", "width": "", "description": "ตัวนับความคืบหน้า (เช่น จำนวนจุดแสงหรือวินาทีหลบแมงมุม) และสถานะจบภารกิจที่เลื่อน current_index อัตโนมัติ", "key": "", "nullable": false}
+          ]
+        },
+        {
+          "name": "DialogueScriptCatalog (DialogueSystem)",
+          "description": "พจนานุกรมบทสนทนาภาษาไทยของสัตว์ทั้ง 10 ชนิดและคิวแสดงข้อความบน HUD",
+          "pk": [],
+          "fields": [
+            {"name": "scripts", "type": "Dictionary<String, Array>", "width": "", "description": "บทพูด 2 ประโยคต่อสัตว์ 10 ชนิด ได้แก่ queen, builder, cricket, beetle, ladybug, firefly, moth, spider, wasp และ cockroach", "key": "CreatureKey", "nullable": false},
+            {"name": "dialogue_queue / current_dialogue", "type": "Array / Dictionary", "width": "", "description": "คิวข้อความ {speaker, text} ที่ดึงออกทีละบรรทัดผ่าน _show_next() และ advance()", "key": "", "nullable": false},
+            {"name": "is_showing", "type": "bool", "width": "", "description": "สถานะกล่องข้อความและคืนค่า GameManager.state เป็น PLAYING เมื่อจบคิวใน _end_dialogue()", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Procedural World & Actor Scene Tree",
+      "engine": "Godot 4.3 Node3D Procedural Meshes & Physics",
+      "source": "scenes/main.tscn · scripts/world/house_generator.gd · scripts/world/garden_generator.gd · scripts/ai/creature_spawner.gd · scripts/ai/ai_base.gd",
+      "note": "โครงสร้างฉากบ้านไทย 80x80 หน่วย, สวนหลังบ้าน 80x62 หน่วย และสัตว์ 20 ตัวที่สร้างขึ้นจาก Primitive Meshes (Box, Cylinder, Sphere, Torus) ตอนบูตฉาก",
+      "tables": [
+        {
+          "name": "HouseAndGardenRegistry (World)",
+          "description": "ทะเบียนวัตถุเก็บได้ สิ่งกีดขวาง จุดสัญญาณแสง และวัตถุขยับตามลมในบ้านและสวน",
+          "pk": [],
+          "fields": [
+            {"name": "pickups", "type": "Array<Dictionary>", "width": "", "description": "วัตถุเก็บได้เริ่มต้น 12 ชิ้น ({mesh, type, pos}): น้ำตาล 5, ขนมปัง 3, ใบไม้ 3 และเกล็ดปีกมาลี 1 ชิ้น พร้อมรองรับ spawn_dropped_item()", "key": "", "nullable": false},
+            {"name": "obstacles", "type": "Array<Dictionary>", "width": "", "description": "กรอบ AABB ({min_x, max_x, min_z, max_z}) ของผนังและเฟอร์นิเจอร์ เช่น เคาน์เตอร์, เตาแก๊ส, ตู้เย็น, โซฟา, โต๊ะกาแฟ, ตู้เสื้อผ้า และกระถางสมุนไพร ใช้เรนเดอร์ Minimap", "key": "", "nullable": false},
+            {"name": "signal_markers", "type": "Array<Dictionary>", "width": "", "description": "จุดสัญญาณแสงหิ่งห้อย 3 จุด ({pos, collected}) สำหรับภารกิจ signal_ping ที่พิกัด x = -30, 0, 30 บนแกน z = 15", "key": "", "nullable": false},
+            {"name": "sway_targets / fireflies", "type": "Array<Dictionary>", "width": "", "description": "รายการใบไม้และวงน้ำกระเพื่อมที่แกว่งด้วย sin/cos ใน garden_generator.gd และหิ่งห้อยสวน 3 ตัวที่บินวนพร้อม OmniLight3D", "key": "", "nullable": false}
+          ]
+        },
+        {
+          "name": "BaseCreatureActor (CreatureSpawner)",
+          "description": "โครงสร้างพฤติกรรม AI และริกตัวละครของสัตว์ 20 ตัวจาก 10 สายพันธุ์",
+          "pk": [],
+          "fields": [
+            {"name": "creature_type / groups", "type": "String", "width": "", "description": "ชนิดสัตว์ที่ผูกเข้า Godot group 'creature', ชื่อสายพันธุ์ และกลุ่ม 'friendly' หรือ 'hostile'", "key": "GroupTag", "nullable": false},
+            {"name": "state / state_time", "type": "String / float", "width": "", "description": "สถานะ Finite State Machine 5 แบบ ได้แก่ idle, wander, chase (เร็ว 1.5 เท่า), flee (เร็ว 1.8 เท่า) และ attack", "key": "", "nullable": false},
+            {"name": "speed / detection_range / attack_range", "type": "float", "width": "", "description": "พารามิเตอร์แยกตามสายพันธุ์ เช่น แมงมุม speed 3.0 / detection 12.0 / damage 8.0, ต่อหัวเสือ speed 4.5 / detection 14.0 / damage 12.0", "key": "", "nullable": false},
+            {"name": "flying / fly_height / body_root", "type": "bool / float / Node3D", "width": "", "description": "กำหนดการบินแบบคลื่นไซน์สำหรับมอธ หิ่งห้อย และต่อหัวเสือ พร้อมริก VisualRig ที่มีขา 6 หรือ 8 ข้าง, หนวด, ปีก และไฟ GlowLight", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Project Config & Three.js WebGL Prototype",
+      "engine": "Godot project.godot & Browser ES Modules (Three.js 0.160.0)",
+      "source": "tiny-world-godot/project.godot · tiny-world/index.html · tiny-world/js/*.js · tiny-world/STORY_BIBLE.md",
+      "note": "ค่าคอนฟิกเอนจิน Godot 4.3 และโครงสร้างต้นแบบบนเว็บ Three.js ที่สร้างมาก่อนพอร์ตเป็น Godot",
+      "tables": [
+        {
+          "name": "GodotProjectManifest (project.godot)",
+          "description": "ค่าตั้งต้นหลักของโปรเจกต์ Godot 4.3 Forward Plus",
+          "pk": [],
+          "fields": [
+            {"name": "config/name & run/main_scene", "type": "String", "width": "", "description": "ชื่อแอป 'ครัวใต้ถุน: Tiny World' และฉากเริ่มต้น res://scenes/main.tscn", "key": "", "nullable": false},
+            {"name": "renderer & display", "type": "Config", "width": "", "description": "ใช้ Forward Plus, ความละเอียด 1920x1080 (canvas_items / expand), แรงโน้มถ่วง 3D default_gravity = 18.0", "key": "", "nullable": false},
+            {"name": "autoload (4 singletons)", "type": "PathMap", "width": "", "description": "GameManager, MissionSystem, InputManager และ DialogueSystem โหลดอัตโนมัติทุกฉาก", "key": "", "nullable": false},
+            {"name": "input (10 actions)", "type": "InputMap", "width": "", "description": "ผูกปุ่ม move_forward/back/left/right (WASD + ลูกศร), run (Shift), jump (Space), interact (E), drop (Q), pause (Esc), switch_mission (Tab)", "key": "", "nullable": false}
+          ]
+        },
+        {
+          "name": "ThreeJsWebPrototype (tiny-world/js)",
+          "description": "ต้นแบบเกมบนเบราว์เซอร์ 9 โมดูล ES Modules ที่พัฒนาคู่กับ STORY_BIBLE.md",
+          "pk": [],
+          "fields": [
+            {"name": "main.js & controls.js", "type": "ES Module", "width": "", "description": "ตั้งค่า WebGLRenderer (PCFSoftShadowMap, ACESFilmicToneMapping), Pointer Lock, ลูป requestAnimationFrame และระบบ flash หน้าจอเมื่อรับดาเมจ", "key": "", "nullable": false},
+            {"name": "house.js & atmosphere.js", "type": "ES Module", "width": "", "description": "สร้างพื้นผิวไม้ ผนัง และพรมด้วย CanvasTexture 2D, อนุภาคฝุ่น 400 จุดแบบ AdditiveBlending, ลำแสงหน้าต่าง และวงคลื่นเสียง ripple", "key": "", "nullable": false},
+            {"name": "ant.js, creatures.js & mission.js", "type": "ES Module", "width": "", "description": "มด 6 ขาแบบ Tripod Gait พร้อม AABB slide collision, สัตว์ 7 คลาสย่อย และภารกิจเริ่มต้น 4 ด่าน (collect_sugar, collect_bread, talk_cricket, evade_spider)", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": [
+    ["ผู้เล่น (Keyboard / Mouse)", "กด WASD, Shift, Space, E, Q, Tab หรือหมุนเมาส์", "InputManager (Autoload)"],
+    ["InputManager (Autoload)", "ส่งเวกเตอร์เดินและสัญญาณ interact / drop", "AntPlayer (CharacterBody3D)"],
+    ["AntPlayer (CharacterBody3D)", "คำนวณฟิสิกส์ 6 ขา, ใช้ Stamina และตรวจโซนตามแกน Z", "GameManager (Autoload)"],
+    ["AntPlayer (CharacterBody3D)", "เก็บไอเท็ม (<2.0u), แตะจุดแสง (<2.5u) หรือคุย (<3.0u)", "World & BaseCreature"],
+    ["World & BaseCreature", "ส่งอีเวนต์เก็บไอเท็ม, สนทนา หรือระยะห่างแมงมุม", "MissionSystem & DialogueSystem"],
+    ["MissionSystem & DialogueSystem", "อัปเดตภารกิจถัดไปและคิวบทสนทนาภาษาไทย", "HUD (CanvasLayer + Minimap)"],
+    ["GameManager (Autoload)", "จ่ายค่า HP, Stamina, ชื่อโซน และรอบเวลา 200 วินาที", "HUD (CanvasLayer + Minimap)"]
+  ],
+  "architecture": [
+    ["project.godot & scenes/main.tscn", "บูต Forward Plus 1920x1080 และโหลด 4 Autoload", "Core Autoloads (Game / Input / Mission / Dialogue)"],
+    ["HouseGenerator & GardenGenerator", "สร้างบ้านไทย 80x80 และสวนหลังบ้าน 80x62 แบบ Procedural", "World Scene Tree (Pickups / Colliders / Markers)"],
+    ["CreatureSpawner (20 ตัว / 10 สายพันธุ์)", "สร้างริกแมลง Low-Poly และรัน AI FSM (ai_base.gd)", "World Scene Tree (Pickups / Colliders / Markers)"],
+    ["Core Autoloads (Game / Input / Mission / Dialogue)", "ป้อนอินพุต, สถานะเกม และตรวจเงื่อนไข 7 ภารกิจ", "AntPlayer & FollowCamera (3rd-Person Orbit)"],
+    ["AntPlayer & FollowCamera (3rd-Person Orbit)", "โต้ตอบไอเท็ม, สัตว์ในบ้าน และสัญญาณหิ่งห้อย", "World Scene Tree (Pickups / Colliders / Markers)"],
+    ["Core Autoloads (Game / Input / Mission / Dialogue)", "ส่งข้อมูลแถบพลัง, บทสนทนา และ SubViewport Minimap", "HUD Layer & Three.js Web Prototype"]
+  ],
+  "limits": [
+    "ภาพตัวละครทั้ง 14 แบบใน assets/concept_art/ เป็นภาพอ้างอิง 2D สำหรับกำหนดสรีระและสีเท่านั้น ตัวเกมใน Godot 4.3 ปัจจุบันใช้ริก 3D แบบ Procedural จาก Primitive Meshes",
+    "ระบบทั้งหมดทำงานแบบออฟไลน์ในหน่วยความจำเครื่อง ไม่มีฐานข้อมูล ไม่มีเซิร์ฟเวอร์ และไม่มีการบันทึกไฟล์เซฟลงดิสก์",
+    "ใน mission_system.gd ลงทะเบียนภารกิจไว้ 7 ด่านหลักใน _init_missions() (ส่วน push_bottle_cap อยู่ในคอมเมนต์ออกแบบและ deliver_message มีสถานะ delivered รอเชื่อมจุดส่งจดหมายที่หน้าต่าง)",
+    "house_generator.gd สร้าง BoxShape3D StaticBody3D สำหรับพื้นทั้ง 4 โซน และเก็บกรอบ AABB ของผนัง/เฟอร์นิเจอร์ไว้ในอาเรย์ obstacles สำหรับเรนเดอร์ Minimap ส่วนต้นแบบ Three.js ใช้ระบบตรวจชน AABB แบบแยกแกน X/Z โดยตรง"
+  ],
+  "requirements": {
+    "problem": "เกมผจญภัยขนาดจิ๋วส่วนใหญ่มักพึ่งพาไฟล์โมเดล 3D และแอนิเมชันขนาดใหญ่ตั้งแต่ต้น ทำให้สร้างต้นแบบโลกในสเกลมดและทดสอบระบบภารกิจหลายโซนได้ช้า อีกทั้งยังขาดฉากของใช้ในบ้านครอบครัวไทยที่ทำให้สัดส่วนขนาดของสัตว์ตัวเล็กอ่านออกทันที",
+    "objective": "พัฒนาต้นแบบเกมผจญภัย 3D มุมมองบุคคลที่สาม 'ครัวใต้ถุน: Tiny World' สองเวอร์ชัน ได้แก่ ต้นแบบบนเบราว์เซอร์ด้วย Three.js และฉบับเอนจินหลักบน Godot 4.3 (Forward Plus) ที่สร้างบ้านไทย 4 โซน (ครัว โถงกลาง ห้องนั่งเล่น และสวนหลังบ้าน), สัตว์ 20 ตัว 10 สายพันธุ์ และระบบภารกิจเนื้อเรื่อง 7 ด่านแบบ Procedural ทั้งหมด",
+    "users": [
+      "ผู้เล่นเกมอินดี้แนวสำรวจโลกและเล่าเรื่องในบรรยากาศบ้านไทย",
+      "นักพัฒนาเกมที่ศึกษาการสร้างต้นแบบ 3D Procedural World และ AI FSM จาก Three.js สู่ Godot 4.3"
+    ],
+    "functional": [
+      {
+        "id": "REQ-01",
+        "module": "Dual-Engine Architecture (Three.js Prototype to Godot 4.3)",
+        "detail": "เริ่มต้นพิสูจน์แนวคิดบนเบราว์เซอร์ด้วย Three.js 0.160.0 (9 โมดูล ES Modules) พร้อม CanvasTexture 2D, อนุภาคฝุ่น 400 จุด และ Pointer Lock จากนั้นพอร์ตระบบทั้งหมดเข้าสู่ Godot 4.3 (Forward Plus) โดยแยก Autoload Singleton 4 ตัว (GameManager, MissionSystem, InputManager, DialogueSystem)",
+        "acceptance": "เปิดเล่นผ่าน ./play.sh บน Godot 4.3 ที่ความละเอียด 1920x1080 และเปิดต้นแบบเว็บผ่าน tiny-world/index.html ได้โดยไม่ต้องคอมไพล์แพ็กเกจภายนอก"
+      },
+      {
+        "id": "REQ-02",
+        "module": "Procedural Thai Household & Back-Garden Generator",
+        "detail": "สร้างแผนที่บ้านต่อเนื่อง 80x80 หน่วย (ครัว, โถงกลาง, ห้องนั่งเล่น) ผนังสูง 14 หน่วยพร้อมช่องประตูหลังบ้านกว้าง 10 หน่วยเชื่อมสู่สวน 80x62 หน่วยใน garden_generator.gd บรรจุของใช้ไทยจริง เช่น เตาแก๊สพร้อมหม้อต้มยำ, ขวดน้ำปลา, ครกหิน, กระถางมะกรูด/โหระพา/แมงลัก, ตู้เครื่องเทศพริกแห้ง, โน้ตสีเหลืองนัดกำจัดแมลง, พรมผ้าทออีสาน, โรงแรมแมลง และหิ่งห้อยสวน",
+        "acceptance": "บูตฉาก main.tscn แล้ววัตถุในบ้านและสวน พื้น StaticBody3D, วัตถุเก็บได้ 12 ชิ้น และจุดสัญญาณแสง 3 จุดถูกสร้างครบโดยไม่ใช้ไฟล์โมเดล .glb ภายนอก"
+      },
+      {
+        "id": "REQ-03",
+        "module": "AntPlayer Physics, Stamina & Procedural 6-Leg Animation",
+        "detail": "ควบคุมมด ติ๊ก ผ่าน CharacterBody3D ด้วยความเร็วเดิน 4.5, วิ่ง 9.0 (ใช้ Stamina 20/วินาที, ฟื้น 15/วินาที), กระโดดความเร็วต้น 7.0 ภายใต้แรงโน้มถ่วง 18.0 พร้อมขยับขา 6 ข้างสลับเฟส (phase + i*0.5 และคู่ซ้ายขวาต่างเฟส PI), หนวดแกว่ง และลำตัวเด้งตามจังหวะเดิน",
+        "acceptance": "เดิน วิ่ง กระโดด เก็บไอเท็มสูงสุด 4 ชนิด วางไอเท็มกลับลงพื้น (ปุ่ม Q) และติดไอเท็มไว้เหนือลำตัวได้ พร้อมระยะอมตะ 1.0 วินาทีเมื่อรับดาเมจ"
+      },
+      {
+        "id": "REQ-04",
+        "module": "10-Species Insect AI FSM & Procedural Creature Rigging",
+        "detail": "CreatureSpawner สร้างสัตว์ 20 ตัวจาก 10 สายพันธุ์ (ราชินีจันทร์, ไม้, จิ้น, สม, มาลิวรรณ, ปิ๊ง, มาลี, แม่มดมุม, นายพลเอ็ด, ราชาแมงสาบ) ด้วยชิ้นส่วน Ellipsoid, Cylinder และ Wing พร้อม BaseCreature FSM 5 สถานะ (idle, wander, chase, flee, attack) และการบินแบบคลื่นไซน์",
+        "acceptance": "แมงมุม (ระยะตรวจจับ 12u) และต่อหัวเสือ (ระยะตรวจจับ 14u) ไล่ล่าและโจมตีตาม cooldown, แมลงสาบวิ่งหนีที่ความเร็ว 1.8 เท่า และสัตว์มิตรพูดคุยได้เมื่อผู้เล่นกด E ในระยะ 3.0 หน่วย"
+      },
+      {
+        "id": "REQ-05",
+        "module": "7-Mission State Machine, Thai Dialogue & Live Minimap HUD",
+        "detail": "จัดการภารกิจ 7 ด่าน (collect_sugar, talk_jin, find_leaf_maliwan, signal_ping, find_wing_scaling, evade_spider, deliver_message) ร่วมกับคิวบทสนทนาภาษาไทย 10 ตัวละครใน DialogueSystem และ HUD ที่แสดงแถบ HP/Stamina, FPS, ชื่อโซน, เวลา, ข้อความพูด และแผนที่ย่อ SubViewport",
+        "acceptance": "เก็บน้ำตาล คุยกับจิ้น แตะจุดแสง หรือหลบแมงมุมห่างเกิน 15 หน่วยแล้วแถบความคืบหน้าและภารกิจถัดไปอัปเดตอัตโนมัติ รวมถึงกด Tab ข้ามภารกิจได้"
+      }
+    ],
+    "nonFunctional": [
+      "เอนจิน Godot 4.3 ใช้ Forward Plus renderer พร้อมตัววัด FPS ใน HUD ที่คำนวณเฉลี่ยทุก 500 มิลลิวินาที และเปิด shadow_enabled บน DirectionalLight3D",
+      "ต้นแบบ Three.js จำกัด pixelRatio ไม่เกิน 1.5, ปิด antialias เพื่อรักษาเฟรมเรต และใช้ delta clamping (<= 0.05 วินาที) ป้องกันการทะลุวัตถุเมื่อสลับแท็บ",
+      "ฉากและตัวละครทั้งหมดสร้างด้วยโค้ด Procedural จึงมีขนาดซอร์สเล็ก แก้ไขพิกัดและสีได้ทันทีโดยไม่ต้องผ่านขั้นตอน Export โมเดลซ้ำ"
+    ],
+    "securityAndConstraints": [
+      "ฉบับ Godot 4.3 ทำงานออฟไลน์ 100% ผ่านไบนารี Godot.app ในเครื่อง ไม่มีการเรียกเครือข่ายหรือเก็บข้อมูลผู้ใช้",
+      "ฉบับ Three.js โหลดไลบรารี three@0.160.0 ผ่าน importmap จาก jsDelivr CDN เท่านั้น ไม่มี backend หรือการส่งข้อมูลออกนอกเบราว์เซอร์",
+      "แยกไฟล์งานออกแบบ 2D (STORY_BIBLE.md, ART_DIRECTION.md และ concept_art 14 ภาพ) ออกจากโค้ดรันไทม์อย่างชัดเจนเพื่อไม่ให้สับสนระหว่างอาร์ตอ้างอิงกับโมเดลในเกม"
+    ]
+  },
+  "functionArchitecture": [
+    {
+      "name": "AntPlayer Controller & Interaction (scripts/player/ant_player.gd)",
+      "layer": "Player Physics & Animation",
+      "trigger": "_physics_process(delta) ทุกเฟรมฟิสิกส์ และสัญญาณ InputManager.interacted / dropped",
+      "pipeline": "1. อ่านเวกเตอร์เดินและสถานะวิ่งจาก InputManager 2. คำนวณแรงโน้มถ่วง, Stamina และเรียก move_and_slide() 3. ขยับขา 6 ข้างกับหนวดตาม walk_phase 4. เมื่อกด E ตรวจระยะตามลำดับ: ไอเท็ม (<2.0u), สัตว์มิตร (<3.0u), จุดสัญญาณแสง (<2.5u)",
+      "apis": "Godot CharacterBody3D, InputManager, GameManager, MissionSystem, DialogueSystem",
+      "storage": "ตัวแปรสถานะในโหนด AntPlayer และช่องเก็บของ 4 ช่องใน GameManager",
+      "resilience": "ใช้ invulnerable_timer 1.0 วินาทีป้องกันดาเมจซ้ำซ้อน และตรวจ is_instance_valid() ก่อนเรียกโต้ตอบกับโหนดสัตว์"
+    },
+    {
+      "name": "Procedural Thai House & Back-Garden Builder (house_generator.gd, garden_generator.gd)",
+      "layer": "Procedural World Generation",
+      "trigger": "เมธอด _ready() ของโหนด World เมื่อโหลด scenes/main.tscn",
+      "pipeline": "1. สร้างพื้น 3 โซนพร้อม FloorCollision StaticBody3D 2. วางผนังสูง 14 หน่วยพร้อมช่องประตูหลังบ้านกว้าง 10 หน่วย 3. สร้างเฟอร์นิเจอร์และของใช้ไทย (เตาแก๊ส, หม้อต้มยำ, ขวดน้ำปลา, ครกหิน, กระถางสมุนไพร, โซฟาผ้าทอ) 4. แนบโหนด Garden (ทางหิน, แปลงไม้แกว่งตามลม, แอ่งน้ำ, โรงแรมแมลง, หิ่งห้อย) 5. วาง pickups 12 ชิ้นและ signal_markers 3 จุด",
+      "apis": "Godot MeshInstance3D (BoxMesh, CylinderMesh, SphereMesh, TorusMesh), OmniLight3D, StaticBody3D",
+      "storage": "อาเรย์ pickups, obstacles, signal_markers, sway_targets และ fireflies ใน Scene Tree",
+      "resilience": "แยก Garden เป็นสคริปต์ย่อยเพื่อให้สร้างและอัปเดตแอนิเมชันลมและหิ่งห้อยได้อิสระโดยไม่รบกวนลอจิกในบ้าน"
+    },
+    {
+      "name": "Multi-Species Insect AI & Spawner (ai_base.gd, creature_spawner.gd)",
+      "layer": "AI Behavior & Procedural Rig",
+      "trigger": "call_deferred('_spawn_all') ตอนเริ่มฉาก และ _physics_process(delta) ของสัตว์แต่ละตัว",
+      "pipeline": "1. สร้าง CharacterBody3D พร้อม VisualRig เฉพาะสายพันธุ์ (สี, ขนาด, ขา 6/8 ข้าง, ปีก, เขากว่าง, ไฟหิ่งห้อย) 2. วัดระยะห่างผู้เล่นใน _decide_state() เพื่อสลับสถานะ idle/wander/chase/flee/attack 3. จำกัดพิกัดให้อยู่ในบ้านและสวน (x: -38..38, z: -38..100) 4. ขยับขา หนวด และปีกใน _animate_body()",
+      "apis": "Godot CharacterBody3D, SceneTree Groups, Tween (fade-out เมื่อ hp <= 0)",
+      "storage": "พจนานุกรมสไตล์ใน _style_for() และตัวแปรสถานะ AI รายตัว",
+      "resilience": "หากยังหาโหนดกลุ่ม player ไม่เจอ สัตว์จะกลับเข้าโหมด wander/idle โดยไม่เกิด null reference error"
+    },
+    {
+      "name": "Core Autoloads, Mission FSM & Minimap HUD (game_manager.gd, mission_system.gd, hud.gd)",
+      "layer": "Game State & UI Overlay",
+      "trigger": "ลูป _process(delta) และอีเวนต์จาก AntPlayer / InputManager",
+      "pipeline": "1. GameManager เดินนาฬิการอบวัน 200 วินาทีและตรวจการเปลี่ยนโซนห้อง 2. MissionSystem ตรวจเงื่อนไข 7 ภารกิจรวมถึงตัวจับเวลาหลบแมงมุม (ระยะ >15u) และส่งสัญญาณเลื่อนด่านอัตโนมัติ 3. HUD อัปเดตแถบ HP/Stamina, ข้อความบทสนทนา, FPS และวาดจุดผู้เล่น/สิ่งกีดขวาง/สัตว์ลง SubViewport Minimap",
+      "apis": "Godot Signals, CanvasLayer, SubViewport, ProgressBar, Time.get_ticks_msec()",
+      "storage": "Autoload Singletons ในหน่วยความจำ (PROCESS_MODE_ALWAYS)",
+      "resilience": "ตั้ง PROCESS_MODE_ALWAYS ให้ Autoload เพื่อให้ควบคุมการ Pause และสลับบทสนทนาได้แม้ฉากหลักหยุดชั่วคราว"
+    }
+  ],
+  "codeDesign": {
+    "summary": "สถาปัตยกรรมเกมเน้นการแยกความรับผิดชอบด้วย Godot 4.3 Autoload Singletons 4 ตัว (GameManager, InputManager, MissionSystem, DialogueSystem) คู่กับตัวสร้างฉากและสัตว์แบบ Procedural ที่พอร์ตต่อยอดมาจากต้นแบบ Three.js ทำให้สามารถขยายโซนจากบ้าน 3 ห้องไปสู่สวนหลังบ้านและเพิ่มสายพันธุ์สัตว์ได้จากพจนานุกรมคอนฟิกโดยไม่ติดคอขวดไฟล์โมเดล 3D",
+    "stack": [
+      "Godot 4.3 (Forward Plus)",
+      "GDScript",
+      "Three.js 0.160.0 (WebGL)",
+      "ES Modules",
+      "Procedural 3D Meshes",
+      "Canvas 2D Procedural Textures",
+      "Finite State Machine AI"
+    ],
+    "sections": [
+      {
+        "title": "1. GDScript 4.3 AntPlayer Movement, 6-Leg Gait & Mission Interaction",
+        "language": "gdscript",
+        "explanation": "AntPlayer แยกการอ่านปุ่มไว้ที่ InputManager และสถานะพลังไว้ที่ GameManager จากนั้นคำนวณการเคลื่อนที่ 3D, การขยับขา 6 ข้างสลับเฟส และลำดับความสำคัญของการกดปุ่ม E (เก็บของ, คุยกับสัตว์มิตร, และเก็บสัญญาณหิ่งห้อยตามลำดับ) เพื่อส่งต่อไปยัง MissionSystem และ DialogueSystem",
+        "steps": [
+          "อ่านเวกเตอร์เดินจาก InputManager, สลับความเร็ว walk_speed (4.5) หรือ run_speed (9.0) ตาม Stamina และเรียก move_and_slide()",
+          "ขับแอนิเมชันขา 6 ข้างด้วยคลื่น sin(phase + i * 0.5) โดยฝั่งซ้ายและขวาต่างเฟสกัน PI เพื่อจำลองจังหวะก้าวของมด",
+          "เมื่อได้รับสัญญาณ interacted ตรวจระยะ Pickup (< 2.0), สัตว์มิตร (< 3.0) และ Signal Marker (< 2.5) ตามลำดับแล้วแจ้ง MissionSystem"
+        ],
+        "code": "# scripts/player/ant_player.gd (verified movement & interaction pattern)\nfunc _physics_process(delta: float) -> void:\n\tif not is_on_floor():\n\t\tvelocity.y -= get_gravity().y * delta\n\tvar move_vec := InputManager.get_movement_vector()\n\tvar direction := Vector3(move_vec.x, 0.0, move_vec.y)\n\tvar target_speed := walk_speed\n\tif InputManager.is_running and GameManager.player_stamina > 0.0:\n\t\ttarget_speed = run_speed\n\t\tGameManager.use_stamina(20.0 * delta)\n\telse:\n\t\tGameManager.restore_stamina(15.0 * delta)\n\tif direction.length() > 0.0:\n\t\tfacing_yaw = atan2(direction.x, direction.z)\n\t\tdirection = direction.normalized()\n\t\tvelocity.x = direction.x * target_speed\n\t\tvelocity.z = direction.z * target_speed\n\t\twalk_phase += delta * (target_speed * 1.5)\n\telse:\n\t\tvelocity.x = move_toward(velocity.x, 0.0, walk_speed * 10.0 * delta)\n\t\tvelocity.z = move_toward(velocity.z, 0.0, walk_speed * 10.0 * delta)\n\t\twalk_phase *= 0.9\n\tif InputManager.consume_jump() and is_on_floor():\n\t\tvelocity.y = jump_velocity\n\tmove_and_slide()\n\t_animate_legs(walk_phase)\n\tGameManager.set_room(GameManager.get_room_name(global_position))\n\nfunc _on_interact() -> void:\n\tvar world := get_tree().get_root().find_child(\"World\", true, false)\n\tif world == null: return\n\tfor p in world.pickups:\n\t\tif p.mesh and global_position.distance_to(p.mesh.global_position) < 2.0:\n\t\t\t_pickup(p); return\n\tfor creature in get_tree().get_nodes_in_group(\"creature\"):\n\t\tif is_instance_valid(creature) and creature.alive and creature.friendly:\n\t\t\tif global_position.distance_to(creature.global_position) < 3.0:\n\t\t\t\tGameManager.meet_creature(creature.creature_type)\n\t\t\t\tMissionSystem.on_talk_to(creature.creature_type)\n\t\t\t\tDialogueSystem.start_dialogue(creature.creature_type)\n\t\t\t\treturn",
+        "why": "การแยก InputManager, GameManager และ MissionSystem ออกจากตัวละครช่วยให้เปลี่ยนปุ่มควบคุมหรือเพิ่มภารกิจใหม่ได้โดยไม่ต้องรื้อฟิสิกส์การเดินของ AntPlayer"
+      },
+      {
+        "title": "2. Data-Driven Creature FSM & Procedural Thai World Composition",
+        "language": "gdscript",
+        "explanation": "BaseCreature ใช้สคริปต์เดียวควบคุมสัตว์ทั้ง 10 สายพันธุ์โดยปรับพฤติกรรมจากค่าส่งออก (friendly, hostile, flying, detection_range) ขณะที่ HouseGenerator ประกอบบ้านไทย 3 โซนพร้อมช่องประตูเปิดเชื่อมไปยัง GardenGenerator และบันทึก AABB ไว้ให้ HUD Minimap ใช้งานร่วมกัน",
+        "steps": [
+          "จัดกลุ่มสัตว์เข้า SceneTree groups (creature, ชื่อสายพันธุ์, friendly/hostile) เพื่อให้ MissionSystem ค้นหา spider และ HUD แยกสีจุดบน Minimap ได้ทันที",
+          "ตัดสินใจสถานะใน _decide_state(): ศัตรูเข้าโหมด chase/attack ตาม detection_range และ attack_range, สัตว์ขี้กลัว (cockroach) หนีด้วยความเร็ว 1.8 เท่า, ส่วนสัตว์ทั่วไปสลับ wander/idle",
+          "จำกัดขอบเขตการเดินในพื้นที่บ้านและสวน (x: -38..38, z: -38..100) และขับความสูงแบบคลื่นไซน์เมื่อ flying เป็น true"
+        ],
+        "code": "# scripts/ai/ai_base.gd (verified multi-species FSM pattern)\nfunc _decide_state(_delta: float) -> void:\n\tvar player := get_tree().get_first_node_in_group(\"player\")\n\tif player == null: return\n\tvar dist := global_position.distance_to(player.global_position)\n\tif hostile and dist < detection_range:\n\t\tstate = \"attack\" if dist < attack_range else \"chase\"\n\telif not friendly and not hostile and dist < detection_range * 0.5:\n\t\tstate = \"flee\"\n\telif wander_timer <= 0.0:\n\t\twander_angle += randf_range(-1.0, 1.0) * PI * 0.5\n\t\twander_timer = randf_range(2.0, 4.0)\n\t\tstate = \"idle\" if randf() < 0.3 else \"wander\"\n\nfunc _apply_movement(delta: float) -> void:\n\tif current_speed > 0.01:\n\t\tglobal_position += Vector3(sin(facing_yaw), 0.0, cos(facing_yaw)) * current_speed * delta\n\tglobal_position.x = clamp(global_position.x, -38.0, 38.0)\n\tglobal_position.z = clamp(global_position.z, -38.0, 100.0)\n\tif flying:\n\t\tfly_phase += delta * 4.0\n\t\tglobal_position.y = fly_height + sin(fly_phase) * 0.2\n\telse:\n\t\tglobal_position.y = 0.0",
+        "why": "การใช้ BaseCreature คลาสเดียวคู่กับพจนานุกรมสไตล์ใน CreatureSpawner ทำให้เพิ่มหรือปรับสมดุลสัตว์ 20 ตัวข้าม 4 โซนได้จากจุดเดียวโดยไม่ต้องสร้างไฟล์สคริปต์แยกทีละสายพันธุ์"
+      }
+    ]
+  }
+}

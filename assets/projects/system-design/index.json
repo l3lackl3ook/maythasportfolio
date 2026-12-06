@@ -193,5 +193,15 @@
     "id": "case-claude-lofi",
     "title": "Claude Code UI Mod · 420 lofi",
     "file": "data/case-claude-lofi.json"
+  },
+  {
+    "id": "case-tiny-world",
+    "title": "ครัวใต้ถุน: Tiny World · Godot 4.3 & Three.js 3D Adventure",
+    "file": "data/case-tiny-world.json"
+  },
+  {
+    "id": "case-meshy-3d",
+    "title": "Meshy AI · 3D Avatar Generation, Auto-Rigging & Skeletal Animation Pipeline",
+    "file": "data/case-meshy-3d.json"
   }
 ]

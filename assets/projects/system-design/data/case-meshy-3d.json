@@ -1,0 +1,249 @@
+{
+  "id": "case-meshy-3d",
+  "title": "Meshy AI · 3D Avatar Generation, Auto-Rigging & Skeletal Animation Pipeline",
+  "sources": [
+    "meshy-book/run.py",
+    "meshy-book/v2/run.py",
+    "meshy-book/mi_task.json",
+    "meshy-book/v2/mi_task.json",
+    "meshy-book/v2/hoodie_task.json",
+    "meshy-book/v2/rig_task.json",
+    "meshy-book/v2/out/",
+    "Maythas-Portfolio/hall.js",
+    "Maythas-Portfolio/index.html",
+    "Maythas-Portfolio-Prod/assets/3d/maythas-rigged.glb",
+    "Maythas-Portfolio-Prod/assets/3d/maythas-3d-preview.png"
+  ],
+  "stores": [
+    {
+      "name": "Meshy OpenAPI Task Manifests (Local JSON)",
+      "engine": "Local JSON Snapshots · Python stdlib urllib",
+      "source": "meshy-book/v2/run.py · meshy-book/v2/mi_task.json · meshy-book/v2/hoodie_task.json · meshy-book/v2/rig_task.json",
+      "note": "ไฟล์บันทึกผลลัพธ์งานจาก Meshy OpenAPI เพื่อเก็บ Task ID, เวลาประมวลผล, เครดิตที่ใช้ และโครงสร้าง URL สำหรับดาวน์โหลดลงเครื่องก่อนหมดอายุ 72 ชั่วโมง",
+      "tables": [
+        {
+          "name": "MultiImageTo3DTask (mi_task.json)",
+          "description": "สคีมาผลลัพธ์จาก Stage 1 (POST/GET /v1/multi-image-to-3d) ที่แปลงภาพ Turnaround 3 มุม (front, side, back) เป็นโมเดล 3D พร้อม PBR Textures",
+          "pk": [],
+          "fields": [
+            {"name": "id / type", "type": "string", "width": "", "description": "รหัสงาน UUIDv7 และประเภท 'multi-image-to-3d' ที่ใช้ส่งต่อเป็น input_task_id ให้ขั้น Auto-Rigging", "key": "TaskID", "nullable": false},
+            {"name": "status / progress", "type": "enum / int", "width": "", "description": "สถานะงาน (PENDING, IN_PROGRESS, SUCCEEDED, FAILED, CANCELED, EXPIRED) และเปอร์เซ็นต์ 0 ถึง 100", "key": "", "nullable": false},
+            {"name": "created_at / started_at / finished_at", "type": "int64 (epoch ms)", "width": "", "description": "เวลาจริงของการรัน: ชุด Hoodie v1 ใช้ 201.5 วินาที และชุด Avatar v2 ใช้ 226.1 วินาที", "key": "", "nullable": false},
+            {"name": "expires_at", "type": "int64 (epoch ms)", "width": "", "description": "เวลาหมดอายุของ Signed URL หลังจบงาน 259,200 วินาที (72 ชั่วโมง) จึงต้องดาวน์โหลดเก็บลงเครื่องทันที", "key": "", "nullable": false},
+            {"name": "model_urls", "type": "object", "width": "", "description": "ลิงก์ดาวน์โหลด 6 รูปแบบ ได้แก่ glb, fbx, usdz, obj, mtl และ stl พร้อม model_url หลักและ thumbnail_url", "key": "", "nullable": false},
+            {"name": "texture_urls[]", "type": "Array<PBRMap>", "width": "", "description": "แผนที่พื้นผิว PBR 4 ช่องต่อวัสดุ ได้แก่ base_color, metallic, roughness และ normal", "key": "", "nullable": false},
+            {"name": "consumed_credits / task_error", "type": "int / object | null", "width": "", "description": "เครดิตที่ใช้จริง 30 เครดิตต่องาน และรายละเอียดข้อผิดพลาดหากงานไม่สำเร็จ", "key": "", "nullable": true}
+          ]
+        },
+        {
+          "name": "AutoRiggingTask (rig_task.json)",
+          "description": "สคีมาผลลัพธ์จาก Stage 2 (POST/GET /v1/rigging) ที่ผูกโครงกระดูก 24 ข้อต่อและสร้างคลิปเดิน/วิ่งพื้นฐาน",
+          "pk": [],
+          "fields": [
+            {"name": "id / type", "type": "string", "width": "", "description": "รหัสงาน Rigging (type: 'rig') สำหรับส่งต่อให้ /v1/animations เมื่อต้องการเพิ่ม action_id อื่น", "key": "RigTaskID", "nullable": false},
+            {"name": "started_at / finished_at / consumed_credits", "type": "int64 / int", "width": "", "description": "ประมวลผลเสร็จใน 13.6 วินาที ใช้เครดิต 5 เครดิต (รวมกับ Stage 1 เป็น 35 เครดิตต่อตัวละคร)", "key": "", "nullable": false},
+            {"name": "result.rigged_character_glb_url / fbx_url", "type": "string (signed URL)", "width": "", "description": "ไฟล์ตัวละครที่ผูกโครงกระดูก 24 ข้อต่อพร้อมน้ำหนักผิว (skin weights) ในฟอร์แมต GLB และ FBX", "key": "", "nullable": false},
+            {"name": "result.basic_animations", "type": "object", "width": "", "description": "ไฟล์แอนิเมชัน 6 รายการ: walking_glb_url, walking_fbx_url, walking_armature_glb_url, running_glb_url, running_fbx_url และ running_armature_glb_url", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Local GLB Binary & PBR Asset Cache",
+      "engine": "glTF 2.0 Binary (.glb) & PNG Turnarounds",
+      "source": "meshy-book/v2/front.png, side.png, back.png · meshy-book/v2/out/*.glb · assets/3d/maythas-rigged.glb",
+      "note": "คลังไฟล์ GLB ที่ดาวน์โหลดเก็บไว้ในเครื่องและคัดลอกตัวละครหลักเข้าสู่ assets/3d/ เพื่อให้บริการแบบ Static โดยไม่พึ่ง Signed URL ที่หมดอายุ",
+      "tables": [
+        {
+          "name": "GLBArtifactInventory (v2/out)",
+          "description": "ข้อมูลขนาดไฟล์ จำนวนจุดยอด สามเหลี่ยม ข้อต่อ และคลิปแอนิเมชันที่ตรวจจากเฮดเดอร์ glTF 2.0 จริง",
+          "pk": [],
+          "fields": [
+            {"name": "hoodie_unrigged__model_url.glb", "type": "glTF 2.0 (5.3 MB)", "width": "", "description": "โมเดลรุ่น v1 ยังไม่ผูกกระดูก: 35,027 จุดยอด, 55,249 สามเหลี่ยม, 1 วัสดุ PBR, 3 ภาพเท็กซ์เจอร์ในตัว", "key": "", "nullable": false},
+            {"name": "unrigged__model_url.glb", "type": "glTF 2.0 (6.1 MB)", "width": "", "description": "โมเดลรุ่น v2 ท่า A-Pose ยังไม่ผูกกระดูก: 35,372 จุดยอด, 56,276 สามเหลี่ยม, แอตทริบิวต์ POSITION/NORMAL/TEXCOORD_0", "key": "", "nullable": false},
+            {"name": "rigged__result_rigged_character_glb_url.glb", "type": "glTF 2.0 (7.4 MB)", "width": "", "description": "ตัวละครหลักที่นำไปใช้จริงใน assets/3d/maythas-rigged.glb: 35,414 จุดยอด, 56,276 สามเหลี่ยม, โครงกระดูก 24 ข้อต่อ, คลิป Armature|clip0|baselayer (72 แชนเนล)", "key": "ProdAsset", "nullable": false},
+            {"name": "rigged__result_basic_animations_walking_glb_url.glb", "type": "glTF 2.0 (7.4 MB)", "width": "", "description": "ตัวละครพร้อมคลิปเดิน Armature|walking_man|baselayer (66 แชนเนล, 32 คีย์เฟรม, ความยาวลูป 1.07 วินาที) และไฟล์เฉพาะกระดูก walking_armature (88 KB)", "key": "", "nullable": false},
+            {"name": "rigged__result_basic_animations_running_glb_url.glb", "type": "glTF 2.0 (7.4 MB)", "width": "", "description": "ตัวละครพร้อมคลิปวิ่ง Armature|running|baselayer (66 แชนเนล, 20 คีย์เฟรม, ความยาวลูป 0.67 วินาที) และไฟล์เฉพาะกระดูก running_armature (77 KB)", "key": "", "nullable": false}
+          ]
+        },
+        {
+          "name": "HumanoidSkeletonAndPBR (glTF 2.0)",
+          "description": "โครงสร้างข้อต่อ 24 ชิ้นและแผนที่วัสดุ PBR ที่ฝังอยู่ในไฟล์ GLB หลังผ่าน Stage 2",
+          "pk": [],
+          "fields": [
+            {"name": "Material_0 (pbrMetallicRoughness)", "type": "glTF Material", "width": "", "description": "ตั้งค่า doubleSided: true พร้อมแผนที่ภาพ 3 ช่องฝังในไบนารี: normalTexture (index 0), baseColorTexture (index 1) และ metallicRoughnessTexture (index 2)", "key": "", "nullable": false},
+            {"name": "Vertex Attributes", "type": "BufferAccessor[]", "width": "", "description": "เพิ่ม TANGENT, JOINTS_0 และ WEIGHTS_0 เข้ามาคู่กับ POSITION, NORMAL, TEXCOORD_0 สำหรับ GPU skinning", "key": "", "nullable": false},
+            {"name": "Humanoid Joints (24 bones)", "type": "Node[]", "width": "", "description": "Hips, Spine, Spine01, Spine02, neck, Head, head_end, headfront, Left/RightShoulder, Arm, ForeArm, Hand, UpLeg, Leg, Foot และ ToeBase", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Three.js WebGL Runtime State",
+      "engine": "Three.js WebGLRenderer & GLTFLoader (Browser Memory)",
+      "source": "Maythas-Portfolio/hall.js · Maythas-Portfolio/index.html · assets/3d/maythas-rigged.glb",
+      "note": "สถานะในหน่วยความจำฝั่งเบราว์เซอร์สำหรับแคชโมเดล จัดสัดส่วนความสูง และควบคุมการเคลื่อนไหวโครงกระดูกพร้อมภาพสำรอง",
+      "tables": [
+        {
+          "name": "ThreeJsAvatarState",
+          "description": "อ็อบเจ็กต์ควบคุมการโหลดและแอนิเมชันโมเดล maythas-rigged.glb ในหน้าเว็บพอร์ตโฟลิโอ",
+          "pk": [],
+          "fields": [
+            {"name": "cachedGLTF", "type": "GLTF | null", "width": "", "description": "แคชผลลัพธ์จาก GLTFLoader เพื่อไม่ต้องดาวน์โหลดไฟล์ 7.4 MB ซ้ำเมื่อผู้ใช้สลับโหมด 3D กับภาพถ่ายจริง", "key": "", "nullable": true},
+            {"name": "bones / rest", "type": "Record<string, Bone | Quaternion>", "width": "", "description": "ตารางอ้างอิงกระดูก 24 ชิ้นและค่า Quaternion ท่าพักตั้งต้นสำหรับบิดข้อต่อขา แขน และลำตัวแบบ Procedural ใน hall.js", "key": "", "nullable": false},
+            {"name": "AnimationMixer / actions", "type": "THREE.AnimationMixer", "width": "", "description": "ตัวเล่นคลิปแอนิเมชัน glTF (เช่น walking_man และ running) ที่อัปเดตตาม delta time ในลูป requestAnimationFrame", "key": "", "nullable": true},
+            {"name": "Box3 Normalization & Fallback", "type": "THREE.Box3 / URL", "width": "", "description": "ปรับขนาดโมเดลให้สูงคงที่ (1.75 หน่วยในโถง 3D หรือ 1.88 หน่วยในกรอบ Portrait) จัดฐานติดพื้น และสลับเป็น assets/3d/maythas-3d-preview.png หากโหลดไม่สำเร็จ", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": [
+    ["Turnaround 3 มุม (front, side, back.png)", "เข้ารหัส Base64 Data URI ผ่าน meshy-book/v2/run.py", "POST /v1/multi-image-to-3d"],
+    ["POST /v1/multi-image-to-3d", "Poll ทุก 15 วินาทีจน SUCCEEDED (30 เครดิต, ~3.8 นาที)", "mi_task.json & Unrigged PBR GLB"],
+    ["mi_task.json & Unrigged PBR GLB", "ส่ง input_task_id และ height_meters=1.75 (rig หรือ resume)", "POST /v1/rigging"],
+    ["POST /v1/rigging", "ผูกกระดูก 24 ข้อต่อและสร้างคลิปเดิน/วิ่ง (5 เครดิต, ~13.6 วินาที)", "rig_task.json & Rigged/Anim GLBs"],
+    ["rig_task.json & Rigged/Anim GLBs", "สั่ง /v1/animations เพิ่มเติมและดาวน์โหลดเก็บก่อนหมดอายุ 72 ชม.", "Local GLB Cache (v2/out & assets/3d)"],
+    ["Local GLB Cache (v2/out & assets/3d)", "โหลดด้วย GLTFLoader, ปรับขนาด Box3 และเล่นแอนิเมชันโครงกระดูก", "Three.js WebGL Avatar Viewer"]
+  ],
+  "architecture": [
+    ["Turnaround PNG Inputs (front, side, back)", "Base64 Data URI (Quad 30k, A-Pose, PBR)", "Python CLI Orchestrator (meshy-book/v2/run.py)"],
+    ["Python CLI Orchestrator (meshy-book/v2/run.py)", "Stage 1: POST/GET /v1/multi-image-to-3d (15s poll)", "Meshy OpenAPI (api.meshy.ai/openapi)"],
+    ["Python CLI Orchestrator (meshy-book/v2/run.py)", "Stage 2-3: /v1/rigging (1.75m) & /v1/animations", "Meshy OpenAPI (api.meshy.ai/openapi)"],
+    ["Meshy OpenAPI (api.meshy.ai/openapi)", "JSON Manifests + Signed URLs (TTL 72h)", "Local Manifest & GLB Mirror (v2/out & assets/3d)"],
+    ["Local Manifest & GLB Mirror (v2/out & assets/3d)", "Static GLB Fetch (maythas-rigged.glb 7.4 MB)", "Three.js Runtime (GLTFLoader & AnimationMixer)"],
+    ["Three.js Runtime (GLTFLoader & AnimationMixer)", "ACES Filmic Tone Mapping + Static PNG Fallback", "Portfolio WebGL Canvas & 3D Hall"]
+  ],
+  "limits": [
+    "Signed URL ในไฟล์ mi_task.json และ rig_task.json ของ Meshy OpenAPI มีอายุ 72 ชั่วโมง (259,200 วินาที) จึงต้องดาวน์โหลดไฟล์ GLB และภาพตัวอย่างเก็บลงดิสก์ก่อนนำไปใช้งานจริง",
+    "สคริปต์ meshy-book/v2/run.py เป็นเครื่องมือ CLI รันในเครื่องเพื่อสร้างแอสเซตแบบออฟไลน์ เว็บไซต์พอร์ตโฟลิโอให้บริการเฉพาะไฟล์ Static GLB ที่สร้างเสร็จแล้วโดยไม่เรียก Meshy API ตอนเปิดหน้าเว็บ",
+    "ไฟล์ตัวละครหลัก assets/3d/maythas-rigged.glb มีขนาด 7.4 MB (35,414 จุดยอด, 56,276 สามเหลี่ยม) พร้อมคลิปท่าพัก 1 เฟรม ส่วนคลิปเดิน (walking_man 32 เฟรม) และคลิปวิ่ง (running 20 เฟรม) แยกอยู่ในโฟลเดอร์ v2/out/ ทั้งฉบับเต็ม 7.4 MB และฉบับเฉพาะโครงกระดูก 77 ถึง 88 KB",
+    "ไม่มีฐานข้อมูลฝั่งเซิร์ฟเวอร์ ข้อมูลทั้งหมดเก็บเป็นไฟล์ JSON manifest และไบนารี glTF 2.0 ในระบบไฟล์"
+  ],
+  "requirements": {
+    "problem": "การปั้นตัวละคร 3D พร้อม UV, PBR Texture, โครงกระดูก 24 ข้อต่อ และคลิปเดิน/วิ่งด้วยมือใช้เวลานานหลายวัน ขณะเดียวกัน API สร้างโมเดล 3D แบบ Asynchronous ใช้เวลาประมวลผลหลายนาทีต่อขั้นและแจก Signed URL ที่มีอายุจำกัด หากไม่มีสคริปต์ควบคุมการ Poll, Resume และจัดเก็บไฟล์ลงเครื่องก็จะเสี่ยงงานค้างและลิงก์หมดอายุ",
+    "objective": "สร้างไปป์ไลน์อัตโนมัติ 3 ขั้นตอนบน Meshy OpenAPI ด้วย Python stdlib เพื่อแปลงภาพ Turnaround 3 มุม (ด้านหน้า ด้านข้าง ด้านหลัง) เป็นตัวละคร 3D Quad-Topology ท่า A-Pose ที่มี PBR ครบ, ผูกโครงกระดูกอัตโนมัติสูง 1.75 เมตรพร้อมคลิปเดิน/วิ่ง และนำมาเรนเดอร์บนเบราว์เซอร์ด้วย Three.js GLTFLoader อย่างปลอดภัยและมีภาพสำรองเมื่อโหลดไม่ได้",
+    "users": [
+      "นักพัฒนาเว็บและครีเอเตอร์ที่ต้องการสร้าง 3D Avatar พร้อมโครงกระดูกจากภาพ Turnaround 2D",
+      "ผู้เยี่ยมชมเว็บไซต์พอร์ตโฟลิโอที่หมุนดูและโต้ตอบกับโมเดล 3D ผ่านเบราว์เซอร์"
+    ],
+    "functional": [
+      {
+        "id": "REQ-01",
+        "module": "3-View Multi-Image-to-3D Mesh & PBR Generation",
+        "detail": "อ่านภาพ front.png, side.png และ back.png เข้ารหัสเป็น Base64 Data URI แล้วส่งไปยัง POST /v1/multi-image-to-3d โดยบังคับ should_remesh=true, should_texture=true, enable_pbr=true, topology='quad', target_polycount=30000, pose_mode='a-pose' และ symmetry_mode='auto'",
+        "acceptance": "ได้ไฟล์ glTF 2.0 (.glb) พร้อมแผนที่ PBR ครบ 4 ช่อง (base_color, metallic, roughness, normal) ในท่า A-Pose ที่พร้อมเข้าขั้น Auto-Rigging โดยใช้เครดิต 30 เครดิต"
+      },
+      {
+        "id": "REQ-02",
+        "module": "Automated 24-Joint Humanoid Rigging & Basic Locomotion Clips",
+        "detail": "ส่ง input_task_id จาก Stage 1 ไปยัง POST /v1/rigging พร้อมระบุความสูงมาตรฐาน height_meters=1.75 เพื่อสร้างโครงกระดูกมนุษย์ 24 ข้อต่อ (Hips ถึง ToeBase) และรับชุดแอนิเมชันเดิน (walking_man 32 เฟรม) กับวิ่ง (running 20 เฟรม) ทั้งแบบติดเมชและแบบเฉพาะ Armature",
+        "acceptance": "งาน rigging เสร็จสมบูรณ์ภายใน ~14 วินาที (5 เครดิต) และไฟล์ GLB มีแอตทริบิวต์ JOINTS_0, WEIGHTS_0 และ TANGENT ครบทุกข้อต่อ"
+      },
+      {
+        "id": "REQ-03",
+        "module": "Resumable Polling CLI, Animation Dispatch & Credit Guard",
+        "detail": "สคริปต์ v2/run.py รองรับ 6 คำสั่งย่อย ได้แก่ bal (ตรวจเครดิตคงเหลือ), mi, rig, anim (สั่ง POST /v1/animations ตาม action_id), resume (รอผล Stage 1 ต่อแล้วส่งเข้า Stage 2 อัตโนมัติ) และ get (ดึง JSON snapshot ลงไฟล์) พร้อมลูป Poll ทุก 15 วินาทีจนถึงสถานะปลายทาง",
+        "acceptance": "หากเทอร์มินัลหลุดระหว่างรอ Stage 1 สามารถรัน resume <task_id> เพื่อรอต่อและผูกกระดูกอัตโนมัติได้โดยไม่เสียเครดิตสร้างโมเดลซ้ำ"
+      },
+      {
+        "id": "REQ-04",
+        "module": "Local Manifest Archival & 72-Hour Asset Mirroring",
+        "detail": "บันทึกผลลัพธ์ JSON ลง mi_task.json, hoodie_task.json และ rig_task.json พร้อมดาวน์โหลดไบนารี GLB และภาพตัวอย่างทั้งหมดลงโฟลเดอร์ v2/out/ และคัดลอกตัวละครที่คัดเลือกไปยัง assets/3d/maythas-rigged.glb",
+        "acceptance": "หน้าเว็บโหลดโมเดลจาก Static Asset ในโปรเจกต์ได้ตลอดเวลาแม้พ้นกำหนด expires_at 72 ชั่วโมงของ Meshy CDN"
+      },
+      {
+        "id": "REQ-05",
+        "module": "Three.js WebGL GLTFLoader, Box3 Normalization & Skeletal Playback",
+        "detail": "โหลด maythas-rigged.glb ผ่าน Three.js GLTFLoader ด้วย ACESFilmicToneMapping และ SRGBColorSpace, ปรับสเกลจาก THREE.Box3 ให้สูงคงที่ (1.75 หรือ 1.88 หน่วย), ตั้ง frustumCulled=false ให้ SkinnedMesh, ควบคุมการเดินด้วย AnimationMixer หรือ Quaternion บน 24 ข้อต่อ และสลับเป็นภาพสำรอง maythas-3d-preview.png หากโหลดพลาด",
+        "acceptance": "ตัวละครยืนติดพื้นตรงจุดกึ่งกลาง หมุนดูด้วยเมาส์หรือเดินในฉาก 3D ได้ลื่นไหล และไม่เกิดหน้าจอว่างเปล่าเมื่ออุปกรณ์ไม่รองรับ WebGL"
+      }
+    ],
+    "nonFunctional": [
+      "สคริปต์ CLI ใช้เฉพาะ Python Standard Library (urllib.request, json, base64, time, re) จึงรันได้ทันทีโดยไม่ต้องติดตั้งแพ็กเกจ pip ภายนอก",
+      "คุมต้นทุนชัดเจน: Stage 1 ใช้ 30 เครดิต (~201 ถึง 226 วินาที) และ Stage 2 ใช้ 5 เครดิต (~13.6 วินาที) รวม 35 เครดิตต่อตัวละครพร้อมแอนิเมชันเดินและวิ่ง",
+      "แยกไฟล์เฉพาะโครงกระดูก (walking_armature 88 KB และ running_armature 77 KB) เพื่อลดขนาดแบนด์วิดท์เมื่อนำคลิปไป retarget บนตัวละครหลักขนาด 7.4 MB"
+    ],
+    "securityAndConstraints": [
+      "อ่าน Meshy API Bearer Token จากตัวแปรสภาพแวดล้อมหรือไฟล์ .env นอกโฟลเดอร์สาธารณะเท่านั้น ไม่ฝังคีย์ในซอร์สโค้ดหรือไฟล์ JSON ที่เผยแพร่",
+      "ไม่เปิดเผย Signed URL ที่มีโทเคนหมดอายุของ Meshy ลงในหน้าเว็บสาธารณะ โดยแปลงเป็นไฟล์ Static GLB ใน assets/3d/ ก่อนขึ้นโปรดักชัน",
+      "เคารพการตั้งค่า prefers-reduced-motion: reduce ของเบราว์เซอร์และจำกัด devicePixelRatio ไม่เกิน 1.5 ถึง 2.0 เพื่อลดภาระ GPU"
+    ]
+  },
+  "functionArchitecture": [
+    {
+      "name": "Zero-Dependency Meshy CLI & Polling Engine (meshy-book/v2/run.py)",
+      "layer": "Automation & Orchestration",
+      "trigger": "ผู้พัฒนารันคำสั่ง CLI (bal, mi, rig, anim, resume, get)",
+      "pipeline": "1. โหลด Bearer Token จากตัวแปรสภาพแวดล้อมหรือไฟล์ .env 2. สร้าง HTTP Request ด้วย urllib.request ไปยัง api.meshy.ai/openapi 3. Poll สถานะทุก 15 วินาทีพร้อมพิมพ์ progress จนถึง SUCCEEDED/FAILED/CANCELED/EXPIRED 4. บันทึก JSON Manifest ลงดิสก์",
+      "apis": "Meshy OpenAPI v1 (/v1/balance, /v1/multi-image-to-3d, /v1/rigging, /v1/animations)",
+      "storage": "ไฟล์ JSON Manifest (mi_task.json, hoodie_task.json, rig_task.json) และ log",
+      "resilience": "ดักจับ urllib.error.HTTPError เพื่อแสดงรหัส HTTP และข้อความผิดพลาด 500 ตัวอักษรแรก พร้อมคำสั่ง resume สำหรับต่อคิวงานที่รันค้างไว้"
+    },
+    {
+      "name": "Stage 1: Multi-Image PBR Mesh Reconstruction (/v1/multi-image-to-3d)",
+      "layer": "3D Geometry & Texture Synthesis",
+      "trigger": "คำสั่ง v2/run.py mi จากภาพ front.png, side.png และ back.png",
+      "pipeline": "1. เข้ารหัสภาพทั้ง 3 มุมเป็น Base64 Data URI 2. กำหนด quad topology, target_polycount 30000, pose_mode a-pose และ enable_pbr 3. รับไฟล์ 6 ฟอร์แมต (glb, fbx, usdz, obj, mtl, stl) และแผนที่ PBR 4 ช่อง",
+      "apis": "POST/GET https://api.meshy.ai/openapi/v1/multi-image-to-3d",
+      "storage": "unrigged__model_url.glb (6.1 MB) และ hoodie_unrigged__model_url.glb (5.3 MB)",
+      "resilience": "บังคับท่า a-pose และ symmetry_mode=auto ตั้งแต่ต้นเพื่อลดข้อผิดพลาดตอนผูกข้อต่อไหล่และแขนในขั้น Auto-Rigging"
+    },
+    {
+      "name": "Stage 2-3: Auto-Rigging & Skeletal Animation Dispatch (/v1/rigging, /v1/animations)",
+      "layer": "Rigging & Motion Synthesis",
+      "trigger": "คำสั่ง rig <mi_task_id>, resume <mi_task_id> หรือ anim <rig_task_id> <action_id>",
+      "pipeline": "1. ส่ง input_task_id และ height_meters=1.75 ไปยัง /v1/rigging 2. สร้างโครงกระดูก 24 ข้อต่อพร้อม skin weights (JOINTS_0, WEIGHTS_0) และคลิปเดิน/วิ่ง 3. ส่ง rig_task_id กับ action_id ไปยัง /v1/animations เมื่อต้องการท่าเพิ่มเติม 4. ดาวน์โหลดไฟล์ GLB ทั้งหมดลง v2/out/ ก่อนลิงก์หมดอายุ 72 ชม.",
+      "apis": "POST/GET /v1/rigging และ /v1/animations",
+      "storage": "rigged_character (7.4 MB), walking/running GLB (7.4 MB) และ armature-only GLB (77 ถึง 88 KB)",
+      "resilience": "แยกไฟล์เฉพาะโครงกระดูกขนาดเล็กไว้คู่กับไฟล์เมชเต็ม เพื่อให้โหลดท่าใหม่เพิ่มในภายหลังได้โดยไม่ต้องซ้ำเท็กซ์เจอร์ 7 MB ทุกคลิป"
+    },
+    {
+      "name": "Three.js GLTFLoader, Box3 Normalization & Skeletal Playback (hall.js, index.html)",
+      "layer": "WebGL Runtime Viewer",
+      "trigger": "ผู้ใช้เปิดหน้าพอร์ตโฟลิโอหรือเข้าโหมด 3D Hall",
+      "pipeline": "1. โหลด assets/3d/maythas-rigged.glb ผ่าน GLTFLoader และแคชผลลัพธ์ 2. คำนวณ Box3 เพื่อสเกลความสูงให้คงที่และจัดฐานติดพื้น 3. ปิด frustumCulled บน SkinnedMesh แล้วแคชข้อต่อ 24 ชิ้นหรือสร้าง AnimationMixer เล่นคลิปเดิน/วิ่ง 4. เรนเดอร์ด้วย ACESFilmicToneMapping",
+      "apis": "Three.js WebGLRenderer, GLTFLoader, AnimationMixer, Box3, Quaternion",
+      "storage": "Static GLB (assets/3d/maythas-rigged.glb) และภาพสำรอง (assets/3d/maythas-3d-preview.png)",
+      "resilience": "มี error callback สลับแสดงภาพ PNG อัตโนมัติเมื่อโหลด GLB ไม่สำเร็จ และหยุดแอนิเมชันเมื่อผู้ใช้เปิด prefers-reduced-motion"
+    }
+  ],
+  "codeDesign": {
+    "summary": "ออกแบบไปป์ไลน์ 2 ส่วนที่แยกเวลาสร้างแอสเซตออกจากเวลารันจริง: ฝั่งสร้างใช้สคริปต์ Python stdlib เชื่อม Meshy OpenAPI 3 ขั้นต่อเนื่อง ได้แก่ Multi-Image-to-3D, Auto-Rigging และ Animations พร้อม Polling/Resume และบันทึกไฟล์ GLB ลงเครื่องก่อนลิงก์หมดอายุ 72 ชั่วโมง ส่วนฝั่งแสดงผลใช้ Three.js GLTFLoader ปรับสเกลด้วย Box3, เล่นคลิปโครงกระดูกผ่าน AnimationMixer หรือควบคุม 24 ข้อต่อโดยตรง และมี Fallback เป็นภาพ PNG",
+    "stack": [
+      "Python 3 (stdlib urllib)",
+      "Meshy OpenAPI v1",
+      "glTF 2.0 / GLB",
+      "PBR Textures (BaseColor/MetallicRoughness/Normal)",
+      "24-Joint Humanoid Rig",
+      "Three.js WebGL",
+      "GLTFLoader & AnimationMixer"
+    ],
+    "sections": [
+      {
+        "title": "1. Meshy OpenAPI 3-Stage Polling & Resume Pipeline",
+        "language": "python",
+        "explanation": "สคริปต์ CLI ไม่พึ่งไลบรารีภายนอก อ่าน API Key จากตัวแปรสภาพแวดล้อม เข้ารหัสภาพ Turnaround 3 มุมเป็น Base64 Data URI ส่งสร้างโมเดล Quad A-Pose, Poll สถานะทุก 15 วินาที และรองรับโหมด resume ที่เชื่อมผล Stage 1 เข้าสู่ Stage 2 Auto-Rigging (1.75 เมตร) ต่อเนื่องทันที",
+        "steps": [
+          "อ่าน MESHY_API_KEY จาก environment variable เพื่อสร้าง Bearer Authorization header โดยไม่ฝังความลับในโค้ด",
+          "ส่งภาพ front/side/back.png แบบ Base64 เข้า /v1/multi-image-to-3d พร้อมพารามิเตอร์ quad 30k, a-pose และ enable_pbr",
+          "วน Poll ทุก 15 วินาทีจนสถานะเป็น SUCCEEDED, FAILED, CANCELED หรือ EXPIRED แล้วส่ง task_id ต่อให้ /v1/rigging และ /v1/animations"
+        ],
+        "code": "# meshy-book/v2/run.py (sanitized 3-stage polling pipeline)\nimport base64, json, os, sys, time, urllib.error, urllib.request\n\nAPI_BASE = \"https://api.meshy.ai/openapi\"\nHEADERS = {\n    \"Authorization\": f\"Bearer {os.environ['MESHY_API_KEY']}\",\n    \"Content-Type\": \"application/json\",\n}\n\ndef api_call(path: str, payload: dict | None = None) -> dict:\n    data = json.dumps(payload).encode() if payload is not None else None\n    req = urllib.request.Request(API_BASE + path, data=data, headers=HEADERS, method=\"POST\" if data else \"GET\")\n    with urllib.request.urlopen(req) as resp:\n        return json.load(resp)\n\ndef poll_task(path: str, interval: int = 15) -> dict:\n    while True:\n        task = api_call(path)\n        print(path, task.get(\"status\"), task.get(\"progress\"), flush=True)\n        if task[\"status\"] in (\"SUCCEEDED\", \"FAILED\", \"CANCELED\", \"EXPIRED\"):\n            return task\n        time.sleep(interval)\n\ndef run_multi_image_and_rig(folder: str) -> tuple[dict, dict | None]:\n    views = [\n        \"data:image/png;base64,\" + base64.b64encode(open(f\"{folder}/{v}.png\", \"rb\").read()).decode()\n        for v in (\"front\", \"side\", \"back\")\n    ]\n    mi_job = api_call(\"/v1/multi-image-to-3d\", {\n        \"image_urls\": views, \"should_remesh\": True, \"should_texture\": True,\n        \"enable_pbr\": True, \"topology\": \"quad\", \"target_polycount\": 30000,\n        \"pose_mode\": \"a-pose\", \"symmetry_mode\": \"auto\",\n    })\n    mi_done = poll_task(f\"/v1/multi-image-to-3d/{mi_job['result']}\")\n    if mi_done[\"status\"] != \"SUCCEEDED\":\n        return mi_done, None\n    rig_job = api_call(\"/v1/rigging\", {\"input_task_id\": mi_done[\"id\"], \"height_meters\": 1.75})\n    rig_done = poll_task(f\"/v1/rigging/{rig_job['result']}\")\n    return mi_done, rig_done",
+        "why": "การแยกฟังก์ชัน poll_task() และเก็บผลลัพธ์ JSON ทีละขั้นช่วยให้กู้คืนงานกลางทางได้ด้วยคำสั่ง resume และตรวจสอบเครดิตหรือเวลาประมวลผลย้อนหลังได้ครบ"
+      },
+      {
+        "title": "2. Three.js GLTFLoader Normalization, AnimationMixer & Graceful Fallback",
+        "language": "javascript",
+        "explanation": "ฝั่งเบราว์เซอร์โหลดไฟล์ GLB ที่แคชไว้ใน assets/3d/ ผ่าน Three.js GLTFLoader จัดขนาดตัวละครด้วย THREE.Box3 ให้สูงตรงสัดส่วน 1.75 หน่วย ปิด frustumCulled บน SkinnedMesh เพื่อกันเมชหายขณะกระดูกขยับ แล้วผูก AnimationMixer เล่นคลิปโครงกระดูก (เช่น Armature|walking_man|baselayer) หรือคุมข้อต่อ 24 ชิ้นโดยตรง พร้อมสลับเป็นภาพสำรองหากโหลดพลาด",
+        "steps": [
+          "ตั้งค่า WebGLRenderer ด้วย SRGBColorSpace, ACESFilmicToneMapping และจำกัด pixelRatio ไม่เกิน 1.5 เพื่อคุมคุณภาพสี PBR และเฟรมเรต",
+          "คำนวณ THREE.Box3 หลังโหลด GLB เพื่อปรับสเกลให้สูง 1.75 หน่วยและย้ายจุดต่ำสุด (min.y) ให้ยืนพอดีพื้นแกน Y = 0",
+          "ปิด frustumCulled บนเมช, ผูก THREE.AnimationMixer เล่นคลิปใน gltf.animations พร้อมรองรับการข้ามเฟรมเมื่อเปิด prefers-reduced-motion และสลับภาพสำรองใน error handler"
+        ],
+        "code": "// Three.js GLTFLoader + AnimationMixer + Box3 normalization (sanitized pattern)\nimport * as THREE from 'three';\nimport { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\n\nconst reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\nconst loader = new GLTFLoader();\nlet mixer = null;\nconst bones = {};\n\nexport function mountRiggedAvatar(scene, glbUrl, fallbackImgUrl, onFallback) {\n  loader.load(\n    glbUrl,\n    (gltf) => {\n      const model = gltf.scene;\n      const rawBox = new THREE.Box3().setFromObject(model);\n      const rawSize = rawBox.getSize(new THREE.Vector3());\n      const maxDim = Math.max(rawSize.x, rawSize.y, rawSize.z) || 1;\n      model.scale.setScalar(1.75 / maxDim);\n\n      const fitted = new THREE.Box3().setFromObject(model);\n      const center = fitted.getCenter(new THREE.Vector3());\n      model.position.set(-center.x, -fitted.min.y, -center.z);\n\n      model.traverse((obj) => {\n        if (obj.isBone) bones[obj.name] = obj;\n        if (obj.isMesh) obj.frustumCulled = false;\n      });\n      scene.add(model);\n\n      if (gltf.animations.length && !reducedMotion) {\n        mixer = new THREE.AnimationMixer(model);\n        const clip = gltf.animations.find((c) => /walking|running/i.test(c.name)) || gltf.animations[0];\n        mixer.clipAction(clip).reset().play();\n      }\n    },\n    undefined,\n    () => onFallback(fallbackImgUrl)\n  );\n}\n\nexport function tickAvatar(delta) {\n  if (mixer && !reducedMotion) mixer.update(Math.min(delta, 0.05));\n}",
+        "why": "การจัดขนาดอัตโนมัติด้วย Box3 ทำให้สลับเปลี่ยนโมเดล GLB ระหว่างรุ่น v1, v2 หรือไฟล์คลิปเดิน/วิ่งได้ทันทีโดยไม่ต้องแก้พิกัดกล้อง และ error callback ช่วยให้หน้าพอร์ตโฟลิโอไม่พังบนอุปกรณ์ที่ปิด WebGL"
+      }
+    ]
+  }
+}
