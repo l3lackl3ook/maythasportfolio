@@ -329,6 +329,26 @@
       "assets/projects/marketing-live/hartbeat/page-weekly-trends.webp",
       "Opening the Hartbeat page reveals its own history. This weekly chart compares engagement with net follower growth on separate axes.",
       "เมื่อเปิดเพจฮาร์ทบีทจะเห็นประวัติของเพจโดยเฉพาะ กราฟรายสัปดาห์เทียบปฏิสัมพันธ์กับจำนวนผู้ติดตามสุทธิบนแกนตั้งคนละด้าน"
+    ],
+    "ghibli-lounge-walk.webp": [
+      "assets/projects/cloudbar-tour/ghibli-lounge-walk.webp",
+      "Earlier Ghibli-style single-character build running live in Welcome Lounge. Both Mint (purple hoodie male, style_hero_male_v1) and Amber (pink bob female, style_archetype_sad_pink_v1) walk smoothly with WASD across the shared map.",
+      "เวอร์ชันตัวละครเดี่ยวสไตล์ Ghibli ที่เดินได้จริงในห้อง Welcome Lounge ทั้งตัวละครชายเสื้อฮู้ดสีม่วง (Mint, style_hero_male_v1) และตัวละครหญิงผมบ๊อบสีชมพู (Amber, style_archetype_sad_pink_v1) เดินด้วยปุ่ม WASD พร้อมแอนิเมชัน 4 ทิศที่ลื่นและสมจริง"
+    ],
+    "ghibli-walk-sheets.webp": [
+      "assets/projects/cloudbar-tour/ghibli-walk-sheets.webp",
+      "Pixel-exact 4-direction walk sheets (32x48 cells rendered at 3x nearest-neighbor) for both locked Ghibli characters: Style Hero Male in a purple hoodie and Sad Pink F with pink bob hair and lavender cardigan.",
+      "ชุดเฟรมเดิน 4 ทิศ (ลง ขึ้น ซ้าย ขวา ทิศละ 4 เฟรม ขนาดช่อง 32x48 ขยายแบบ nearest-neighbor 3 เท่า) ของตัวละคร Ghibli ทั้งสองตัว คือ ชายเสื้อฮู้ดม่วง (Style Hero Male) และหญิงผมชมพูคาร์ดิแกนม่วงอ่อน (Sad Pink F)"
+    ],
+    "ghibli-male-atelier.webp": [
+      "assets/projects/cloudbar-tour/ghibli-male-atelier.webp",
+      "Selecting Style Hero Male in the Dressing Room Motion Demo rail previews the purple-hoodie Ghibli walk atlas (style_hero_male_v1) with locked 4-direction WASD animation.",
+      "การเลือก Style Hero Male ในแถบ Motion Demo ของห้องแต่งตัว แสดงพรีวิวท่าเดินของตัวละครชายเสื้อฮู้ดสีม่วง (style_hero_male_v1) จากไฟล์ atlas เดิน 4 ทิศที่ทำเสร็จสมบูรณ์"
+    ],
+    "ghibli-female-atelier.webp": [
+      "assets/projects/cloudbar-tour/ghibli-female-atelier.webp",
+      "Selecting Sad Pink F in Motion Demo previews the pink-haired Ghibli female atlas (style_archetype_sad_pink_v1), which also served as the golden walk-cycle reference for the male character.",
+      "การเลือก Sad Pink F ในแถบ Motion Demo แสดงพรีวิวท่าเดินของตัวละครหญิงผมสีชมพู (style_archetype_sad_pink_v1) ซึ่งเป็นต้นแบบจังหวะการก้าวขาและการแกว่งตัวของเวอร์ชันตัวละครเดี่ยว"
     ]
   },
   "projects": {
@@ -475,6 +495,10 @@
       "entrance.webp",
       "sign-in.webp",
       "rooms.webp",
+      "ghibli-lounge-walk.webp",
+      "ghibli-walk-sheets.webp",
+      "ghibli-male-atelier.webp",
+      "ghibli-female-atelier.webp",
       "source-bodies.webp",
       "male-front.webp",
       "female-front.webp",
@@ -661,9 +685,14 @@
         "เลือกห้อง"
       ],
       [
+        "ghibli-lounge-walk.webp",
+        "Ghibli cast (walkable)",
+        "ตัวละคร Ghibli เดินได้"
+      ],
+      [
         "source-bodies.webp",
-        "Bodies",
-        "เบสชายและหญิง"
+        "Unisex base (WIP)",
+        "เบส Unisex (กำลังปรับปรุง)"
       ],
       [
         "source-parts.webp",

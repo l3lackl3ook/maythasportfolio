@@ -280,7 +280,7 @@ def check_galleries(browser, url):
                        ("case-leave",4), ("case-snooplens",11), ("case-coins",2),
                        ("case-nexus",3), ("case-smart-tv",2), ("case-aquaworld",3), ("case-webhooks",2),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
-                       ("case-ootd",7), ("case-cloudbar",14), ("case-health-research",4), ("case-tiger-booking",7),
+                       ("case-ootd",7), ("case-cloudbar",18), ("case-health-research",4), ("case-tiger-booking",7),
                        ("case-search",18), ("case-arena",23), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
                        ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-antigravity-theme",5), ("case-claude-lofi",2), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
