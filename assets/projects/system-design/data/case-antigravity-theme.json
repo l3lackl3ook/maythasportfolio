@@ -1,0 +1,249 @@
+{
+  "id": "case-antigravity-theme",
+  "title": "Antigravity UI Theme · Monsters University (Mike Wazowski Pastel Light & MikeWazowskiFrame)",
+  "sources": [
+    "maythas-themes.mike-wazowski-pastel-light-1.0.0/package.json",
+    "maythas-themes.mike-wazowski-pastel-light-1.0.0/README.md",
+    "maythas-themes.mike-wazowski-pastel-light-1.0.0/themes/mike-wazowski-pastel-light-color-theme.json",
+    "MikeWazowskiFrame/main.swift",
+    "MikeWazowskiFrame.app/Contents/Resources/"
+  ],
+  "stores": [
+    {
+      "name": "Antigravity IDE Color Theme Extension (VSIX)",
+      "engine": "VS Code / Antigravity Color Theme JSON",
+      "source": "maythas-themes.mike-wazowski-pastel-light-1.0.0/themes/mike-wazowski-pastel-light-color-theme.json",
+      "note": "นิยามสีแบบ declarative สำหรับ Antigravity IDE รวม 476 UI color tokens, 23 TextMate syntax rules และ 17 semanticTokenColors",
+      "tables": [
+        {
+          "name": "ColorThemeManifest",
+          "description": "โครงสร้างหลักของธีม Mike Wazowski Pastel Light ในแพ็กเกจ VSIX (maythas-themes v1.0.0)",
+          "pk": [],
+          "fields": [
+            {"name": "name / type", "type": "string", "width": "", "description": "ชื่อธีม Mike Wazowski Pastel Light และโหมด light (uiTheme: vs)", "key": "Metadata", "nullable": false},
+            {"name": "semanticHighlighting", "type": "boolean", "width": "", "description": "เปิดใช้งาน semantic token highlighting (true) คู่กับ TextMate scopes", "key": "", "nullable": false},
+            {"name": "colors (476 keys)", "type": "Record<string, Hex>", "width": "", "description": "โทเคนสี UI ทั้งหมด เช่น editor.background (#F8FCF5), editor.foreground (#1F3622), sideBar.background (#EEF8E6), activityBar.background (#DCF2CB), titleBar.activeBackground (#D2EFC0), statusBar.background (#BDE89B), window.activeBorder (#65C43F), sash.hoverBorder (#14B8A6)", "key": "", "nullable": false},
+            {"name": "tokenColors (23 rules)", "type": "TokenRule[]", "width": "", "description": "กฎไฮไลต์ไวยากรณ์ 23 ชุด ใช้สีอ้างอิงตัวละคร เช่น Teal (#0D7D72) สำหรับ Class/Type, Blue (#2563EB) สำหรับ Function, Violet (#7C3AED) สำหรับ Keyword และ Berry Pink (#BE185D) สำหรับ HTML/JSX tag", "key": "", "nullable": false},
+            {"name": "semanticTokenColors (17 keys)", "type": "Record<string, Style>", "width": "", "description": "กำหนดสีและรูปแบบตัวหนา/เอียงเพิ่มเติมสำหรับ class, interface, type, enum, parameter, decorator และ variable.readonly", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Antigravity App Theme Seeds (config.json)",
+      "engine": "Local JSON Config · atomic POSIX 0600",
+      "source": "~/.gemini/config/config.json · MoodCatalog.syncAntigravityConfig()",
+      "note": "โครงสร้างการซิงก์ค่าสีธีมสว่าง 5 seed จาก MikeWazowskiFrame.app เข้าสู่ Antigravity App โดยเขียนผ่านไฟล์ชั่วคราวแล้ว replaceItemAt แบบ atomic",
+      "tables": [
+        {
+          "name": "userSettings.customThemeSeedsLight",
+          "description": "ชุด seed สี 5 ค่าที่อัปเดตทันทีเมื่อผู้ใช้สลับ Moodtone ทั้ง 5 แบบ",
+          "pk": [],
+          "fields": [
+            {"name": "userSettings.themeMode", "type": "string", "width": "", "description": "บังคับโหมดสว่างด้วยค่า THEME_MODE_LIGHT เมื่อซิงก์ Moodtone", "key": "", "nullable": false},
+            {"name": "background", "type": "Hex", "width": "", "description": "สีพื้นหลังหลักของแอปตาม Moodtone (เช่น Fresh Matcha: #F3FAF1, Chaotic Focus: #F5F3FC)", "key": "", "nullable": false},
+            {"name": "primary", "type": "Hex", "width": "", "description": "สีเน้นหลักของปุ่มและตัวบ่งชี้ (เช่น Fresh Matcha: #2A9288, Hyper Happy: #419D2B)", "key": "", "nullable": false},
+            {"name": "foregroundOverride", "type": "Hex", "width": "", "description": "สีข้อความหลักที่คุมคอนทราสต์ระดับ WCAG AAA (12.30:1 ถึง 14.50:1)", "key": "", "nullable": false},
+            {"name": "primaryForegroundOverride", "type": "Hex", "width": "", "description": "สีตัวอักษรบนพื้นสี primary เพื่อคงความอ่านง่ายของปุ่มหลัก", "key": "", "nullable": false},
+            {"name": "codeForegroundOverride", "type": "Hex", "width": "", "description": "สีตัวอักษรโค้ดในบล็อกคำตอบของ Antigravity App", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MikeWazowskiFrame Runtime & Watcher State",
+      "engine": "macOS UserDefaults & app_storage.json Watcher",
+      "source": "MikeWazowskiFrame/main.swift",
+      "note": "สถานะผู้ใช้ใน UserDefaults และโครงสร้างที่อ่านแบบ read-only จาก app_storage.json เมื่อ modificationDate เปลี่ยนเท่านั้น",
+      "tables": [
+        {
+          "name": "ThemePrefs (UserDefaults)",
+          "description": "ค่าปรับแต่งทั้งหมดที่ควบคุมผ่านแถบปุ่มลอย TopBarWidgetView และเมนู NSStatusItem",
+          "pk": [],
+          "fields": [
+            {"name": "enabled", "type": "Bool", "width": "", "description": "สวิตช์เปิดหรือปิด overlay ทั้งระบบ (ค่าเริ่มต้น true)", "key": "", "nullable": false},
+            {"name": "moodIndex", "type": "Int (0..4)", "width": "", "description": "ดัชนีเลือก 1 ใน 5 Moodtones: Fresh Matcha, Hyper Happy, Sleepy Chill, Sweet Peach Kiss, Chaotic Focus", "key": "", "nullable": false},
+            {"name": "layoutMode", "type": "Int (0..2)", "width": "", "description": "0 = Auto Responsive (อ่าน app_storage.json), 1 = Force Full View, 2 = Force Right-Pane Split View", "key": "", "nullable": false},
+            {"name": "mikeExpression", "type": "Int (0..8)", "width": "", "description": "อารมณ์ของ Mike ทั้ง 9 แบบที่วาดด้วย CoreGraphics (Happy Smile ถึง Playful Tongue)", "key": "", "nullable": false},
+            {"name": "sulleyPose", "type": "Int (0..7)", "width": "", "description": "ตัวเลือกท่าทาง Sulley ในเมนู (7 ท่าหลัก + Hide) อ้างอิงจากชุดสไปรต์ PNG 9 ท่าใน Resources", "key": "", "nullable": false},
+            {"name": "showBorder / showGraffiti / showTopButtons", "type": "Bool", "width": "", "description": "เปิดหรือซ่อนกรอบไล่สี, ลายกราฟฟิตี้ blackbook และแถบปุ่มไอคอน 4 ช่องด้านบน", "key": "", "nullable": false},
+            {"name": "showComposerPeek / autoHidePeek / composerHeightPreset", "type": "Bool / Int", "width": "", "description": "ควบคุม Mike แอบโผล่ขอบบนกล่องแชต, วงจร peek-a-boo 10 วินาที และระดับความสูงกล่องข้อความ (103pt หรือ 140pt)", "key": "", "nullable": false},
+            {"name": "showSulley / showSidebarPeek / includeIDE / animate / companionScale", "type": "Bool / Int", "width": "", "description": "ควบคุมสไปรต์ Sulley, Mike จิ๋วบนแถบซ้าย, การติดตาม Antigravity IDE, แอนิเมชันกะพริบตา/มองเมาส์ และขนาดตัวละคร 3 ระดับ", "key": "", "nullable": false}
+          ]
+        },
+        {
+          "name": "ResponsiveLayout & LayoutMetrics",
+          "description": "พิกัดเรขาคณิตที่คำนวณใหม่ตามความกว้างหน้าต่างและสถานะ Aux Pane ของ Antigravity",
+          "pk": [],
+          "fields": [
+            {"name": "auxPaneOpen / auxPanePercent", "type": "Bool / CGFloat", "width": "", "description": "สถานะแถบไฟล์ขวาและสัดส่วนความกว้างที่ clamp ไว้ระหว่าง 0.25 ถึง 0.78 จาก app_storage.json", "key": "", "nullable": false},
+            {"name": "sidebarW / splitX / chatW", "type": "CGFloat", "width": "", "description": "ความกว้างแถบข้าง (ซ่อนเมื่อหน้าต่างแคบกว่า 700pt), ตำแหน่งเส้นแบ่ง และความกว้างพื้นที่แชต", "key": "", "nullable": false},
+            {"name": "composerRight / composerScale", "type": "CGFloat", "width": "", "description": "ขอบขวาของกล่องพิมพ์ข้อความจริงเพื่อให้ Mike เกาะขอบได้ตรงตำแหน่งทั้งโหมดเต็มจอและโหมดแบ่งหน้าต่าง", "key": "", "nullable": false},
+            {"name": "pillRect / showPill / graffitiX / showGraffiti", "type": "CGRect / CGFloat / Bool", "width": "", "description": "พิกัดแถบปุ่มลอย 132x28pt และลาย blackbook ที่ซ่อนอัตโนมัติเมื่อพื้นที่ไม่พอเพื่อไม่ทับปุ่มควบคุมของแอปหลัก", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": [
+    ["ผู้ใช้คลิก TopBarWidgetView หรือเมนู StatusBar", "สลับ Moodtone, อารมณ์ Mike หรือท่าทาง Sulley", "ThemePrefs (UserDefaults)"],
+    ["ThemePrefs (UserDefaults)", "เรียก MoodCatalog.syncAntigravityConfig() แบบ atomic", "~/.gemini/config/config.json (5 Light Seeds)"],
+    ["AntigravityLayoutWatcher", "ตรวจ mtime ของ app_storage.json และโฟลเดอร์ conversations ทุก 0.25s", "ResponsiveLayout.computeMetrics()"],
+    ["AppDelegate (30fps Timer + CGWindowList)", "อ่านกรอบหน้าต่าง Antigravity / IDE ที่อยู่ด้านหน้า", "ResponsiveLayout.computeMetrics()"],
+    ["ResponsiveLayout.computeMetrics()", "Lerp ตำแหน่ง pill, graffiti และ composer peek (factor 0.24)", "BorderOverlayView & TopBarWidgetView"],
+    ["BorderOverlayView & TopBarWidgetView", "วาดกรอบไล่สี, ลาย blackbook, Mike เวกเตอร์ และ Sulley สไปรต์", "หน้าต่าง Antigravity และ Antigravity IDE"]
+  ],
+  "architecture": [
+    ["Layer 1A: VSIX Color Theme Extension", "476 UI Tokens + 23 TextMate Rules + 17 Semantic Tokens", "Antigravity IDE Workbench"],
+    ["Layer 1B: MoodCatalog.syncAntigravityConfig()", "เขียน tmp + chmod 0600 + replaceItemAt (5 Light Seeds)", "~/.gemini/config/config.json (Antigravity App)"],
+    ["Layer 2A: AntigravityLayoutWatcher", "อ่าน auxPaneWidth และ aux-pane-v2-session เมื่อไฟล์เปลี่ยน", "ResponsiveLayout Geometry Engine"],
+    ["Layer 2B: CGWindowList & NSWorkspace Observer", "ติดตาม PID และขนาดหน้าต่างแอปหลักที่ 30fps", "Dual Floating Windows (NSWindow + NSPanel)"],
+    ["ResponsiveLayout Geometry Engine", "คำนวณพิกัด Full-Chat vs Split Aux-Pane แบบไม่ทับ Chrome", "BorderOverlayView (Click-Through CoreGraphics)"],
+    ["Dual Floating Windows (NSWindow + NSPanel)", "แยกชั้นรับคลิก (.nonactivatingPanel) ออกจากชั้นวาด (ignoresMouseEvents)", "TopBarWidgetView & NSStatusItem Menu"],
+    ["BorderOverlayView (Click-Through CoreGraphics)", "วาด Mike 9 อารมณ์ + โหลดสไปรต์ Sulley PNG จาก Bundle", "MikeWazowskiFrame.app Overlay"]
+  ],
+  "limits": [
+    "ระบบทำงานแบบ local บน macOS ทั้งหมด ไม่เชื่อมต่อฐานข้อมูลภายนอกหรือเซิร์ฟเวอร์ระยะไกล",
+    "MikeWazowskiFrame.app รันเป็น accessory app ที่ติดตามกรอบหน้าต่างผ่าน CGWindowListCopyWindowInfo โดยไม่ฉีดโค้ดหรือแก้ไบนารีของ Antigravity",
+    "โฟลเดอร์ MikeWazowskiFrame.app/Contents/Resources/ บรรจุไฟล์สไปรต์ Sulley PNG ครบ 9 ท่า (sit, wave, cheer, leap, upsidedown, think, grumpy, shy, walk) โดยโค้ดชุดเมนูปัจจุบันผูกไว้ 7 ท่าหลักและตัวเลือกซ่อน",
+    "ค่าคอนทราสต์จริงในไฟล์ธีม VSIX อยู่ที่ 12.58:1 สำหรับ editor.foreground (#1F3622) บน editor.background (#F8FCF5) และ 11.88:1 บนแถวไฮไลต์ (#ECF8E4) ส่วน 5 Moodtones ของ Antigravity App มีคอนทราสต์ระหว่าง 12.30:1 ถึง 14.50:1 ซึ่งผ่านระดับ WCAG AAA (7:1) ทุกคู่สี"
+  ],
+  "requirements": {
+    "problem": "ธีมสว่างมาตรฐานของ IDE มักขาวจ้าจนล้าตาหรือมีคอนทราสต์ไม่สม่ำเสมอ ขณะเดียวกัน Antigravity App และ Antigravity IDE แยกกลไกการตั้งสีคนละส่วน และหน้าต่างแชตของ Antigravity สลับระหว่างโหมดเต็มจอกับโหมดเปิด Aux Pane ด้านขวาอยู่ตลอดเวลา ทำให้การตกแต่งหน้าต่างแบบยึดพิกัดตายตัวมักลอยทับปุ่มหรือข้อความจริง",
+    "objective": "ออกแบบระบบธีม 2 ชั้นที่ได้แรงบันดาลใจจาก Monsters University โดยชั้นแรกคุมสีและการอ่านโค้ดใน Antigravity IDE และ Antigravity App ให้สบายตาระดับ WCAG AAA และชั้นที่สองสร้าง macOS floating overlay companion ที่ตอบสนองตามขนาดหน้าต่างและสถานะ Aux Pane โดยอัตโนมัติพร้อมสลับอารมณ์สีทั้งหมดได้ในคลิกเดียว",
+    "users": [
+      "นักพัฒนาที่ใช้ Antigravity App และ Antigravity IDE บน macOS เป็นประจำ",
+      "ผู้ที่ต้องการธีมสว่างโทนพาสเทลคอนทราสต์สูงพร้อมตัวละครประกอบหน้าต่างที่ไม่รบกวนการคลิก"
+    ],
+    "functional": [
+      {
+        "id": "REQ-01",
+        "module": "Antigravity IDE VSIX Color Theme Extension",
+        "detail": "กำหนดชุดสีพาสเทลมินต์ไลม์ครบทั้ง workbench 476 UI color tokens, กฎไฮไลต์ไวยากรณ์ 23 TextMate rules และ 17 semanticTokenColors โดยแยกพื้นผิว editor (#F8FCF5), sidebar (#EEF8E6), activity bar (#DCF2CB), title bar (#D2EFC0) และ status bar (#BDE89B) ด้วยเส้นขอบและสีเน้น turquoise (#0D9488 / #14B8A6)",
+        "acceptance": "ติดตั้ง VSIX แล้วทุกพื้นผิวใน Antigravity IDE เปลี่ยนสีครบโดยไม่มีคอนทราสต์จม และตัวอักษรหลัก #1F3622 บนพื้น #F8FCF5 ให้คอนทราสต์ 12.58:1 (WCAG AAA)"
+      },
+      {
+        "id": "REQ-02",
+        "module": "Antigravity App 5-Seed Config Synchronization",
+        "detail": "เขียนค่า userSettings.themeMode เป็น THEME_MODE_LIGHT และอัปเดตอ็อบเจ็กต์ customThemeSeedsLight ครบ 5 ฟิลด์ (background, primary, foregroundOverride, primaryForegroundOverride, codeForegroundOverride) ลงใน ~/.gemini/config/config.json ทันทีที่เปลี่ยน Moodtone",
+        "acceptance": "ไฟล์ config.json ไม่เสียหายแม้เขียนซ้ำถี่ ๆ เพราะใช้ temp file + POSIX permission 0600 + FileManager.replaceItemAt และเก็บ key เดิมส่วนอื่นไว้ครบ"
+      },
+      {
+        "id": "REQ-03",
+        "module": "Responsive Full-Chat vs Split Aux-Pane Watcher",
+        "detail": "AntigravityLayoutWatcher ตรวจ modificationDate ของ ~/Library/Application Support/Antigravity/app_storage.json และไฟล์ .db/.db-wal ในโฟลเดอร์ conversations ไม่เกิน 4 ครั้งต่อวินาที เพื่ออ่าน auxPaneWidth (25% ถึง 78%) และ aux-pane-v2-session แล้วคำนวณตำแหน่ง composerRight, pillRect และ graffitiX ใหม่",
+        "acceptance": "เมื่อผู้ใช้เปิดหรือปิด Aux Pane ด้านขวา แถบปุ่มลอย ลาย blackbook และ Mike ที่เกาะขอบกล่องแชตจะเลื่อนตามด้วย linear interpolation (factor 0.24) และซ่อนอัตโนมัติเมื่อหน้าต่างแคบกว่าจุดปลอดภัย"
+      },
+      {
+        "id": "REQ-04",
+        "module": "Dual-Window Click-Through & Non-Activating UI Pill",
+        "detail": "แยกหน้าต่างเป็น 2 ชั้น ได้แก่ borderWindow (NSWindow แบบ borderless, ignoresMouseEvents = true) สำหรับวาดกรอบและตัวละครแบบคลิกทะลุ 100% และ widgetPanel (NSPanel แบบ .nonactivatingPanel ขนาด 132x28pt) ที่มี 4 ปุ่มไอคอน (Mike, Sulley, Moodtone, Menu)",
+        "acceptance": "ผู้ใช้คลิกและพิมพ์ใน Antigravity ได้ตามปกติโดยไม่ติด overlay และกดสลับสีหน้าหรือ Moodtone บน pill ได้โดยไม่ดึง focus ออกจากหน้าต่างหลัก"
+      },
+      {
+        "id": "REQ-05",
+        "module": "Synchronized 5-Moodtone Preset Engine",
+        "detail": "รวม 5 Moodtones (Fresh Matcha, Hyper Happy, Sleepy Chill, Sweet Peach Kiss, Chaotic Focus) ที่สลับสีกรอบไล่เฉด 3 สี, ลายกราฟฟิตี้ blackbook, อารมณ์ Mike (9 แบบ), ท่าทาง Sulley (จากคลัง 9 สไปรต์ใน Resources) และ 5 theme seeds ของ config.json พร้อมกันในการเรียก applyMood() ครั้งเดียว",
+        "acceptance": "คลิกสลับ Moodtone 1 ครั้งแล้วทั้งกรอบ overlay, แถบ pill, ตัวละคร และธีมภายใน Antigravity App เปลี่ยนโทนสีสอดคล้องกันทั้งหมด"
+      }
+    ],
+    "nonFunctional": [
+      "ลูปติดตามหน้าต่างรันที่ 30fps พร้อมจำกัดการตรวจไฟล์ระบบไม่เกิน 4 ครั้งต่อวินาที (0.25s guard) และอ่าน JSON เฉพาะเมื่อ mtime เปลี่ยนจริง",
+      "การกะพริบตาแบบสุ่มทุก 3.0 ถึง 5.5 วินาที, การกลอกตามองตำแหน่งเมาส์ และวงจร Peek-a-Boo 10 วินาที (smoothstep) สามารถปิดได้จากเมนูเพื่อลดการใช้พลังงาน",
+      "รองรับโหมด --render-preview สำหรับเรนเดอร์ภาพคอมโพสิตแบบ headless (1235x858) ทั้งมุมมอง full และ split เพื่อตรวจตำแหน่งพิกเซลก่อนติดตั้งจริง"
+    ],
+    "securityAndConstraints": [
+      "เขียนไฟล์ ~/.gemini/config/config.json ด้วยสิทธิ์ 0o600 และแทนที่ไฟล์แบบ atomic ผ่าน replaceItemAt เพื่อป้องกันไฟล์คอนฟิกขาดครึ่ง",
+      "รันแบบ single-instance โดยตรวจ runningApplications ด้วย bundleIdentifier (com.maythas.MikeWazowskiFrame) และปิดอินสแตนซ์เก่าก่อนเริ่มใหม่",
+      "ไม่แก้ไฟล์ระบบของ Antigravity และไม่เก็บข้อมูลบทสนทนา อ่านเฉพาะโครงสร้างสถานะ pane และ mtime ของไฟล์เท่านั้น"
+    ]
+  },
+  "functionArchitecture": [
+    {
+      "name": "VSIX Color Theme & Token System (mike-wazowski-pastel-light)",
+      "layer": "Layer 1 · IDE Theme",
+      "trigger": "ผู้ใช้เลือกธีม Mike Wazowski Pastel Light ใน Antigravity IDE",
+      "pipeline": "package.json ลงทะเบียน uiTheme: vs -> โหลดไฟล์ color-theme.json -> แมป 476 UI colors + 23 TextMate rules + 17 semanticTokenColors เข้า workbench และ editor",
+      "apis": "VS Code / Antigravity Theme Extension API",
+      "storage": "ไฟล์ JSON แบบ static ภายในแพ็กเกจ VSIX",
+      "resilience": "กำหนด fallback scope ครบทั้ง TextMate และ semantic tokens เพื่อให้ภาษาที่ไม่มี semantic provider ยังคงสีอ่านง่าย"
+    },
+    {
+      "name": "AntigravityLayoutWatcher & ResponsiveLayout (main.swift)",
+      "layer": "Layer 2 · Geometry Engine",
+      "trigger": "AppDelegate.tick() เรียกทุก 1/30 วินาทีเมื่อ Antigravity อยู่ด้านหน้า",
+      "pipeline": "ตรวจ 0.25s throttle -> เช็ก mtime ของ app_storage.json และ conversations/*.db-wal -> parse auxPaneWidth และ aux-pane-v2-session -> คำนวณ LayoutMetrics (sidebarW, splitX, composerRight, pillRect, graffitiX)",
+      "apis": "Foundation FileManager, JSONSerialization, CGWindowListCopyWindowInfo",
+      "storage": "Read-only app_storage.json และสถานะ lastPaneSignatures ในหน่วยความจำ",
+      "resilience": "หากอ่านไฟล์ไม่สำเร็จหรือหน้าต่างแคบกว่าเกณฑ์ จะใช้ค่า layout ล่าสุดและซ่อน pill/graffiti อัตโนมัติไม่ให้ทับปุ่มแอปหลัก"
+    },
+    {
+      "name": "Dual-Window CoreGraphics Renderer & Pill (BorderOverlayView, TopBarWidgetView)",
+      "layer": "Layer 2 · Native Overlay UI",
+      "trigger": "เฟรมวาด 30fps, เหตุการณ์เมาส์ hover/click บน pill หรือการสลับหน้าต่าง",
+      "pipeline": "อัปเดตตำแหน่ง borderWindow (ignoresMouseEvents=true) และ widgetPanel (.nonactivatingPanel) -> lerp ตำแหน่งแนวนอน (0.24) -> วาดกรอบไล่สี, กราฟฟิตี้ blackbook, เวกเตอร์ Mike 9 อารมณ์ และสไปรต์ Sulley PNG",
+      "apis": "AppKit (NSWindow, NSPanel, NSStatusBar), CoreGraphics (CGContext, CGGradient, CGMutablePath)",
+      "storage": "UserDefaults (ThemePrefs) และ PNG sprites ใน Bundle.main Resources",
+      "resilience": "ซ่อนหน้าต่าง overlay ทันทีเมื่อผู้ใช้สลับไปแอปอื่น และไม่แย่ง keyboard focus เมื่อคลิกปุ่มบนแถบไอคอน"
+    },
+    {
+      "name": "MoodCatalog Atomic Config Sync & Preview CLI (MoodCatalog, renderPreview)",
+      "layer": "Cross-Layer Sync & Verification",
+      "trigger": "ผู้ใช้เลือก Moodtone ใหม่ หรือรันไบนารีพร้อมแฟล็ก --render-preview",
+      "pipeline": "อัปเดต moodIndex, defaultMikeExpr, defaultSulleyPose -> อ่าน ~/.gemini/config/config.json -> อัปเดต userSettings.customThemeSeedsLight (5 seeds) -> เขียน .tmp (chmod 0600) -> replaceItemAt",
+      "apis": "Foundation Data, JSONSerialization, NSBitmapImageRep",
+      "storage": "~/.gemini/config/config.json และไฟล์ PNG preview สำหรับทดสอบ",
+      "resilience": "หาก config.json ยังไม่มีหรือ parse ไม่ได้จะข้ามการเขียนอย่างปลอดภัยโดยไม่ทำให้ overlay ล่ม"
+    }
+  ],
+  "codeDesign": {
+    "summary": "แก้โจทย์การตกแต่ง IDE และ Desktop App โดยไม่ดัดแปลงไบนารีแอปหลัก แยกงานเป็น 2 ชั้นที่ประสานกัน: ชั้นแรกใช้ VSIX Theme JSON (476 UI tokens + 23 syntax rules) คู่กับการซิงก์ 5 theme seeds ลง config.json แบบ atomic และชั้นที่สองใช้ Swift/AppKit แยกหน้าต่างวาดคลิกทะลุออกจากแถบปุ่ม non-activating พร้อมเฝ้าดู app_storage.json เพื่อปรับพิกัดแบบ responsive ตาม Aux Pane จริง",
+    "stack": [
+      "Swift",
+      "AppKit",
+      "CoreGraphics",
+      "VS Code / Antigravity VSIX",
+      "JSON Color Theme",
+      "macOS CGWindowList",
+      "UserDefaults"
+    ],
+    "sections": [
+      {
+        "title": "1. ResponsiveLayout & mtime-Gated app_storage.json Watcher",
+        "language": "swift",
+        "explanation": "แทนที่จะยึดพิกัดตัวละครและปุ่มแบบตายตัว ตัว watcher จะตรวจสอบ modificationDate ของ app_storage.json ไม่เกิน 4 ครั้งต่อวินาที เพื่อตรวจจับความกว้าง Aux Pane จริงและคำนวณพิกัดของกล่องแชต แถบปุ่ม และลายกราฟฟิตี้ใหม่โดยไม่ทับปุ่มควบคุมของหน้าต่าง",
+        "steps": [
+          "กรองการอ่านดิสก์ด้วย throttle 0.25 วินาที และอ่านไฟล์เฉพาะเมื่อ mtime ของ app_storage.json หรือไฟล์ conversation เปลี่ยน",
+          "ดึง auxPaneWidth (บีบให้อยู่ในช่วง 25% ถึง 78%) และตรวจว่า conversation ล่าสุดมี activeTabId หรือ overviewPanelOpen หรือไม่",
+          "คำนวณ composerRight, pillRect และ graffitiX แยกชัดเจนระหว่างโหมดแชตเต็มจอกับโหมดเปิด Aux Pane ด้านขวา พร้อม flag ซ่อนอัตโนมัติเมื่อพื้นที่ไม่พอ"
+        ],
+        "code": "// MikeWazowskiFrame/main.swift (sanitized layout & watcher pattern)\nstruct ResponsiveLayout {\n    var auxPaneOpen: Bool = false\n    var auxPanePercent: CGFloat = 0.50 // clamped to 0.25 ... 0.78\n    var isIDE: Bool = false\n\n    func computeMetrics(for rect: CGRect) -> LayoutMetrics {\n        let sidebarW: CGFloat = (rect.width < 700) ? 0.0 : min(256.0, rect.width * 0.22)\n        let mainW = max(240.0, rect.width - sidebarW)\n        let effectiveAuxOpen = auxPaneOpen && !isIDE && rect.width >= 760\n        let auxW: CGFloat = effectiveAuxOpen ? max(280.0, min(mainW - 260.0, mainW * auxPanePercent)) : 0.0\n        let splitX: CGFloat = rect.width - auxW\n        let chatW = max(220.0, splitX - sidebarW)\n\n        let composerW = effectiveAuxOpen ? max(180.0, chatW - 28.0) : min(760.0, max(240.0, chatW - 72.0))\n        let composerRight = sidebarW + (chatW + composerW) / 2.0\n\n        let pillW: CGFloat = 132.0\n        let pillX = effectiveAuxOpen\n            ? max(splitX + 160.0, rect.width - 80.0 - pillW)\n            : max(500.0, rect.width - 208.0 - pillW)\n        let showPill = effectiveAuxOpen ? (auxW >= 300.0) : (rect.width >= 680.0 && pillX >= sidebarW + 220.0)\n        let graffitiX = effectiveAuxOpen ? (pillX - 122.0) : (pillX - 126.0)\n        let showGraffiti = showPill && (effectiveAuxOpen ? graffitiX >= splitX + 235.0 : graffitiX >= sidebarW + 360.0)\n        // Returns LayoutMetrics used by BorderOverlayView and TopBarWidgetView\n        return LayoutMetrics(winScale: max(0.76, min(1.12, rect.width / 1235.0)), sidebarW: sidebarW,\n            auxPaneOpen: effectiveAuxOpen, auxW: auxW, splitX: splitX, chatLeft: sidebarW,\n            chatRight: splitX, chatW: chatW, composerRight: composerRight,\n            composerScale: max(0.76, min(1.0, chatW / 440.0)),\n            pillRect: CGRect(x: pillX, y: rect.height - 34.0, width: pillW, height: 28.0),\n            showPill: showPill, graffitiX: graffitiX, showGraffiti: showGraffiti)\n    }\n}",
+        "why": "ลดภาระ CPU และดิสก์ให้เกือบเป็นศูนย์ขณะรออยู่เบื้องหลัง และทำให้องค์ประกอบทั้งหมดเลื่อนรับการเปิดปิด Aux Pane ได้แม่นยำไม่บังปุ่มแอปหลัก"
+      },
+      {
+        "title": "2. Dual-Window Architecture & Atomic 5-Seed Config Sync",
+        "language": "swift",
+        "explanation": "แยกชั้นแสดงผลที่ไม่รับคลิกออกจากแถบปุ่มไอคอนแบบ non-activating เพื่อไม่รบกวนการพิมพ์โค้ด และซิงก์ค่าสี 5 seed ของ Moodtone ที่เลือกลง config.json ด้วยการเขียนไฟล์ชั่วคราวแบบ atomic พร้อมกำหนดสิทธิ์ 0600",
+        "steps": [
+          "สร้าง borderWindow ตั้งค่า ignoresMouseEvents = true เพื่อวาดกรอบและตัวละครแบบคลิกทะลุทั้งหมด",
+          "สร้าง widgetPanel เป็น NSPanel แบบ .nonactivatingPanel เพื่อรับคลิกสลับ Mike, Sulley, Moodtone และเมนูโดยไม่แย่ง focus จาก Antigravity",
+          "เมื่อผู้ใช้สลับ Moodtone เรียก syncAntigravityConfig() อัปเดตเฉพาะ userSettings.themeMode และ customThemeSeedsLight แล้วแทนที่ไฟล์แบบ atomic"
+        ],
+        "code": "// MikeWazowskiFrame/main.swift (sanitized dual-window & atomic config sync)\nstatic func syncAntigravityConfig(for mood: Moodtone) {\n    let path = NSString(string: \"~/.gemini/config/config.json\").expandingTildeInPath\n    guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)),\n          var root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {\n        return\n    }\n    var us = root[\"userSettings\"] as? [String: Any] ?? [:]\n    us[\"themeMode\"] = \"THEME_MODE_LIGHT\"\n    us[\"customThemeSeedsLight\"] = [\n        \"background\": mood.agyBg,\n        \"primary\": mood.agyPrimary,\n        \"foregroundOverride\": mood.agyFg,\n        \"primaryForegroundOverride\": mood.agyPrimaryFg,\n        \"codeForegroundOverride\": mood.agyCodeFg\n    ]\n    root[\"userSettings\"] = us\n    guard let out = try? JSONSerialization.data(withJSONObject: root, options: [.prettyPrinted, .sortedKeys]) else { return }\n    let tmp = path + \".tmp\"\n    try? out.write(to: URL(fileURLWithPath: tmp), options: .atomic)\n    try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: tmp)\n    _ = try? FileManager.default.replaceItemAt(URL(fileURLWithPath: path), withItemAt: URL(fileURLWithPath: tmp))\n}",
+        "why": "รักษาความปลอดภัยของไฟล์คอนฟิกผู้ใช้ด้วยสิทธิ์ 0600 และป้องกันไฟล์พังจากการเขียนพร้อมกัน ขณะซิงก์ธีมทั้ง 2 แอปให้เปลี่ยนโทนพร้อมกัน"
+      },
+      {
+        "title": "3. Antigravity IDE VSIX Theme Tokens & App 5-Seed Contract",
+        "language": "json",
+        "explanation": "โครงสร้างสีของส่วนขยาย VSIX (476 UI tokens, 23 TextMate rules, 17 semanticTokenColors) ถูกจับคู่เฉดสีเดียวกับชุด customThemeSeedsLight ใน config.json เพื่อให้สายตาไม่ต้องปรับตัวเมื่อสลับระหว่าง Antigravity App และ Antigravity IDE",
+        "steps": [
+          "ไล่ระดับความสว่างของพื้นผิวมินต์ไลม์จาก editor (#F8FCF5) ไป sidebar (#EEF8E6), activity bar (#DCF2CB), title bar (#D2EFC0) และ status bar (#BDE89B)",
+          "ใช้สีเขียวเข้ม #1F3622 เป็นตัวอักษรหลัก (คอนทราสต์ 12.58:1 บน editor) และใช้ teal (#0D9488 / #0D7D72) เป็นจุดนำสายตาของ active state กับชื่อคลาส",
+          "จับคู่ 5 seed สีของ Moodtone Fresh Matcha (#F3FAF1 / #2A9288 / #1E352F / #FAFFFC / #765FB0) เข้ากับ config.json ของ Antigravity App"
+        ],
+        "code": "{\n  \"ideThemeSummary\": {\n    \"name\": \"Mike Wazowski Pastel Light\",\n    \"type\": \"light\",\n    \"semanticHighlighting\": true,\n    \"counts\": { \"colors\": 476, \"tokenColors\": 23, \"semanticTokenColors\": 17 },\n    \"coreColors\": {\n      \"editor.background\": \"#F8FCF5\",\n      \"editor.foreground\": \"#1F3622\",\n      \"sideBar.background\": \"#EEF8E6\",\n      \"activityBar.background\": \"#DCF2CB\",\n      \"titleBar.activeBackground\": \"#D2EFC0\",\n      \"statusBar.background\": \"#BDE89B\",\n      \"window.activeBorder\": \"#65C43F\",\n      \"sash.hoverBorder\": \"#14B8A6\"\n    }\n  },\n  \"appConfigSync\": {\n    \"themeMode\": \"THEME_MODE_LIGHT\",\n    \"customThemeSeedsLight\": {\n      \"background\": \"#F3FAF1\",\n      \"primary\": \"#2A9288\",\n      \"foregroundOverride\": \"#1E352F\",\n      \"primaryForegroundOverride\": \"#FAFFFC\",\n      \"codeForegroundOverride\": \"#765FB0\"\n    }\n  }\n}",
+        "why": "ใช้โครงสร้าง JSON มาตรฐานของทั้งสองระบบโดยตรง จึงอัปเดตและขยายชุดสีใหม่ได้ง่ายโดยไม่ต้องแก้โค้ดแกนกลาง"
+      }
+    ]
+  }
+}

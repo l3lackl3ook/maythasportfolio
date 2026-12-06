@@ -1,0 +1,604 @@
+/* Visual Tech Stack & Connected App Ecosystem
+ * Matches portfolio-reader.css tokens (--paper, --surface, --ink, --muted, --blue, --warm, --line, --sans, --mono).
+ */
+
+.stack-showcase {
+  display: grid;
+  gap: clamp(32px, 4.4vw, 56px);
+  margin: clamp(18px, 2.8vw, 32px) 0 clamp(24px, 3.8vw, 40px);
+  min-width: 0;
+}
+
+.stack-showcase > * {
+  min-width: 0;
+}
+
+/* Intro lead + factual telemetry strip */
+.stack-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px clamp(20px, 3.5vw, 44px);
+  min-width: 0;
+}
+
+.stack-lead {
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.62;
+  max-width: 60ch;
+}
+
+.stack-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.stack-metric {
+  min-width: 0;
+  padding: 11px 12px 11px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--warm);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #16263a, #0c1728 84%);
+  box-shadow: inset 0 1px 0 rgba(177, 219, 255, 0.06), 0 8px 20px rgba(2, 6, 16, 0.24);
+}
+
+.stack-metric b {
+  display: block;
+  font: 650 clamp(1.32rem, 2vw, 1.72rem)/1.05 var(--mono);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.stack-metric span {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* Shared section headers */
+.stack-block-head {
+  display: grid;
+  gap: 7px;
+  margin-bottom: clamp(16px, 2vw, 22px);
+  min-width: 0;
+}
+
+.stack-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 0.76rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.stack-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--warm);
+  flex: 0 0 auto;
+}
+
+.stack-block-head h2 {
+  font-size: clamp(1.48rem, 2.5vw, 2.2rem);
+  font-weight: 660;
+  letter-spacing: -0.045em;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.stack-block-desc {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.58;
+  max-width: 68ch;
+}
+
+/* Part A: Connected Production Workflows */
+.stack-pipelines {
+  min-width: 0;
+}
+
+.stack-pipe-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.stack-pipe-card {
+  min-width: 0;
+  padding: clamp(15px, 2.1vw, 22px);
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #17273b, #0c1728 82%);
+  box-shadow: inset 0 1px 0 rgba(177, 219, 255, 0.06), 0 8px 22px rgba(2, 6, 16, 0.24);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stack-pipe-card:hover {
+  border-color: rgba(137, 230, 255, 0.56);
+  box-shadow: inset 0 1px 0 rgba(137, 230, 255, 0.14), 0 10px 26px rgba(1, 7, 19, 0.4);
+}
+
+.stack-pipe-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(50, 67, 91, 0.72);
+  min-width: 0;
+}
+
+.stack-pipe-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stack-pipe-num {
+  flex: 0 0 auto;
+  font: 600 0.76rem/1 var(--mono);
+  color: var(--blue);
+  padding: 4px 7px;
+  border: 1px solid rgba(137, 230, 255, 0.34);
+  border-radius: 6px;
+  background: rgba(137, 230, 255, 0.08);
+}
+
+.stack-pipe-title {
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  font-weight: 660;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.stack-pipe-note {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.stack-pipe-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 6px;
+  min-width: 0;
+}
+
+.stack-pipe-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.stack-pipe-step:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin-inline: 1px 3px;
+  border-right: 1.75px solid rgba(137, 230, 255, 0.62);
+  border-top: 1.75px solid rgba(137, 230, 255, 0.62);
+  transform: rotate(45deg);
+}
+
+.stack-pipe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 6px 11px 6px 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(71, 99, 132, 0.78);
+  background: linear-gradient(155deg, rgba(22, 39, 62, 0.94), rgba(10, 20, 36, 0.97));
+  box-shadow: inset 0 1px 0 rgba(190, 230, 255, 0.08);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stack-pipe-chip:hover {
+  border-color: var(--blue);
+  box-shadow: inset 0 1px 0 rgba(137, 230, 255, 0.22), 0 6px 16px rgba(2, 9, 22, 0.44);
+}
+
+.stack-pipe-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #091322;
+  border: 1px solid rgba(137, 230, 255, 0.18);
+}
+
+.stack-pipe-icon img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  display: block;
+}
+
+.stack-pipe-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* Part B: Complete Platform & Skill Ecosystem Grid */
+.stack-ecosystem {
+  min-width: 0;
+}
+
+.stack-group-list {
+  display: grid;
+  gap: clamp(16px, 2.3vw, 24px);
+  min-width: 0;
+}
+
+.stack-group {
+  min-width: 0;
+  padding: clamp(16px, 2.2vw, 24px);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, #142336, #0b1626 84%);
+  box-shadow: inset 0 1px 0 rgba(177, 219, 255, 0.05), 0 8px 22px rgba(2, 6, 16, 0.22);
+}
+
+.stack-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(50, 67, 91, 0.72);
+  min-width: 0;
+}
+
+.stack-group-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stack-group-index {
+  flex: 0 0 auto;
+  font: 600 0.78rem/1 var(--mono);
+  color: var(--blue);
+}
+
+.stack-group-title {
+  font-size: clamp(1.06rem, 1.5vw, 1.3rem);
+  font-weight: 670;
+  letter-spacing: -0.03em;
+  line-height: 1.28;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.stack-group-count {
+  flex: 0 0 auto;
+  font: 600 0.75rem/1 var(--mono);
+  color: #cdefff;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(137, 230, 255, 0.3);
+  background: rgba(137, 230, 255, 0.08);
+  white-space: nowrap;
+}
+
+.stack-tile-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.stack-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(58, 79, 108, 0.82);
+  background: linear-gradient(155deg, rgba(20, 35, 56, 0.88), rgba(11, 21, 37, 0.94));
+  box-shadow: inset 0 1px 0 rgba(186, 224, 255, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.stack-tile:hover {
+  border-color: rgba(137, 230, 255, 0.84);
+  background: linear-gradient(155deg, rgba(26, 46, 74, 0.94), rgba(13, 25, 44, 0.98));
+  box-shadow: inset 0 1px 0 rgba(137, 230, 255, 0.2), 0 10px 22px rgba(2, 8, 20, 0.44);
+}
+
+.stack-tile-badge {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: radial-gradient(circle at 30% 20%, rgba(137, 230, 255, 0.13), rgba(7, 15, 29, 0.96) 76%);
+  border: 1px solid rgba(110, 156, 198, 0.34);
+  box-shadow: inset 0 1px 0 rgba(210, 240, 255, 0.14), 0 4px 10px rgba(2, 6, 16, 0.35);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stack-tile:hover .stack-tile-badge {
+  border-color: rgba(137, 230, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(137, 230, 255, 0.26), 0 0 14px rgba(104, 220, 255, 0.18);
+}
+
+.stack-tile-badge img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+
+.stack-tile-copy {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.stack-tile-name {
+  font-size: 0.92rem;
+  font-weight: 660;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.stack-tile-role {
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+/* Transition into .notes-index below */
+.stack-index-lead {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  margin-bottom: 0;
+}
+
+/* Thai typography adjustments */
+html[lang="th"] .stack-block-head h2,
+html[lang="th"] .stack-pipe-title,
+html[lang="th"] .stack-group-title,
+html[lang="th"] .stack-tile-name {
+  letter-spacing: -0.01em;
+  line-height: 1.32;
+}
+
+html[lang="th"] .stack-eyebrow {
+  font-family: var(--sans);
+  font-weight: 650;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+html[lang="th"] .stack-group-count {
+  font-family: var(--sans);
+  font-weight: 620;
+}
+
+/* Elevation hover only on fine pointer + motion enabled */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stack-pipe-chip:hover,
+  .stack-tile:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Tablet breakpoint */
+@media (max-width: 850px) {
+  .stack-intro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Mobile breakpoint (390px target: zero horizontal overflow) */
+@media (max-width: 640px) {
+  .stack-showcase {
+    gap: 28px;
+  }
+
+  .stack-metrics {
+    gap: 8px;
+  }
+
+  .stack-metric {
+    padding: 9px 9px 9px 11px;
+  }
+
+  .stack-metric b {
+    font-size: 1.22rem;
+  }
+
+  .stack-metric span {
+    font-size: 0.72rem;
+  }
+
+  .stack-pipe-card {
+    padding: 14px;
+    border-radius: 13px;
+  }
+
+  .stack-pipe-head {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+
+  .stack-pipe-track {
+    gap: 7px 5px;
+  }
+
+  .stack-pipe-step {
+    gap: 5px;
+  }
+
+  .stack-pipe-step:not(:last-child)::after {
+    width: 5px;
+    height: 5px;
+    margin-inline: 0 2px;
+  }
+
+  .stack-pipe-chip {
+    gap: 6px;
+    padding: 5px 9px 5px 6px;
+    border-radius: 9px;
+  }
+
+  .stack-pipe-icon {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+
+  .stack-pipe-icon img {
+    width: 15px;
+    height: 15px;
+  }
+
+  .stack-pipe-name {
+    font-size: 0.79rem;
+  }
+
+  .stack-group {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  .stack-group-head {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+
+  .stack-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stack-tile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px 10px;
+  }
+
+  .stack-tile-copy {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .stack-tile-name {
+    font-size: 0.85rem;
+  }
+
+  .stack-tile-role {
+    font-size: 0.74rem;
+    line-height: 1.36;
+  }
+}
+
+/* Extra-narrow screens (<350px) */
+@media (max-width: 349px) {
+  .stack-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-tile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-tile {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .stack-pipe-card,
+  .stack-pipe-chip,
+  .stack-tile,
+  .stack-tile-badge {
+    transition: none !important;
+  }
+
+  .stack-pipe-chip:hover,
+  .stack-tile:hover {
+    transform: none !important;
+  }
+}
+
+/* Award badge accent (Alibaba Cloud Workshop & recognitions) */
+.project-kind.project-kind-award {
+  color: #fde68a;
+  border-color: rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.11);
+}
+.case-intro .project-kind {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(137, 230, 255, 0.08);
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.case-intro .project-kind.project-kind-award {
+  color: #fde68a;
+  border-color: rgba(250, 204, 21, 0.48);
+  background: rgba(250, 204, 21, 0.12);
+}

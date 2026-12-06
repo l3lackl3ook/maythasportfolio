@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"work": 9, "projects": 9, "university": 8}
+CATEGORIES = {"work": 9, "projects": 11, "university": 8}
 
 
 @contextmanager
@@ -266,6 +266,8 @@ def check_galleries(browser, url):
     page.goto(url, wait_until="domcontentloaded")
     for case, cover in [("ootd", "assets/projects/ootd-home.webp"),
                         ("qoder", "assets/projects/qoder-trendlens/radar.webp"),
+                        ("antigravity-theme", "assets/projects/antigravity-theme/full-matcha.webp"),
+                        ("claude-lofi", "assets/projects/claude-lofi/backdrop-scene.webp"),
                         ("cloudbar", "assets/projects/cloudbar-tour/entrance.webp"),
                         ("nexus", "assets/projects/nexusnote/workspace-qa.webp"),
                         ("smart-tv", "assets/projects/smart-tv/dashboard-home.webp"),
@@ -280,7 +282,7 @@ def check_galleries(browser, url):
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",7), ("case-cloudbar",14), ("case-health-research",4), ("case-tiger-booking",7),
                        ("case-search",18), ("case-arena",23), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
-                       ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
+                       ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-antigravity-theme",5), ("case-claude-lofi",2), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
         entry = page.locator("#" + key)
         if count > 1 and key not in {"journey-credentials", "case-intern-film"}:
@@ -343,7 +345,10 @@ def check_design_guides(browser, url):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     for proj, view, heading in [("case-search", "requirements", "ข้อกำหนดระบบ"),
                                 ("case-ai-chat", "design", "ออกแบบโค้ดและ AI"),
-                                ("case-snooplens", "architecture", "สถาปัตยกรรม")]:
+                                ("case-snooplens", "architecture", "สถาปัตยกรรม"),
+                                ("case-antigravity-theme", "design", "ออกแบบโค้ดและ AI"),
+                                ("case-claude-lofi", "architecture", "สถาปัตยกรรม"),
+                                ("case-qoder", "requirements", "ข้อกำหนดระบบ")]:
         page.goto(url + f"assets/projects/system-design/index.html?project={proj}&view={view}")
         expect(page.locator("#sections a[aria-current]")).to_contain_text(heading)
         expect(page.locator("#view .spec-card").first).to_be_visible()
@@ -393,9 +398,15 @@ def check_mobile(browser, url):
     page.locator('[data-lang="en"]').tap()
     page.reload()
     expect(page.locator("html")).to_have_attribute("lang","en")
-    for target in ("directory","work","projects","university","case-thaiwatsadu","case-mustherd-screens","case-sql-lab","case-dencrm","case-marketing","case-tiger-line","case-search","case-one-life","profile","contact"):
+    for target in ("directory","work","projects","university","stack","case-antigravity-theme","case-claude-lofi","case-qoder","case-thaiwatsadu","case-mustherd-screens","case-sql-lab","case-dencrm","case-marketing","case-tiger-line","case-search","case-one-life","profile","contact"):
         page.goto(url+"#"+target,wait_until="domcontentloaded")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), target
+    page.goto(url + "#stack", wait_until="networkidle")
+    stack_imgs = page.locator("#stack .stack-showcase img")
+    assert stack_imgs.count() >= 100
+    assert stack_imgs.evaluate_all("async imgs => (await Promise.all(imgs.map(async im => { im.loading = 'eager'; if (!im.complete) await new Promise((res, rej) => { im.onload = res; im.onerror = rej; }); return im.naturalWidth > 0; }))).every(Boolean)")
+    page.goto(url + "#case-qoder", wait_until="domcontentloaded")
+    expect(page.locator("#case-qoder .project-kind-award")).to_be_visible()
     page.close()
     plain = browser.new_page(java_script_enabled=False)
     plain.goto(url + "#case-dencrm", wait_until="domcontentloaded")

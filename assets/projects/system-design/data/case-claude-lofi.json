@@ -1,0 +1,215 @@
+{
+  "id": "case-claude-lofi",
+  "title": "Claude Code UI Mod · 420 lofi",
+  "sources": [
+    "lofi-420/.claude-plugin/plugin.json",
+    "lofi-420/hooks/hooks.json",
+    "lofi-420/hooks/register.tsx",
+    "lofi-420/hooks/scene.ts",
+    "lofi-420/hooks/art.ts",
+    "lofi-420/hooks/make-colors.d.ts",
+    "lofi-420/hooks/make-colors.js"
+  ],
+  "stores": [
+    {
+      "name": "Claude Code Plugin Manifest & Hook Registry",
+      "engine": "JSON Manifest · Claude Code Mod Loader",
+      "source": ".claude-plugin/plugin.json · hooks/hooks.json",
+      "note": "ไฟล์ลงทะเบียนปลั๊กอิน lofi-420 เวอร์ชัน 0.2.0 และจุดเข้าโมดูล hook ที่ Claude Code โหลดตอนเริ่มเซสชัน",
+      "tables": [
+        {
+          "name": "PluginManifest",
+          "description": "ข้อมูลประจำตัวของปลั๊กอินและรายการโมดูล hook ที่รันใน Claude Code",
+          "pk": [],
+          "fields": [
+            {"name": "name", "type": "string", "width": "", "description": "ชื่อปลั๊กอิน lofi-420", "key": "ID", "nullable": false},
+            {"name": "version", "type": "string", "width": "", "description": "เวอร์ชันปัจจุบัน 0.2.0", "key": "", "nullable": false},
+            {"name": "description", "type": "string", "width": "", "description": "คำอธิบายธีมมืดโทนเขียวเข้มพร้อมห้อง lofi ฝนตกและข้อกำหนดปลอดสีชมพู", "key": "", "nullable": false},
+            {"name": "hooks.modules", "type": "string[]", "width": "", "description": "รายการโมดูลที่ลงทะเบียนใน hooks/hooks.json ([\"./register.tsx\"])", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Perceptual Dark-Green Palette & ThemeSetArgs",
+      "engine": "makeColors() LCH Compiler & Contrast Auditor",
+      "source": "hooks/register.tsx · hooks/make-colors.js",
+      "note": "ระบบสร้างชุดสีโหมดมืดทั้งหมดจาก anchor และ role seed ในปริภูมิสี LCH พร้อมตรวจคอนทราสต์ทุกคู่สีล่วงหน้าผ่าน checkColors()",
+      "tables": [
+        {
+          "name": "makeColors() Palette Definition",
+          "description": "นิยามสีโหมดมืดของ 420 lofi ที่บังคับเงื่อนไขปลอดสีชมพู (ใช้สีดินเผาแทนแดงอมชมพู)",
+          "pk": [],
+          "fields": [
+            {"name": "label / only", "type": "string / enum", "width": "", "description": "ป้ายชื่อ 420 lofi และจำกัดเฉพาะโหมดมืด (only: \"dark\")", "key": "", "nullable": false},
+            {"name": "roles.accent", "type": "Hex", "width": "", "description": "สีเขียวหยก #3f9a6f สำหรับปุ่มและสถานะเน้นหลัก", "key": "", "nullable": false},
+            {"name": "roles.danger", "type": "Hex", "width": "", "description": "สีดินเผา #b5532a แทนสีแดงอมชมพู เพื่อคุมกฎปลอดสีชมพูทุกจุด", "key": "", "nullable": false},
+            {"name": "roles.success / warning / pro", "type": "Hex / RoleSpec", "width": "", "description": "success #6a9a3a (dark stop 400: #7cad4a), warning seed #b98428 (fillShade: 300), pro #7d6cc4", "key": "", "nullable": false},
+            {"name": "dark.gray.anchors", "type": "Record<string, Hex>", "width": "", "description": "ระดับพื้นผิว 4 ชั้น (surface-0: #121915, surface-1: #161d18, surface-2: #1a221c, surface-3: #1e2620) และสีตัวอักษร 3 ชั้น (text-primary: #e2e8d5 คอนทราสต์ 14.24:1, text-secondary: #b9c3ae, text-muted: #97a28e)", "key": "", "nullable": false},
+            {"name": "dark.git", "type": "Record<GitState, Hex>", "width": "", "description": "สีสถานะ Git 7 แบบที่ปลอดสีชมพูทั้งหมด (added #8fcf7a, removed #e5875a, modified #e3b65a, merged #b3a3f0, closed #e88a62, conflicting #eb9a4d, draft #a3ad9c)", "key": "", "nullable": false},
+            {"name": "LOOK.backdrop", "type": "BackdropConfig", "width": "", "description": "ผูก scene ชื่อ lofi-420-room กับเอฟเฟกต์กระจก glass: { blur: 6, opacity: 0.5 } และ overrideColorScheme: \"dark\"", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Spinner Memoization & Procedural SVG Scene",
+      "engine": "In-Memory Map & Pure Deterministic SVG String",
+      "source": "hooks/register.tsx · hooks/scene.ts · hooks/art.ts",
+      "note": "สถานะในหน่วยความจำระหว่างเซสชันสำหรับล็อกคำสถานะต่อ requestId และโครงสร้างฉาก SVG ขนาด 1600x1000 ที่สร้างแบบ deterministic",
+      "tables": [
+        {
+          "name": "SpinnerState & SceneAssets",
+          "description": "โครงสร้างเก็บคำสถานะสองภาษาและค่าคงที่ของฉากหลังแบบไม่พึ่งไฟล์รูปภายนอก",
+          "pk": [],
+          "fields": [
+            {"name": "picked (Map<string, string>)", "type": "Map", "width": "", "description": "แคชคำสถานะตามคีย์ ${requestId}:${mode} เพื่อไม่ให้ข้อความในแถว Spinner สุ่มเปลี่ยนทุกเฟรมที่ redraw", "key": "MemoKey", "nullable": false},
+            {"name": "WORDS[mode]", "type": "Record<Mode, string[]>", "width": "", "description": "คลังคำสถานะภาษาไทย/อังกฤษ 23 คำ ครอบคลุม 5 โหมด (thinking, requesting, tool-input, tool-use, responding)", "key": "", "nullable": false},
+            {"name": "SCENE_SVG", "type": "string (SVG)", "width": "", "description": "เวกเตอร์ห้อง lofi ขนาด viewBox 0 0 1600 1000 พร้อม CSS keyframes เฉพาะ transform และ opacity, responsive aspect-ratio media queries และ prefers-reduced-motion", "key": "", "nullable": false},
+            {"name": "rnd(i, salt)", "type": "Pure Hash Function", "width": "", "description": "ฟังก์ชันแฮชเชิงตรีโกณมิติแบบ deterministic ใน art.ts เพื่อให้ตำแหน่ง trichome, glint และ bokeh คงที่ทุกครั้งที่โหลด", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": [
+    ["Claude Code Mod Loader", "อ่าน .claude-plugin/plugin.json และ hooks/hooks.json", "hooks/register.tsx"],
+    ["hooks/register.tsx", "คอมไพล์พาเลตต์และตรวจคอนทราสต์ด้วย makeColors()", "LOOK ThemeSetArgs & problems[]"],
+    ["Event: session.start", "เรียก $.theme.set(LOOK) และตรวจวันที่ is420() / isWednesday()", "Desktop/Terminal Theme & Toast"],
+    ["Event: ui.render (Backdrop)", "จับคู่ scene === lofi-420-room บน desktop และ mobile", "Interactive SVG Backdrop (blur 6, opacity 0.5)"],
+    ["Event: ui.render (Spinner)", "ค้นหาหรือสุ่มคำแล้วแคชด้วยคีย์ requestId:mode ใน Map picked", "แถวสถานะ Agent สองภาษา TH/EN"]
+  ],
+  "architecture": [
+    ["Plugin Manifest (.claude-plugin/plugin.json)", "ลงทะเบียน ./register.tsx ผ่าน hooks/hooks.json", "Claude Code Hook Dispatcher"],
+    ["make-colors.js (LCH Theme Engine)", "สร้าง ramp สี 4 พื้นผิว + 5 roles + 7 git colors พร้อม checkColors()", "Zero-Pink Dark Palette (surface-0 #121915, danger #b5532a)"],
+    ["session.start Hook", "แจ้งเตือนปัญหาคอนทราสต์ (ถ้ามี), ตั้งค่า LOOK และแสดง toast วันพุธ/4:20", "Claude Code Theme & Notification Layer"],
+    ["ui.render Backdrop Hook", "resolve คอมโพเนนต์ Svg แล้วฉีด SCENE_SVG แบบ isInteractive", "GPU-Composited 1600x1000 Rainy Lofi Room"],
+    ["scene.ts + art.ts (Deterministic SVG)", "สร้างฉากฝนตก, เมือง, แมว, ต้นไม้, นาฬิกา 4:20 และแผ่นเสียงด้วย transform/opacity", "GPU-Composited 1600x1000 Rainy Lofi Room"],
+    ["ui.render Spinner Hook", "กรอง message === null และคง step label จริงบน Desktop พร้อม memoize ต่อ requestId", "Flicker-Free Bilingual Agent Spinner"]
+  ],
+  "limits": [
+    "ธีม 420 lofi (v0.2.0) ออกแบบเฉพาะโหมดมืด (only: 'dark', overrideColorScheme: 'dark') ไม่รองรับโหมดสว่าง",
+    "Backdrop SVG ทำงานเฉพาะบนพื้นผิว desktop และ mobile ส่วน terminal ใช้เฉพาะชุดสีและข้อความ Spinner สองภาษา",
+    "Map picked สำหรับ memoize คำสถานะของ Spinner อยู่ในหน่วยความจำต่อเซสชัน ไม่มีการเขียนไฟล์หรือฐานข้อมูล",
+    "การออกแบบสีทั้งหมดปลอดสีชมพูโดยตั้งค่า danger เป็นสีดินเผา #b5532a และสีลบไฟล์ของ Git เป็นส้มดินเผา #e5875a เพื่อให้ตรงกับข้อกำหนดสีวันพุธ"
+  ],
+  "requirements": {
+    "problem": "การปรับแต่งหน้าตา Claude Code ด้วยสีที่เลือกเองมักตกหลุมพรางคอนทราสต์ต่ำจน Desktop ปฏิเสธการวาดธีม, ฉากหลังแอนิเมชันที่ใช้สมบัติ layout ทำให้กิน CPU ระหว่างเขียนโค้ด และ Spinner ที่สุ่มคำใหม่ทุกครั้งที่ React redraw จะกระพริบจนอ่านไม่ทันหรือไปทับชื่อขั้นตอนจริงอย่าง Creating notes.md",
+    "objective": "สร้าง Claude Code UI Mod แบบปลั๊กอินที่คอมไพล์พาเลตต์มืดโทนเขียวเข้มปลอดสีชมพูผ่านตัวตรวจคอนทราสต์ในตัว ฉีดฉากหลัง SVG ห้อง lofi ฝนตกที่เรนเดอร์บน GPU compositor และสลับข้อความสถานะ Agent สองภาษาไทย/อังกฤษแบบไม่กระพริบ",
+    "users": [
+      "นักพัฒนาที่ใช้ Claude Code ทั้งบน Desktop App, Mobile และ Terminal",
+      "ผู้ที่ต้องการธีมมืดโทนเขียวเข้มสบายตาปลอดสีชมพูพร้อมบรรยากาศ lofi"
+    ],
+    "functional": [
+      {
+        "id": "REQ-01",
+        "module": "Perceptual Dark-Green Palette & Zero-Pink Enforcement",
+        "detail": "กำหนดชุดสีผ่าน makeColors() ในโหมดมืดเท่านั้น โดยปักหมุด surface-0 (#121915) ถึง surface-3 (#1e2620), accent (#3f9a6f), terracotta danger (#b5532a แทนแดงอมชมพู), success (#6a9a3a), warning (#b98428), pro (#7d6cc4) และสี git ทั้ง 7 สถานะ พร้อมอ่านผล problems[] จากตัวตรวจคอนทราสต์",
+        "acceptance": "text-primary (#e2e8d5) บน surface-0 (#121915) ได้คอนทราสต์ 14.24:1, ไม่มีค่าสีชมพูในชุดสี และหากมีคู่สีต่ำกว่า 3:1 ระบบแจ้ง toast ทันทีตอนเริ่มเซสชัน"
+      },
+      {
+        "id": "REQ-02",
+        "module": "Session Lifecycle & Date-Aware Toast Hook",
+        "detail": "ฮุก session.start เรียก $.theme.set(LOOK) เพื่อตั้งค่าสี โหมดมืด และ backdrop glass (blur: 6, opacity: 0.5) พร้อมแสดงสถานะเหตุผลใน status bar หากตั้งธีมไม่สำเร็จ และตรวจปฏิทินเพื่อแสดง toast พิเศษในวันที่ 20 เมษายน (is420) หรือทุกวันพุธ (isWednesday)",
+        "acceptance": "เปิดเซสชันใหม่แล้วธีมและกระจกฉากหลังทำงานอัตโนมัติโดยไม่ต้องตั้งค่าซ้ำ และไม่บล็อก pipeline เพราะคืน next(e) เสมอ"
+      },
+      {
+        "id": "REQ-03",
+        "module": "GPU-Composited Interactive Backdrop Hook",
+        "detail": "ฮุก ui.render (component: Backdrop) ตรวจว่า scene คือ lofi-420-room และพื้นผิวเป็น desktop หรือ mobile จากนั้น resolve คอมโพเนนต์ Svg เพื่อส่ง SCENE_SVG ขนาด 1600x1000 แบบ isInteractive ที่มีฝนตก, เส้นขอบฟ้าเมือง, แมว, นาฬิกา 4:20, แผ่นเสียงหมุน, ต้น monstera และกระถาง indica",
+        "acceptance": "แอนิเมชันทั้งหมดใช้เฉพาะ CSS transform และ opacity เพื่อให้รันบน GPU compositor พร้อม @media aspect-ratio ปรับเฟรมซ้าย/ขวาและหยุดการเคลื่อนไหวเมื่อเปิด prefers-reduced-motion: reduce"
+      },
+      {
+        "id": "REQ-04",
+        "module": "Per-RequestId Memoized Bilingual Spinner Hook",
+        "detail": "ฮุก ui.render (component: Spinner) แคชคำสถานะใน Map picked ด้วยคีย์ ${e.requestId}:${e.props.mode} ครอบคลุม 5 โหมด (thinking, requesting, tool-input, tool-use, responding) โดยข้ามเมื่อ e.props.message !== null และบน desktop จะแทนที่เฉพาะคำว่างเปล่าอย่าง Working เท่านั้น",
+        "acceptance": "คำสถานะภาษาไทย/อังกฤษไม่กระพริบเปลี่ยนคำระหว่าง redraw ของเฟรม และไม่ทับข้อความบอกขั้นตอนจริงบน Desktop"
+      }
+    ],
+    "nonFunctional": [
+      "ฉาก SVG ถูกประกอบเป็น string บริสุทธิ์ด้วยฟังก์ชันแฮช deterministic rnd(i, salt) จึงไม่มี network call, ไม่มีไฟล์รูปภายนอก และวาดได้ภาพเดิมทุกครั้ง",
+      "แยกเลเยอร์ Responsive ด้วย @media (max-aspect-ratio) ตั้งแต่ 3/2 ถึง 3/4 และ (min-aspect-ratio) 9/5 ถึง 21/10 เพื่อให้องค์ประกอบซ้ายและมุมขวาไม่ถูกตัดตกขอบจอกว้างหรือจอแคบ",
+      "รองรับ prefers-reduced-motion: reduce โดยปิด animation ทุกคลาสและคงความโปร่งแสงของควันกับฝุ่นแสงไว้อย่างเหมาะสม"
+    ],
+    "securityAndConstraints": [
+      "ไม่เก็บหรือส่งข้อมูลโค้ดและข้อความผู้ใช้ไปยังภายนอก ทำงานผ่าน official Claude Code plugin hook API เท่านั้น",
+      "ไม่ดัดแปลงไฟล์ generated make-colors.js เพื่อรักษาความเข้ากันได้กับตัวตรวจ schema และคอนทราสต์ของระบบธีมหลัก",
+      "ส่งต่อ event ด้วย next(e) ทุกกรณีที่ไม่ตรงเงื่อนไข เพื่อไม่ให้ขัดจังหวะปลั๊กอินหรือคอมโพเนนต์อื่นของ Claude Code"
+    ]
+  },
+  "functionArchitecture": [
+    {
+      "name": "Perceptual Theme Compiler (hooks/register.tsx, hooks/make-colors.js)",
+      "layer": "Theme Generation",
+      "trigger": "ตอนโมดูล register.tsx ถูกโหลดเข้าสู่ Claude Code",
+      "pipeline": "ส่งนิยามสี dark-only + roles + gray anchors + git colors เข้า makeColors() -> แปลง ramp ด้วยปริภูมิสี LCH -> รัน checkColors() ตรวจรูปร่างและคอนทราสต์ >= 3:1 / 4.5:1 -> ได้ { theme, problems }",
+      "apis": "makeColors() / checkColors() LCH Theme Engine",
+      "storage": "Immutable frozen theme object ในหน่วยความจำ",
+      "resilience": "คืนรายการ problems[] แบบระบุชื่อคู่สีที่ตกเกณฑ์ เพื่อให้แจ้งเตือนก่อนใช้งานจริง"
+    },
+    {
+      "name": "Session Start & Calendar Hook (on('session.start'))",
+      "layer": "Session Lifecycle",
+      "trigger": "เปิดเซสชันใหม่ใน Claude Code",
+      "pipeline": "ตรวจ problems ที่เริ่มด้วย Desktop won't paint -> เรียก $.theme.set(LOOK) -> แสดง status หาก !set.isDrawn -> ตรวจ is420(now) / isWednesday(now) เพื่อยิง $.ui.toast -> คืน next(e)",
+      "apis": "Claude Code Plugin API ($.theme.set, $.ui.toast, $.ui.status)",
+      "storage": "Stateless (อ้างอิง Date ปัจจุบัน)",
+      "resilience": "หาก surface ไม่รองรับการวาดธีมจะแสดงเหตุผลผ่าน $.ui.status และคืน next(e) ให้เซสชันทำงานต่อได้"
+    },
+    {
+      "name": "Interactive Rainy Room Backdrop (on('ui.render', Backdrop), scene.ts, art.ts)",
+      "layer": "Visual Surface",
+      "trigger": "คอมโพเนนต์ Backdrop เรนเดอร์บน desktop หรือ mobile",
+      "pipeline": "ตรวจ e.props.scene === 'lofi-420-room' และ surface -> เรียก $.ui.resolve(e) เพื่อดึง Svg -> เรนเดอร์ SCENE_SVG (1600x1000) ที่รวมองค์ประกอบจาก art.ts พร้อม glass blur 6 / opacity 0.5",
+      "apis": "Claude Code UI Render Hook ($.ui.resolve, <Svg isInteractive />)",
+      "storage": "Pure string constants ในโมดูล scene.ts และ art.ts",
+      "resilience": "ข้ามการฉีด SVG บน terminal หรือเมื่อ scene ไม่ตรงกัน และหยุดแอนิเมชันอัตโนมัติตาม prefers-reduced-motion"
+    },
+    {
+      "name": "Memoized Bilingual Spinner Hook (on('ui.render', Spinner))",
+      "layer": "Agent Status UI",
+      "trigger": "ทุกครั้งที่แถวสถานะ Spinner ของ Claude Code ทำการ redraw",
+      "pipeline": "ข้ามเมื่อ message !== null -> บน non-terminal ข้ามถ้า word !== 'Working' -> อ่านหรือสุ่มคำจาก WORDS[mode] แล้วเก็บลง Map picked[requestId:mode] -> ส่งต่อ props ใหม่ให้ next()",
+      "apis": "Claude Code UI Render Hook (Spinner props: requestId, mode, word, message)",
+      "storage": "In-memory Map<string, string> ใน closure ของ register()",
+      "resilience": "มีค่า fallback 'vibing' หากรายการคำว่าง และรักษาคำอธิบายขั้นตอนจริงบน Desktop ไม่ให้ถูกแทนที่"
+    }
+  ],
+  "codeDesign": {
+    "summary": "สถาปัตยกรรมปลั๊กอินขนาดกะทัดรัดที่แยกความรับผิดชอบออกเป็น 3 ชั้นชัดเจน: (1) การสร้างชุดสีและตรวจคอนทราสต์เชิงรับรู้ด้วย makeColors() ภายใต้กฎปลอดสีชมพู, (2) การผูก lifecycle และ UI render hooks ที่เคารพบริบทของแต่ละ surface (desktop/mobile/terminal) พร้อม memoization กันกระพริบ, และ (3) การสร้างฉากหลัง SVG แบบ deterministic ที่รันแอนิเมชันเฉพาะ transform และ opacity บน GPU compositor",
+    "stack": [
+      "TypeScript",
+      "TSX",
+      "Claude Code Plugin Hooks",
+      "LCH Color Compiler (make-colors.js)",
+      "Deterministic Procedural SVG",
+      "CSS Compositor Animations"
+    ],
+    "sections": [
+      {
+        "title": "1. Zero-Pink Perceptual Palette & Hook Registration (Backdrop + Memoized Spinner)",
+        "language": "tsx",
+        "explanation": "register.tsx รวมการสร้างธีมโหมดมืดผ่าน makeColors(), การตั้งค่ากระจกฉากหลังตอนเริ่มเซสชัน, การฉีด <Svg isInteractive> สำหรับ Backdrop และการแทนที่คำสถานะบน Spinner โดยใช้ Map แคชตาม requestId:mode เพื่อไม่ให้ข้อความกระพริบระหว่าง redraw",
+        "steps": [
+          "นิยาม roles และ gray anchors ในโหมดมืด โดยกำหนด danger เป็นสีดินเผา #b5532a และสี git ที่ไม่มีสีชมพู",
+          "ใน session.start ตั้งธีม LOOK (blur: 6, opacity: 0.5) พร้อมแจ้งเตือนเมื่อคอนทราสต์มีปัญหาหรือตรงวันพุธ/4:20",
+          "ใน Backdrop hook ตรวจ scene และ surface ก่อนคืน <Svg isInteractive> ส่วน Spinner hook แคชคำตาม requestId:mode และคง step text บน Desktop"
+        ],
+        "code": "// hooks/register.tsx (verified architecture)\nimport type { Register, ThemeSetArgs } from 'claude-code'\nimport { makeColors } from './make-colors.js'\nimport { SCENE_SVG } from './scene'\n\nexport const { theme, problems } = makeColors({\n  label: '420 lofi',\n  only: 'dark',\n  roles: {\n    accent: '#3f9a6f',\n    danger: '#b5532a', // terracotta, zero-pink constraint\n    success: '#6a9a3a',\n    warning: { seed: '#b98428', fillShade: 300 },\n    pro: '#7d6cc4',\n  },\n  dark: {\n    roles: { success: { stops: { 400: '#7cad4a' } } },\n    gray: {\n      anchors: {\n        'surface-0': '#121915', 'surface-1': '#161d18', 'surface-2': '#1a221c', 'surface-3': '#1e2620',\n        'text-primary': '#e2e8d5', 'text-secondary': '#b9c3ae', 'text-muted': '#97a28e',\n      },\n    },\n  },\n})\n\nexport const LOOK: ThemeSetArgs = {\n  colors: theme,\n  overrideColorScheme: 'dark',\n  backdrop: { scene: 'lofi-420-room', glass: { blur: 6, opacity: 0.5 } },\n}\n\nexport const register: Register = on => {\n  const picked = new Map<string, string>()\n  const wordFor = (agent: string, mode: Mode) => {\n    const key = `${agent}:${mode}`\n    const had = picked.get(key)\n    if (had !== undefined) return had\n    const list = WORDS[mode]\n    const word = list[Math.floor(Math.random() * list.length)] ?? 'vibing'\n    picked.set(key, word)\n    return word\n  }\n\n  on('ui.render', { component: 'Backdrop' }, ($, e, next) => {\n    if (e.props.scene !== 'lofi-420-room' || (e.surface !== 'desktop' && e.surface !== 'mobile')) {\n      return next(e)\n    }\n    const { Svg } = $.ui.resolve(e)\n    return <Svg source={SCENE_SVG} alt=\"Rainy dark green lofi room\" isInteractive />\n  })\n\n  on('ui.render', { component: 'Spinner' }, ($, e, next) => {\n    if (e.props.message !== null) return next(e)\n    if (e.surface !== 'terminal' && e.props.word !== 'Working') return next(e)\n    return next({ ...e, props: { ...e.props, word: wordFor(e.requestId, e.props.mode) } })\n  })\n}",
+        "why": "ใช้ Map ใน closure ของ register แยกคีย์ตาม requestId และ mode ช่วยป้องกันข้อความกระพริบทุกเฟรมและไม่ไปลบข้อความบอกขั้นตอนการทำงานจริงบน Desktop"
+      },
+      {
+        "title": "2. Deterministic Procedural SVG & GPU-Composited Animation Rules",
+        "language": "typescript",
+        "explanation": "ฉากหลัง 1600x1000 ใน scene.ts และ art.ts ไม่ใช้ Math.random() และไม่พึ่งภาพบิตแมปภายนอก แต่สร้างรายละเอียดซ้ำได้ทุกครั้งด้วยฟังก์ชันแฮช rnd(i, salt) พร้อมบังคับให้แอนิเมชันทุกตัวเปลี่ยนเฉพาะ transform และ opacity เพื่อหลีกเลี่ยง layout/paint thrashing",
+        "steps": [
+          "ใช้ฟังก์ชัน rnd(i, salt) จาก sin() เพื่อวางตำแหน่งเกล็ดแสง, เม็ดฝน และไฟหน้าต่างเมืองแบบ deterministic",
+          "กำหนด @keyframes ทั้งหมด (ฝนตก, แผ่นเสียงหมุน, ลมพัดใบไม้, หายใจของแมว, แสงกระพริบ) ให้แก้เฉพาะ transform และ opacity เท่านั้น",
+          "เพิ่ม @media (max-aspect-ratio) และ (min-aspect-ratio) เพื่อเลื่อนหรือย่อกลุ่ม .left และ .corner ให้พอดีทุกสัดส่วนหน้าต่าง และปิดแอนิเมชันเมื่อผู้ใช้เปิด prefers-reduced-motion"
+        ],
+        "code": "// hooks/art.ts + hooks/scene.ts (verified deterministic SVG & GPU rules)\nconst rnd = (i: number, salt: number) => {\n  const v = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453\n  return v - Math.floor(v)\n}\n\n// Seamless rain loop: draw each streak twice (offset +520) and translate on GPU\nconst rain = Array.from({ length: 34 }, (_, i) => {\n  const x = 1080 + ((i * 53) % 470)\n  const y = ((i * 97) % 520) - 520\n  const len = 18 + ((i * 13) % 22)\n  return `<line x1=\"${x}\" y1=\"${y}\" x2=\"${x - 5}\" y2=\"${y + len}\"/>` +\n         `<line x1=\"${x}\" y1=\"${y + 520}\" x2=\"${x - 5}\" y2=\"${y + 520 + len}\"/>`\n}).join('')\n\n// Compositor-only CSS inside SCENE_SVG (viewBox=\"0 0 1600 1000\")\nconst COMPOSITOR_CSS = `\n  .rainfall { animation: fall 1.6s linear infinite }\n  .spin { transform-box: fill-box; transform-origin: 50% 50%; animation: spin 8s linear infinite }\n  @keyframes fall { from { transform: translate(0, 0) } to { transform: translate(-26px, 520px) } }\n  @keyframes spin { to { transform: rotate(360deg) } }\n  @media (max-aspect-ratio: 3/4) { .left { display: none } .corner { transform: translate(-425px, 0) scale(.5) } }\n  @media (prefers-reduced-motion: reduce) { .rainfall, .spin { animation: none } }\n`",
+        "why": "ทำให้ฉากหลังที่ซับซ้อนทำงานลื่นบน Desktop App โดยไม่แย่ง CPU จากตัว Agent และเคารพการตั้งค่าลดการเคลื่อนไหวของระบบปฏิบัติการ"
+      }
+    ]
+  }
+}

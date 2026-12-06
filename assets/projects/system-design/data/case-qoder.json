@@ -1,1 +1,276 @@
-{"id":"case-qoder","title":"TrendLens · เวิร์กช็อป Qoder","stores":[],"flow":[["ผู้ใช้","พิมพ์คำค้นหรือเลือกคำแนะนำ","TrendLens Radar"],["TrendLens Radar","ส่งคำค้น","POST /api/trend"],["ผลการค้นหา","แสดงคะแนน แรงส่ง หัวข้อที่กำลังโต และกลุ่มเป้าหมาย","แดชบอร์ด"],["แดชบอร์ด","สลับผลชุดเดิมเป็นข้อความเพื่อคัดลอก","มุมมองเทอร์มินัล"]],"architecture":[["หน้าเว็บ HTML และ JavaScript","เรียก API ด้วย fetch","FastAPI"],["FastAPI","ขอผลพร้อมแหล่งอ้างอิงผ่าน Vertex AI","Gemini และ Google Search"],["FastAPI","สร้างผลตัวอย่างจากคำค้นเมื่อบริการภายนอกใช้ไม่ได้","fallback_trend"],["ผล JSON","แสดงกราฟและรายงานข้อความ","TrendLens Radar"]],"limits":["ภาพหน้าจอมาจากโค้ดเวิร์กช็อปวันที่ 5 กันยายน 2569 ที่กู้จากประวัติ Qoder แล้วรันบนเครื่อง","หน้าแรกแสดงชุดตัวอย่างกาแฟ ส่วนการค้นหา “มัทฉะ” ตอบกลับในโหมดตัวอย่าง (grounded=false) ตัวเลขในภาพเป็นข้อมูลสาธิต","การค้นหาคำนวณผลต่อคำขอ ส่วน SQLite ของแอปถูกเตรียมตอนเริ่มเซิร์ฟเวอร์"],"requirements":{"problem":"นักการตลาดไทยต้องการเครื่องมือพิมพ์คีย์เวิร์ดแล้วเห็นคะแนนเทรนด์ หัวข้อขาขึ้น และข้อเสนอแนะกลุ่มเป้าหมายทันทีภายในเวิร์กช็อป Alibaba Cloud Qoder","objective":"สร้างแอป TrendLens Radar ที่รับคำค้นภาษาไทย คำนวณ Trend Score แสดงหัวข้อเติบโตและคำแนะนำแคมเปญกลุ่มเป้าหมายได้ครบภายในเวลาเวิร์กช็อป","users":["นักการตลาดดิจิทัลและผู้เข้าร่วมเวิร์กช็อป"],"functional":[{"id":"REQ-01","module":"Thai Keyword Trend Scoring","detail":"รับคำค้นภาษาไทย แสดง Trend Score, rising topics และกราฟเปรียบเทียบ","acceptance":"แสดงผลครบในหน้าแดชบอร์ดเดียว"},{"id":"REQ-02","module":"Audience & Action Recommendation","detail":"แปลผลเทรนด์เป็นกลุ่มเป้าหมายและแนวทางลงมือทำแคมเปญ","acceptance":"ทีมการตลาดนำไปต่อยอดบรีฟงานได้ทันที"}],"nonFunctional":["พัฒนาและเดโมใช้งานจริงในเวลาจำกัดของเวิร์กช็อป"],"securityAndConstraints":["ไม่เก็บข้อมูลส่วนบุคคลของผู้ค้นหา"]},"functionArchitecture":[{"name":"TrendLens Radar UI & Analyzer","layer":"Web App","trigger":"ผู้ใช้พิมพ์คีย์เวิร์ดภาษาไทย","pipeline":"รับคำค้น -> วิเคราะห์คะแนนเทรนด์และหัวข้อรอง -> แสดงกราฟ + แผนปฏิบัติการกลุ่มเป้าหมาย","apis":"Web API / AI Summarizer","storage":"Client/Session State","resilience":"แสดงข้อความสถานะชัดเจนเมื่อไม่มีผลลัพธ์"}],"codeDesign":{"summary":"ออกแบบแดชบอร์ดคีย์เวิร์ดแบบโฟกัส 3 ส่วน (Score -> Rising Topics -> Audience Actions) เพื่อให้เปลี่ยนข้อมูลค้นหาเป็นการตัดสินใจแคมเปญได้ในหน้าจอเดียว","stack":["TypeScript","Modern Web UI","Alibaba Cloud Qoder Workflow"],"sections":[{"title":"Keyword-to-Action Pipeline","language":"typescript","explanation":"จัดโครงสร้างผลลัพธ์เป็น 3 ก้อนคงที่เพื่อเรนเดอร์การ์ดและกราฟได้สม่ำเสมอ","steps":["Normalize คำค้นภาษาไทย","คำนวณคะแนนเทรนด์ 0-100 และแยกหัวข้อขาขึ้น","สรุป audience action cards"],"code":"interface TrendReport {\n  keyword: string;\n  trendScore: number; // 0..100\n  risingTopics: Array<{ label: string; growthPct: number }>;\n  audienceActions: string[];\n}","why":"โครงสร้างข้อมูลชัดเจนทำให้พัฒนาและทดสอบ UI ได้ไวในกรอบเวลาเวิร์กช็อป"}]}}
+{
+  "id": "case-qoder",
+  "title": "TrendLens · Alibaba Cloud Qoder Workshop (Award-Winning Project)",
+  "sources": [
+    "HelloQoder/pyproject.toml",
+    "HelloQoder/app/main.py",
+    "HelloQoder/app/config.py",
+    "HelloQoder/app/providers/vertex.py",
+    "HelloQoder/app/security.py",
+    "HelloQoder/app/prompts/personas.py",
+    "HelloQoder/app/store/db.py",
+    "HelloQoder/app/audit.py",
+    "HelloQoder/app/demo_routes.py",
+    "HelloQoder/static/app.js"
+  ],
+  "stores": [
+    {
+      "name": "TrendLens / Molty · data/molty.sqlite",
+      "engine": "SQLite 3 (stdlib sqlite3 · WAL mode · PRAGMA foreign_keys=ON)",
+      "source": "app/store/db.py · app/audit.py",
+      "note": "ใช้ stdlib sqlite3 โดยไม่พึ่ง ORM เพื่อคุมขนาด dependency, เตรียมตารางแบบ idempotent ตอนเริ่ม FastAPI lifespan ด้วยเวลา ISO-8601 โซน Asia/Bangkok และบังคับกฎ PDPA ห้ามเก็บรูปใบหน้า, ไฟล์ภาพ, base64 หรือ secret ลงฐานข้อมูลเด็ดขาด",
+      "tables": [
+        {
+          "name": "sessions",
+          "description": "หัวข้อห้องสนทนาของ Molty (1 แถวต่อ 1 แชต) พร้อมดัชนี idx_sessions_updated_at (updated_at DESC)",
+          "pk": ["id"],
+          "fields": [
+            {"name": "id", "type": "TEXT", "width": "", "description": "รหัสห้องสนทนา", "key": "PK", "nullable": false},
+            {"name": "title", "type": "TEXT", "width": "", "description": "ชื่อหัวข้อของห้องแชต", "key": "", "nullable": false},
+            {"name": "provider", "type": "TEXT", "width": "", "description": "ชื่อค่ายโมเดลที่ใช้ เช่น vertex", "key": "", "nullable": false},
+            {"name": "model", "type": "TEXT", "width": "", "description": "รหัสโมเดล เช่น gemini-2.5-flash หรือ gemini-3.5-flash", "key": "", "nullable": false},
+            {"name": "created_at", "type": "TEXT", "width": "", "description": "เวลาสร้างห้องในรูปแบบ ISO-8601 โซน Asia/Bangkok", "key": "", "nullable": false},
+            {"name": "updated_at", "type": "TEXT", "width": "", "description": "เวลาอัปเดตล่าสุด (มีดัชนีเรียง DESC)", "key": "INDEX", "nullable": false}
+          ]
+        },
+        {
+          "name": "messages",
+          "description": "ประวัติข้อความในห้องแชต พร้อมดัชนี idx_messages_session_created (session_id, created_at)",
+          "pk": ["id"],
+          "fields": [
+            {"name": "id", "type": "INTEGER", "width": "", "description": "ลำดับข้อความอัตโนมัติ (AUTOINCREMENT)", "key": "PK", "nullable": false},
+            {"name": "session_id", "type": "TEXT", "width": "", "description": "อ้างอิง sessions.id แบบ ON DELETE CASCADE", "key": "FK", "nullable": false},
+            {"name": "role", "type": "TEXT", "width": "", "description": "บทบาทผู้ส่ง (CHECK role IN ('user','assistant'))", "key": "", "nullable": false},
+            {"name": "content", "type": "TEXT", "width": "", "description": "เนื้อหาข้อความสนทนาภาษาไทย/อังกฤษ", "key": "", "nullable": false},
+            {"name": "provider", "type": "TEXT", "width": "", "description": "ชื่อค่ายโมเดลที่สร้างข้อความตอบกลับ", "key": "", "nullable": true},
+            {"name": "model", "type": "TEXT", "width": "", "description": "ชื่อโมเดลที่ใช้ตอบในเทิร์นนั้น", "key": "", "nullable": true},
+            {"name": "products_json", "type": "TEXT", "width": "", "description": "JSON เก็บรหัสและข้อมูลสินค้าที่แนะนำ (ไม่เก็บรูปหรือ base64)", "key": "", "nullable": true},
+            {"name": "is_error", "type": "INTEGER", "width": "", "description": "แฟล็ก 0/1 ระบุว่าข้อความเป็นสถานะข้อผิดพลาดหรือไม่ (ค่าเริ่มต้น 0)", "key": "", "nullable": false},
+            {"name": "created_at", "type": "TEXT", "width": "", "description": "เวลาบันทึกข้อความในโซน Asia/Bangkok", "key": "INDEX", "nullable": false}
+          ]
+        },
+        {
+          "name": "profile",
+          "description": "โปรไฟล์ผู้ใช้แบบแถวเดียว (CHECK id=1) เก็บเฉพาะผลลัพธ์ข้อความสรุปตามนโยบาย PDPA แบบ ephemeral biometric ไม่เก็บไฟล์รูปหรือ base64",
+          "pk": ["id"],
+          "fields": [
+            {"name": "id", "type": "INTEGER", "width": "", "description": "บังคับค่าคงที่ id = 1 เพื่อมีโปรไฟล์เดียวต่ออินสแตนซ์", "key": "PK", "nullable": false},
+            {"name": "loved_name", "type": "TEXT", "width": "", "description": "ชื่อเรียกที่ผู้ใช้ต้องการให้ Molty ใช้", "key": "", "nullable": true},
+            {"name": "gender", "type": "TEXT", "width": "", "description": "ข้อมูลเพศสำหรับปรับคำแนะนำสไตล์", "key": "", "nullable": true},
+            {"name": "age_range", "type": "TEXT", "width": "", "description": "ช่วงอายุของผู้ใช้", "key": "", "nullable": true},
+            {"name": "style_brief", "type": "TEXT", "width": "", "description": "สรุปสไตล์การแต่งตัวที่ชอบ", "key": "", "nullable": true},
+            {"name": "face_shape", "type": "TEXT", "width": "", "description": "ข้อความสรุปรูปหน้า (เช่น รูปไข่) โดยทิ้งไฟล์ภาพทันทีหลังโมเดลวิเคราะห์เสร็จ", "key": "", "nullable": true},
+            {"name": "skin_depth", "type": "TEXT", "width": "", "description": "ระดับความเข้มสีผิวในรูปข้อความ", "key": "", "nullable": true},
+            {"name": "skin_undertone", "type": "TEXT", "width": "", "description": "โทนสีผิวในรูปข้อความ", "key": "", "nullable": true},
+            {"name": "budget_tier", "type": "TEXT", "width": "", "description": "ระดับงบประมาณที่ผู้ใช้เลือก", "key": "", "nullable": true},
+            {"name": "updated_at", "type": "TEXT", "width": "", "description": "เวลาอัปเดตโปรไฟล์ล่าสุด (Asia/Bangkok ISO-8601)", "key": "", "nullable": true}
+          ]
+        },
+        {
+          "name": "memories",
+          "description": "ความจำข้ามเซสชันแบบ key/value (ห้ามเก็บ secret ลงคอลัมน์ value)",
+          "pk": ["id"],
+          "fields": [
+            {"name": "id", "type": "INTEGER", "width": "", "description": "รหัสอัตโนมัติ (AUTOINCREMENT)", "key": "PK", "nullable": false},
+            {"name": "key", "type": "TEXT", "width": "", "description": "คีย์ความจำที่ไม่ซ้ำกัน (UNIQUE)", "key": "UNIQUE", "nullable": false},
+            {"name": "value", "type": "TEXT", "width": "", "description": "ข้อความบริบทที่ต้องการจดจำข้ามเซสชัน", "key": "", "nullable": false},
+            {"name": "source", "type": "TEXT", "width": "", "description": "ที่มาของความจำ (CHECK source IN ('user','auto'))", "key": "", "nullable": false},
+            {"name": "updated_at", "type": "TEXT", "width": "", "description": "เวลาอัปเดตล่าสุด (Asia/Bangkok ISO-8601)", "key": "", "nullable": false}
+          ]
+        },
+        {
+          "name": "audit_log",
+          "description": "บันทึกประวัติการเรียกใช้ tool และการตัดสินใจ โดย detail_json ต้องผ่าน app.security.redact() ก่อนบันทึกเสมอ",
+          "pk": ["id"],
+          "fields": [
+            {"name": "id", "type": "INTEGER", "width": "", "description": "รหัสลำดับบันทึก (AUTOINCREMENT)", "key": "PK", "nullable": false},
+            {"name": "ts", "type": "TEXT", "width": "", "description": "เวลาเกิดเหตุการณ์ในโซน Asia/Bangkok", "key": "", "nullable": false},
+            {"name": "actor", "type": "TEXT", "width": "", "description": "ผู้ดำเนินการ เช่น user, molty หรือ system", "key": "", "nullable": true},
+            {"name": "tool", "type": "TEXT", "width": "", "description": "ชื่อ tool ที่ถูกเรียกใช้งาน", "key": "", "nullable": true},
+            {"name": "risk", "type": "TEXT", "width": "", "description": "ระดับความเสี่ยง เช่น read, write หรือ purchase", "key": "", "nullable": true},
+            {"name": "target", "type": "TEXT", "width": "", "description": "เป้าหมายที่ถูกกระทำ เช่น รหัสสินค้าหรือ session_id", "key": "", "nullable": true},
+            {"name": "decision", "type": "TEXT", "width": "", "description": "ผลการตัดสินใจ เช่น confirmed, denied หรือ expired", "key": "", "nullable": true},
+            {"name": "result", "type": "TEXT", "width": "", "description": "ผลลัพธ์ย่อ เช่น ok หรือ failed", "key": "", "nullable": true},
+            {"name": "detail_json", "type": "TEXT", "width": "", "description": "รายละเอียด JSON ที่ผ่านการปิดบัง secret ด้วย redact() แล้ว", "key": "", "nullable": true}
+          ]
+        },
+        {
+          "name": "confirmations",
+          "description": "โทเคนยืนยันแบบใช้ครั้งเดียวและมีวันหมดอายุสำหรับ action ที่มีความเสี่ยง",
+          "pk": ["token"],
+          "fields": [
+            {"name": "token", "type": "TEXT", "width": "", "description": "รหัสยืนยันแบบใช้ครั้งเดียว", "key": "PK", "nullable": false},
+            {"name": "session_id", "type": "TEXT", "width": "", "description": "รหัสห้องสนทนาที่ร้องขอการยืนยัน", "key": "", "nullable": true},
+            {"name": "tool", "type": "TEXT", "width": "", "description": "ชื่อ tool ที่รอการยืนยัน", "key": "", "nullable": true},
+            {"name": "args_json", "type": "TEXT", "width": "", "description": "พารามิเตอร์ของคำสั่งที่รอยืนยัน", "key": "", "nullable": true},
+            {"name": "expires_at", "type": "TEXT", "width": "", "description": "เวลาหมดอายุของโทเคน (ISO-8601 Asia/Bangkok)", "key": "", "nullable": false},
+            {"name": "used", "type": "INTEGER", "width": "", "description": "แฟล็ก 0/1 ระบุว่าถูกใช้งานไปแล้วหรือไม่ (ค่าเริ่มต้น 0)", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": [
+    ["ผู้ใช้บนหน้าเว็บ TrendLens (static/app.js)", "เลือกโหมด Trend Radar หรือ Molty Chat", "FastAPI Router (app/main.py)"],
+    ["FastAPI Router (app/main.py)", "POST /api/trend (timeout 25s ใน threadpool)", "Vertex AI Grounded Trend (vertex.py)"],
+    ["Vertex AI Grounded Trend (vertex.py)", "Gemini + Google Search Grounding (JSON schema + clamp)", "TrendLens Dashboard & Terminal Report"],
+    ["Vertex AI Grounded Trend (vertex.py)", "หาก timeout/error สลับใช้ SHA-256 deterministic fallback_trend()", "TrendLens Dashboard & Terminal Report"],
+    ["FastAPI Router (app/main.py)", "POST /api/chat (daemon thread -> asyncio.Queue SSE)", "Vertex AI Stream + Molty Persona"],
+    ["Vertex AI Stream + Molty Persona", "ส่ง SSE frames (meta -> ping -> delta -> done/error) ผ่าน security.safe_error()", "Molty Live Chat UI"]
+  ],
+  "architecture": [
+    ["Zero-Build Vanilla JS UI (static/index.html, app.js)", "เรียก GET /api/health, POST /api/trend และ SSE POST /api/chat", "FastAPI + Uvicorn (Python 3.12)"],
+    ["FastAPI + Uvicorn (Python 3.12)", "บังคับ endpoint ผ่าน 3-Layer FORCED_LOCATION='global' (app/config.py)", "Google Vertex AI SDK (google-genai)"],
+    ["Google Vertex AI SDK (google-genai)", "Google Search Grounding (thinking_budget=0, AFC disabled) + JSON Clamping", "Live Trend Payload / Deterministic SHA-256 Fallback"],
+    ["Google Vertex AI SDK (google-genai)", "generate_content_stream() + 9-Rule MOLTY_SYSTEM_PROMPT (personas.py)", "Daemon-Thread -> asyncio.Queue SSE Streamer"],
+    ["FastAPI + Uvicorn (Python 3.12)", "app/security.py (redact PEM, sk-sp-*, sk-*, AIza*, JWT, Bearer)", "Safe Thai Errors & Redacted Audit Log"],
+    ["FastAPI + Uvicorn (Python 3.12)", "stdlib sqlite3 WAL + FK ON + PDPA Ephemeral-Biometric Policy", "data/molty.sqlite (6 Tables)"]
+  ],
+  "limits": [
+    "พัฒนาด้วย Alibaba Cloud Qoder Agentic IDE และได้รับรางวัลในงาน [Alibaba Cloud Agentic Workshop Series Thailand] Qoder Hands-On Workshop วันที่ 5 กันยายน 2026 (2569) ที่กรุงเทพฯ",
+    "ภาพหน้าจอในหน้าพอร์ตโฟลิโอมาจากการรันแอปเวิร์กช็อปบนเครื่อง โดยคำค้นตัวอย่าง \"กาแฟ\" เป็นชุดข้อมูลตั้งต้น และคำค้น \"มัทฉะ\" แสดงผลผ่านโหมดตัวอย่างแบบ deterministic (grounded=false)",
+    "endpoint GET /api/health จงใจไม่เรียก Vertex AI เพื่อตอบทันทีและไม่เผา quota โดยปิดบัง Project ID ด้วย Settings.project_masked และปิด Qwen provider ไว้เป็นค่าเริ่มต้น (QWEN_ENABLED=false)",
+    "ไฟล์ app/demo_routes.py แยกไว้เป็น router สำรองสำหรับช่วงเดโมระหว่างพัฒนาแกนหลัก ส่วนเซิร์ฟเวอร์จริงใน app/main.py เสิร์ฟทั้ง /api/trend และ /api/chat โดย mount StaticFiles ที่ / เป็นลำดับสุดท้ายเสมอ"
+  ],
+  "requirements": {
+    "problem": "การสร้างแอปวิเคราะห์เทรนด์การตลาดไทยด้วย AI ภายในเวลาจำกัดของเวิร์กช็อปมักสะดุด 4 จุดสำคัญ: โมเดล Gemini 3.x คืน 404 เมื่อ environment เดิมของเครื่องชี้ไปที่ us-central1, การใช้ response_mime_type ร่วมกับ Google Search grounding ทำให้ grounding ล้มเหลว, การเดโมสดบนเวทีพังเมื่อเครือข่ายหรือ API หน่วง, และความเสี่ยงที่ API key (รวมถึงคีย์ Alibaba DashScope Coding Plan sk-sp-*) หรือข้อมูลชีวมิติจะหลุดลง log และไฟล์ SQLite",
+    "objective": "พัฒนา TrendLens (พร้อมผู้ช่วย Molty) ด้วย Alibaba Cloud Qoder Agentic IDE ในงาน [Alibaba Cloud Agentic Workshop Series Thailand] Qoder Hands-On Workshop (5 กันยายน 2026, กรุงเทพฯ) จนได้รับรางวัล โดยออกแบบสถาปัตยกรรม Python 3.12 + FastAPI + Vertex AI ที่ค้นเทรนด์จริงผ่าน Google Search Grounding ได้, สตรีมแชตแบบ SSE แท้, ไม่มีทางคืน HTTP 500 บนเวทีเดโม และคุมความปลอดภัยระดับ secret redaction และ PDPA ตั้งแต่วันแรก",
+    "users": [
+      "นักการตลาดดิจิทัลและทีมคอนเทนต์ไทยที่ต้องการเช็กกระแสพร้อมแผนลงมือทำทันที",
+      "ผู้เข้าร่วมและคณะกรรมการงาน [Alibaba Cloud Agentic Workshop Series Thailand] Qoder Hands-On Workshop"
+    ],
+    "functional": [
+      {
+        "id": "REQ-01",
+        "module": "3-Layer Global Endpoint Guard (app/config.py)",
+        "detail": "ใช้ frozen dataclass Settings + os.environ แทน pydantic-settings พร้อมชั้นป้องกัน 3 ระดับ (.env, run.sh และ property Settings.location ที่คืนค่า FORCED_LOCATION = 'global' เสมอพร้อม log เตือนภาษาไทยเมื่อ shell export ค่า region อื่น) และตั้ง repr=False กับฟิลด์ qwen_api_key",
+        "acceptance": "แม้ host shell จะตั้ง GOOGLE_CLOUD_LOCATION=us-central1 ระบบยังคงชี้ Vertex AI ไปที่ global endpoint เสมอและไม่มี secret หลุดใน log หรือ /api/health"
+      },
+      {
+        "id": "REQ-02",
+        "module": "Google Search Grounded Trend Radar + Never-500 Fallback (POST /api/trend)",
+        "detail": "เรียก Gemini (gemini-2.5-flash / gemini-3.5-flash) พร้อม GoogleSearch tool, thinking_budget=0, automatic_function_calling=disable และจงใจไม่ตั้ง response_mime_type เพื่อไม่ให้ grounding พัง จากนั้นแยก JSON ด้วย _extract_json(), บีบช่วงตัวเลข (_clamp_int), เกลี่ยสัดส่วน audience 3 กลุ่มให้รวมเป็น 100% พอดี และดึง URL จริงจาก grounding_metadata.grounding_chunks",
+        "acceptance": "ตอบภายในกรอบ 25 วินาทีพร้อมแหล่งอ้างอิงจริง และหาก timeout หรือ parse ไม่ผ่านจะคืน HTTP 200 พร้อม payload สำรองแบบ SHA-256 deterministic (grounded=false) ที่ให้ตัวเลขซ้ำเดิมเสมอสำหรับคำค้นเดิม"
+      },
+      {
+        "id": "REQ-03",
+        "module": "Real Token SSE Streaming Chat with Molty Persona (POST /api/chat)",
+        "detail": "เชื่อม sync iterator ของ vertex.stream_chat() ใน daemon thread เข้ากับ asyncio.Queue ผ่าน loop.call_soon_threadsafe() เพื่อปล่อย SSE frames (meta -> : ping -> delta -> done หรือ error) โดยใช้ thinking_budget=0, จำกัดประวัติ 12 ข้อความ (1,200 ตัวอักษร/ข้อความ) และกำกับบุคลิกภาษาไทยด้วย MOLTY_SYSTEM_PROMPT กฎ 9 ข้อ",
+        "acceptance": "ข้อความไหลขึ้นหน้าจอทีละ chunk จริงโดยไม่รอจบประโยค, ตั้ง X-Accel-Buffering: no, หยุด worker thread ทันทีเมื่อผู้ใช้ปิดแท็บ (CancelledError) และตัดสตรีมปลอดภัยเมื่อเกิน CHAT_CHUNK_TIMEOUT_S (90s)"
+      },
+      {
+        "id": "REQ-04",
+        "module": "Secret Redaction, DashScope Key Guard & Safe Error Mapping (app/security.py, app/audit.py)",
+        "detail": "คัดกรอง secret ด้วย regex ที่เรียงจากเฉพาะเจาะจงไปทั่วไป (PEM private key block, Alibaba DashScope Coding Plan key sk-sp-*, sk-*, AIza*, ya29.*, JWT, Bearer header) แปลง exception เป็น error code มาตรฐานพร้อมข้อความภาษาไทยผ่าน safe_error() และ redact detail_json ก่อนบันทึกลง audit_log",
+        "acceptance": "ไม่มี raw traceback, API key หรือ credential หลุดออกไปทาง HTTP response, SSE error event, application log หรือคอลัมน์ detail_json ใน SQLite"
+      },
+      {
+        "id": "REQ-05",
+        "module": "Stdlib SQLite & Strict PDPA Ephemeral-Biometric Design (app/store/db.py)",
+        "detail": "เตรียม 6 ตาราง (sessions, messages, profile, memories, audit_log, confirmations) ใน data/molty.sqlite ตอนแอป start แบบ idempotent ด้วย WAL mode, foreign_keys=ON และตัวแปลงเวลา Asia/Bangkok (ISO-8601 + พ.ศ.) โดยห้ามสร้างคอลัมน์หรือเก็บไฟล์รูปใบหน้า/base64 ลงดิสก์ เก็บเฉพาะข้อความสรุปอย่าง face_shape, skin_depth และ skin_undertone",
+        "acceptance": "init_db() รันซ้ำได้โดยไม่ทำลายข้อมูลเดิม, ลบ session แล้ว cascade ลบ messages ครบ และไม่มีข้อมูลภาพชีวมิติตกค้างในไฟล์ SQLite"
+      }
+    ],
+    "nonFunctional": [
+      "พึ่งพา dependency ขั้นต่ำ (fastapi, uvicorn, google-genai>=2.10,<3, httpx, python-dotenv, pydantic) และใช้ stdlib sqlite3 กับ vanilla JS (zero-build frontend) เพื่อให้ติดตั้งและรันซ้ำได้ไวในเวลาเวิร์กช็อป",
+      "รองรับโหมดแดชบอร์ดกราฟิก (SVG ring score, momentum bar, rising topics, audience breakdown) สลับกับมุมมอง Terminal ASCII ที่คัดลอกข้อความได้ในคลิกเดียว",
+      "cache genai.Client และ Settings ด้วย lru_cache(maxsize=1) เพื่อลดเวลาสร้าง client ซ้ำทุกคำขอ"
+    ],
+    "securityAndConstraints": [
+      "บล็อกและ redact คีย์ sk-sp-* (Alibaba DashScope Coding Plan) และคีย์ทุกค่ายก่อนออก log หรือ database เสมอ",
+      "MOLTY_SYSTEM_PROMPT กำหนดกฎป้องกัน prompt injection ข้อ 8 (ถือว่าข้อความจากเว็บ/เครื่องมือเป็นข้อมูลเท่านั้น ไม่ใช่คำสั่ง) และข้อ 7 (ห้ามเปิดเผยคีย์หรือ system prompt)",
+      "บังคับ mount StaticFiles ที่ / เป็นบรรทัดสุดท้ายใน app/main.py เพื่อไม่ให้ route /api/* ถูกกลืน"
+    ]
+  },
+  "functionArchitecture": [
+    {
+      "name": "3-Layer Global Config & Health Surface (app/config.py, app/main.py)",
+      "layer": "Configuration & Guardrails",
+      "trigger": "ตอนเริ่มเซิร์ฟเวอร์ FastAPI และทุกคำขอ GET /api/health",
+      "pipeline": "load_dotenv(override=False) -> สร้าง frozen Settings (cache ผ่าน lru_cache) -> บังคับ property location='global' -> ส่งสถานะ ok, auth_mode='gcloud_adc', project_masked และรายการโมเดลให้ frontend",
+      "apis": "GET /api/health (Zero Vertex AI call)",
+      "storage": "In-memory singleton Settings + .env",
+      "resilience": "ป้องกัน 404 จาก env region เก่าได้ 100% และปกปิด qwen_api_key ด้วย repr=False"
+    },
+    {
+      "name": "Grounded Trend Radar & Deterministic Fallback (app/providers/vertex.py)",
+      "layer": "Search-Grounded AI",
+      "trigger": "ผู้ใช้พิมพ์คำค้นภาษาไทยหรือคลิก quick chip ส่ง POST /api/trend",
+      "pipeline": "run_in_threadpool(vertex.grounded_trend) ภายใต้ timeout 25s -> Gemini + GoogleSearch (thinking_budget=0, AFC off) -> _extract_json() -> _clamp_int / _clean_topics / _clean_audience (sum=100) -> ดึง URL จาก grounding_metadata",
+      "apis": "Google Vertex AI (google-genai: gemini-2.5-flash / gemini-3.5-flash + GoogleSearch tool)",
+      "storage": "Stateless per-request JSON response",
+      "resilience": "Never-500: ทุก exception หรือ timeout สลับเป็น fallback_trend() ที่คำนวณจาก SHA-256 ของคำค้นทันทีเพื่อให้เดโมเดินต่อได้"
+    },
+    {
+      "name": "Thread-Bridged SSE Molty Chat (app/main.py, app/prompts/personas.py)",
+      "layer": "Realtime Streaming AI",
+      "trigger": "ผู้ใช้ส่งข้อความสนทนาผ่าน POST /api/chat",
+      "pipeline": "build_history() sanitize role และจำกัด 12 ข้อความ/1200c -> daemon thread อ่าน client.models.generate_content_stream() -> ส่งเข้า asyncio.Queue -> yield SSE meta, ping, delta และ done/error",
+      "apis": "Google Vertex AI Streaming API (thinking_budget=0, max_output_tokens=2048)",
+      "storage": "SQLite schema พร้อมรองรับ sessions / messages ใน data/molty.sqlite",
+      "resilience": "ตรวจ CHAT_CHUNK_TIMEOUT_S (90s), จับ BaseException แปลงเป็น safe_error SSE event และตั้ง threading.Event stop เมื่อผู้ใช้ยกเลิก"
+    },
+    {
+      "name": "Secret Redactor, Audit Trail & PDPA SQLite Store (app/security.py, app/audit.py, app/store/db.py)",
+      "layer": "Security & Persistence",
+      "trigger": "ทุกครั้งที่เกิด error, บันทึก audit_log หรือเตรียมฐานข้อมูลตอน lifespan start",
+      "pipeline": "redact() กรอง PEM/sk-sp-*/sk-*/AIza*/ya29.*/JWT/Bearer -> classify_error() แปลงเป็น code และข้อความไทย -> write_audit() ลง SQLite WAL -> init_db() สร้าง 6 ตารางโดยไม่มีคอลัมน์ภาพ/base64",
+      "apis": "Python stdlib sqlite3, re, zoneinfo (Asia/Bangkok)",
+      "storage": "data/molty.sqlite (sessions, messages, profile, memories, audit_log, confirmations)",
+      "resilience": "init_db() และ write_audit() จับ error ไม่ให้ขัดขวางการ start หรือ request หลักของแอป"
+    }
+  ],
+  "codeDesign": {
+    "summary": "สถาปัตยกรรม Backend-First ที่สร้างด้วย Alibaba Cloud Qoder Agentic IDE และคว้ารางวัลในงาน Qoder Hands-On Workshop (5 กันยายน 2026, กรุงเทพฯ): แยกชั้นความรับผิดชอบชัดเจนใน Python 3.12 + FastAPI ได้แก่ (1) 3-Layer Global Endpoint Guard สำหรับ Vertex AI, (2) Google Search Grounding พร้อมตัว sanitize JSON และ SHA-256 fallback ที่ไม่มีทาง 500, (3) สะพานเชื่อม sync stream สู่ async SSE แท้, และ (4) ระบบ secret redaction + SQLite แบบ PDPA ephemeral-biometric",
+    "stack": [
+      "Python 3.12",
+      "FastAPI",
+      "Uvicorn",
+      "Google Vertex AI (google-genai)",
+      "Gemini 2.5 / 3.5 Flash",
+      "Google Search Grounding",
+      "Server-Sent Events (SSE)",
+      "SQLite 3 (WAL + FK)",
+      "Vanilla JS (Zero-Build)",
+      "Alibaba Cloud Qoder Agentic IDE"
+    ],
+    "sections": [
+      {
+        "title": "1. 3-Layer Global Endpoint Guard, Search Grounding & SHA-256 Never-500 Fallback",
+        "language": "python",
+        "explanation": "แก้ปัญหา 404 จากค่า region เดิมของ shell ด้วย property Settings.location ที่คืนค่า global เสมอ และออกแบบ POST /api/trend ให้ใช้ Google Search Grounding ได้โดยไม่ติดข้อจำกัด response_mime_type พร้อมระบบ fallback จาก SHA-256 ของคำค้นเพื่อให้เดโมบนเวทีไม่สะดุด",
+        "steps": [
+          "Settings.location คืนค่า FORCED_LOCATION = 'global' ทุกครั้งโดยไม่พึ่งค่า GOOGLE_CLOUD_LOCATION ที่ shell export ค้างไว้",
+          "trend_config() เปิด GoogleSearch tool, ปิด thinking_budget=0 และปิด AFC โดยไม่ตั้ง response_mime_type แล้วแยก JSON + clamp ค่า + เกลี่ยสัดส่วน audience รวมเป็น 100%",
+          "หาก Vertex AI เกิน timeout 25s หรือ parse ไม่ผ่าน /api/trend จับ exception แล้วเรียก fallback_trend() ที่สร้างตัวเลขซ้ำเดิมได้จาก SHA-256 digest ของคำค้น"
+        ],
+        "code": "# app/config.py + app/providers/vertex.py (sanitized architecture)\nFORCED_LOCATION: str = \"global\"\n\n@dataclass(frozen=True)\nclass Settings:\n    google_cloud_project: str\n    google_cloud_location_env: str\n    model: str = \"gemini-2.5-flash\"\n    qwen_enabled: bool = False\n    qwen_api_key: str = field(default=\"\", repr=False)\n\n    @property\n    def location(self) -> str:\n        return FORCED_LOCATION  # Layer 3 guard: Gemini 3.x requires global endpoint\n\ndef trend_config() -> types.GenerateContentConfig:\n    # Omit response_mime_type so GoogleSearch grounding stays functional\n    return types.GenerateContentConfig(\n        tools=[types.Tool(google_search=types.GoogleSearch())],\n        temperature=0.7,\n        max_output_tokens=1024,\n        thinking_config=types.ThinkingConfig(thinking_budget=0),\n        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),\n    )\n\ndef fallback_trend(keyword: str, *, latency_ms: int, model: str | None = None) -> dict[str, Any]:\n    word = (keyword or \"เทรนด์\").strip() or \"เทรนด์\"\n    digest = hashlib.sha256(word.encode(\"utf-8\")).digest()\n    pct_a, pct_b = 34 + (digest[4] % 15), 26 + (digest[5] % 12)\n    return {\n        \"grounded\": False,\n        \"model\": model or get_settings().model,\n        \"latency_ms\": latency_ms,\n        \"payload\": {\n            \"keyword\": word[:120],\n            \"trend_score\": 55 + (digest[0] % 41),\n            \"momentum_pct\": 8 + (digest[1] % 60),\n            \"audience\": [\n                {\"segment\": \"Gen Z\", \"pct\": pct_a},\n                {\"segment\": \"มิลเลนเนียล\", \"pct\": pct_b},\n                {\"segment\": \"วัยทำงาน 30+\", \"pct\": 100 - pct_a - pct_b},\n            ],\n            \"sources\": [],\n        },\n    }",
+        "why": "ทำให้ทั้ง live grounding และโหมดสำรองใช้โครงสร้าง JSON เดียวกัน 100% หน้าแดชบอร์ดและรายงานเทอร์มินัลจึงทำงานต่อเนื่องโดยไม่เกิด HTTP 500 ระหว่างการนำเสนอ"
+      },
+      {
+        "title": "2. Daemon-Thread to asyncio.Queue Real SSE Token Streaming",
+        "language": "python",
+        "explanation": "SDK ของ google-genai ส่งข้อมูลแบบ sync iterator จึงใช้ daemon thread อ่าน chunk จริงแล้วส่งเข้า asyncio.Queue ผ่าน loop.call_soon_threadsafe() เพื่อให้ event loop ของ FastAPI ไม่ถูกบล็อกและส่งข้อความทีละท่อนทันที",
+        "steps": [
+          "ส่ง SSE event meta ทันทีพร้อม provider, model และ message_id แล้วเปิด daemon thread เรียก vertex.stream_chat() (thinking_budget=0)",
+          "ส่ง : ping หนึ่งครั้งก่อน delta แรก และตั้ง header X-Accel-Buffering: no เพื่อไม่ให้ reverse proxy กัก buffer",
+          "คุมเวลาต่อ chunk ด้วย CHAT_CHUNK_TIMEOUT_S = 90s, จับ CancelledError เพื่อตั้ง stop.set() และแปลง error ทุกชนิดด้วย safe_error()"
+        ],
+        "code": "# app/main.py (sanitized SSE streaming bridge)\nasync def _chat_stream(request: ChatRequest) -> AsyncIterator[str]:\n    started = time.perf_counter()\n    model = (request.model or get_settings().model).strip()\n    yield _sse(\"meta\", {\"provider\": vertex.PROVIDER_ID, \"model\": model, \"message_id\": str(uuid.uuid4())})\n\n    loop = asyncio.get_running_loop()\n    queue: asyncio.Queue[tuple[str, Any]] = asyncio.Queue()\n    stop = threading.Event()\n\n    def worker() -> None:\n        try:\n            for chunk in vertex.stream_chat(request.message.strip(), request.history, model):\n                if stop.is_set():\n                    break\n                if chunk.text:\n                    loop.call_soon_threadsafe(queue.put_nowait, (\"delta\", chunk.text))\n            loop.call_soon_threadsafe(queue.put_nowait, (\"end\", None))\n        except BaseException as exc:\n            loop.call_soon_threadsafe(queue.put_nowait, (\"err\", exc))\n\n    threading.Thread(target=worker, daemon=True).start()\n    try:\n        pinged = False\n        while True:\n            kind, value = await asyncio.wait_for(queue.get(), timeout=CHAT_CHUNK_TIMEOUT_S)\n            if kind == \"err\":\n                payload = safe_error(value)\n                yield _sse(\"error\", {\"code\": payload[\"code\"], \"message_th\": payload[\"message_th\"]})\n                return\n            if kind == \"end\":\n                yield _sse(\"done\", {\"ok\": True, \"latency_ms\": int((time.perf_counter() - started) * 1000)})\n                return\n            if not pinged:\n                yield \": ping\\n\\n\"\n                pinged = True\n            yield _sse(\"delta\", {\"text\": value})\n    finally:\n        stop.set()",
+        "why": "ส่งมอบประสบการณ์สตรีมคำตอบจริงแบบหน่วงต่ำโดยไม่บล็อก worker ของ Uvicorn และไม่หลุดสตรีมเงียบเมื่อต้นทางเกิดข้อผิดพลาด"
+      },
+      {
+        "title": "3. Ordered Secret Redaction, DashScope Key Guard & PDPA SQLite Layer",
+        "language": "python",
+        "explanation": "app/security.py และ app/store/db.py บังคับกรอบความปลอดภัยที่ชั้นขอบระบบ: กรอง secret ทุกตระกูลตามลำดับความเฉพาะเจาะจงก่อนออก log หรือ audit_log และใช้ stdlib sqlite3 ที่เปิด WAL กับ foreign_keys พร้อมห้ามจัดเก็บภาพชีวมิติอย่างเด็ดขาด",
+        "steps": [
+          "เรียง regex pattern ให้จับ PEM private key และคีย์ Alibaba DashScope Coding Plan (sk-sp-*) ก่อน pattern ทั่วไปอย่าง sk-* เพื่อไม่ให้ตัดคำไม่ครบ",
+          "แปลง exception เป็น {code, message_th, detail} ที่ผ่านการ redact และตัดความยาว 400 ตัวอักษร แทนการใช้ logger.exception ที่พิมพ์ traceback เต็ม",
+          "เปิด PRAGMA journal_mode=WAL และ PRAGMA foreign_keys=ON ทุก connection ใน data/molty.sqlite และเก็บเฉพาะข้อความวิเคราะห์ใบหน้าโดยทิ้งไฟล์รูปทันทีหลังวิเคราะห์เสร็จ"
+        ],
+        "code": "# app/security.py + app/store/db.py (sanitized security & persistence guardrails)\n_SECRET_PATTERNS = (\n    re.compile(r\"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|\\Z)\", re.DOTALL),\n    re.compile(r\"sk-sp-[A-Za-z0-9._-]{8,}\"),   # DashScope Coding Plan key guard\n    re.compile(r\"sk-[A-Za-z0-9._-]{8,}\"),      # Generic API key\n    re.compile(r\"AIza[0-9A-Za-z_-]{20,}\"),      # Google API key\n    re.compile(r\"ya29\\.[0-9A-Za-z_-]+\"),       # Google OAuth access token\n    re.compile(r\"eyJ[A-Za-z0-9_-]+\\.eyJ[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)?\"),\n    re.compile(r\"Bearer\\s+\\S+\"),\n)\n\ndef redact(text: str) -> str:\n    result = \"\" if text is None else str(text)\n    for pattern in _SECRET_PATTERNS:\n        result = pattern.sub(\"<REDACTED>\", result)\n    return result\n\ndef get_conn() -> sqlite3.Connection:\n    DB_PATH.parent.mkdir(parents=True, exist_ok=True)\n    conn = sqlite3.connect(DB_PATH, check_same_thread=False)\n    conn.row_factory = sqlite3.Row\n    conn.execute(\"PRAGMA journal_mode=WAL\")\n    conn.execute(\"PRAGMA foreign_keys=ON\")\n    return conn",
+        "why": "ลดความเสี่ยงการรั่วไหลของคีย์และข้อมูลอ่อนไหวตาม PDPA ตั้งแต่ระดับสถาปัตยกรรมฐานข้อมูลและ error handler โดยไม่ต้องเพิ่ม dependency หนัก"
+      }
+    ]
+  }
+}

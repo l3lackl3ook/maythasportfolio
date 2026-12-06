@@ -21,8 +21,10 @@
 !assets/*.svg
 !assets/*.webmanifest
 !assets/portfolio-reader.css
+!assets/stack-showcase.css
 !assets/portfolio-reader.js
 !assets/tiger-menu.js
+!assets/icons/**
 !assets/live/**
 !assets/story/**
 !assets/projects/**
