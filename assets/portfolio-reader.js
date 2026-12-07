@@ -35,15 +35,18 @@
 
   // Motion capability & bi-directional scroll choreography state.
   const REVEAL_SELECTOR = [
-    '.cover-grid',
-    '.directory-group',
+    '.splash',
+    '.directory-head',
     '.catalog-group > header',
     '.project-item',
+    '.stack-intro',
     '.stack-metric',
+    '.stack-pipelines-head',
     '.stack-pipe-card',
-    '.stack-group',
+    '.stack-group-head',
     '.stack-tile',
     '.case-hero',
+    '.case-section > h2',
     '.system-map dl > div',
     '.tech-grid > div',
     '.case-flow li',
@@ -53,16 +56,22 @@
     '.study-note',
     '.notes-index a',
     '.case-row',
-    '.ops-evidence-block',
+    '.workflow-links',
+    '.ops-evidence-head',
     '.ops-shot-card',
     '.ops-shot-grid > figure',
     '.ops-shot-grid > a',
     '.guide-quad-card',
     '.guide-quad-grid > figure',
-    '.guide-quad-grid > a'
+    '.guide-quad-grid > a',
+    '#about > header',
+    '#about .about-grid > *',
+    '.timeline li',
+    '#contact .contact-card'
   ].join(', ');
 
-  const CONTAINER_REVEAL_SELECTOR = '.stack-group, .ops-evidence-block, .case-hero, .cover-grid, .directory-group';
+  const HEADER_REVEAL_SELECTOR = '.splash, .case-hero, .directory-head, .catalog-group > header, .stack-intro, .stack-pipelines-head, .stack-group-head, .ops-evidence-head, .case-section > h2, #about > header';
+  const SECTION_FOCUS_SELECTOR = '.splash, .catalog-group, .stack-pipelines, .stack-group, .ops-evidence-block, .case-hero, .system-map, .tech-grid';
   const SPOTLIGHT_SELECTOR = [
     '.stack-pipe-card',
     '.project-item',
@@ -79,147 +88,179 @@
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fineMotionQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  let revealObserver = null;
+  const enterCleanupTimers = new WeakMap();
   let motionEnabled = false;
   let lastScrollY = window.scrollY;
-  let lastRearmY = window.scrollY;
   let scrollRaf = 0;
   let revealSafetyTimer = 0;
   const spyRegistries = [];
 
-  function initMotion() {
-    if (reducedMotionQuery.matches || !('IntersectionObserver' in window)) return;
-    motionEnabled = true;
-    document.documentElement.classList.add('js-motion');
-    document.documentElement.dataset.scrollDir = 'down';
-
-    revealObserver = new IntersectionObserver(entries => {
-      const vh = window.innerHeight || 850;
-      const entering = [];
-
-      for (const entry of entries) {
-        const el = entry.target;
-        if (el.hidden || el.closest('[hidden]')) continue;
-
-        if (entry.isIntersecting) {
-          entering.push(entry);
-        } else if (el.classList.contains('is-visible')) {
-          const rect = entry.boundingClientRect;
-          // Gently re-arm elements well outside viewport (>140px) for smooth bi-directional scroll choreography.
-          if (el.matches('.case-hero') && window.scrollY < 48) continue;
-          if (rect.bottom < -140) {
-            el.dataset.revealFrom = 'above';
-            el.style.setProperty('--reveal-delay', '0ms');
-            el.classList.remove('is-visible');
-          } else if (rect.top > vh + 140) {
-            el.dataset.revealFrom = 'below';
-            el.style.setProperty('--reveal-delay', '0ms');
-            el.classList.remove('is-visible');
-          }
-        }
-      }
-
-      if (!entering.length) return;
-
-      entering.sort((a, b) => {
-        const dy = a.boundingClientRect.top - b.boundingClientRect.top;
-        if (Math.abs(dy) > 36) return dy;
-        return a.boundingClientRect.left - b.boundingClientRect.left;
-      });
-
-      const rowCounters = new Map();
-      for (const entry of entering) {
-        const el = entry.target;
-        if (el.matches(CONTAINER_REVEAL_SELECTOR)) {
-          el.style.setProperty('--reveal-delay', '0ms');
-        } else {
-          const rowKey = Math.round(entry.boundingClientRect.top / 56);
-          const idx = rowCounters.get(rowKey) || 0;
-          rowCounters.set(rowKey, idx + 1);
-          el.style.setProperty('--reveal-delay', Math.min(idx * 48, 240) + 'ms');
-        }
-        el.classList.add('is-visible');
-      }
-    }, { threshold: [0, 0.04], rootMargin: '0px 0px -22px 0px' });
+  function clearEnteringState(el) {
+    clearTimeout(enterCleanupTimers.get(el));
+    el.classList.remove('is-entering');
   }
 
-  function revealVisibleSafetySweep(allowRearm = false) {
+  function triggerReveal(el, fromDir, delayMs) {
+    clearEnteringState(el);
+    el.dataset.revealFrom = fromDir;
+    el.style.setProperty('--reveal-delay', delayMs + 'ms');
+    el.classList.add('is-visible', 'is-entering');
+    const done = () => clearEnteringState(el);
+    el.addEventListener('animationend', done, { once: true });
+    enterCleanupTimers.set(el, setTimeout(done, delayMs + 840));
+  }
+
+  function disarmReveal(el, fromDir) {
+    clearEnteringState(el);
+    el.dataset.revealFrom = fromDir;
+    el.style.setProperty('--reveal-delay', '0ms');
+    el.classList.remove('is-visible');
+  }
+
+  function getScrollBounds() {
+    const vh = window.innerHeight || 850;
+    const headerBottom = siteHead ? Math.max(56, siteHead.getBoundingClientRect().bottom) : 68;
+    let stickyBottom = headerBottom;
+    for (const reg of spyRegistries) {
+      if (reg.container.hidden || reg.bar.hidden) continue;
+      const r = reg.bar.getBoundingClientRect();
+      if (r.height > 0 && r.top <= headerBottom + 24 && r.bottom > stickyBottom) {
+        stickyBottom = r.bottom;
+      }
+    }
+    return {
+      vh,
+      atTop: window.scrollY <= 36,
+      // Re-arm once cleanly tucked behind the opaque sticky header (zero visible flicker)
+      hideAboveLine: Math.max(20, headerBottom - 6),
+      // Trigger upward reveal ONLY once clearly emerging below the sticky header + spy bar
+      revealTopLine: stickyBottom + 22,
+      // Trigger downward reveal once entering above bottom margin
+      revealBottomLine: vh - 40
+    };
+  }
+
+  function updateActiveSections() {
     if (!motionEnabled) return;
     const vh = window.innerHeight || 850;
+    const focalY = vh * 0.36;
+    const atTop = window.scrollY <= 36;
+    const nearBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 28;
+    const sections = [...document.querySelectorAll(SECTION_FOCUS_SELECTOR)]
+      .filter(s => !s.hidden && !s.closest('[hidden]') && s.getBoundingClientRect().height > 0);
+    if (!sections.length) return;
+
+    let active = sections[0];
+    if (atTop) {
+      active = sections[0];
+    } else if (nearBottom) {
+      active = sections[sections.length - 1];
+    } else {
+      for (const s of sections) {
+        const r = s.getBoundingClientRect();
+        if (r.top <= focalY && r.bottom >= 96) active = s;
+      }
+    }
+    for (const s of sections) {
+      s.classList.toggle('is-section-active', s === active);
+    }
+  }
+
+  function evaluateBidirectionalReveals(allowRearm = true, isRouteChange = false) {
+    if (!motionEnabled) return;
+    const { vh, atTop, hideAboveLine, revealTopLine, revealBottomLine } = getScrollBounds();
+    const scrollDir = document.documentElement.dataset.scrollDir || 'down';
     const reveals = document.querySelectorAll('.reveal-ready');
-    const rearmTopLock = window.scrollY < 48;
+    const entering = [];
+
     for (const el of reveals) {
       if (el.hidden || el.closest('[hidden]')) continue;
       const rect = el.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) continue;
+
       if (el.classList.contains('is-visible')) {
-        if (!allowRearm) continue;
-        if (el.matches('.case-hero') && rearmTopLock) continue;
-        if (rect.bottom < -140) {
-          el.dataset.revealFrom = 'above';
-          el.style.setProperty('--reveal-delay', '0ms');
-          el.classList.remove('is-visible');
-        } else if (rect.top > vh + 140) {
-          el.dataset.revealFrom = 'below';
-          el.style.setProperty('--reveal-delay', '0ms');
-          el.classList.remove('is-visible');
+        if (!allowRearm || atTop) continue;
+        if (rect.bottom <= hideAboveLine) {
+          disarmReveal(el, 'above');
+        } else if (rect.top >= vh + 12) {
+          disarmReveal(el, 'below');
         }
-      } else if (rect.top < vh * 0.96 && rect.bottom > 10) {
-        el.style.setProperty('--reveal-delay', '0ms');
-        el.classList.add('is-visible');
+      } else {
+        const fromAbove = el.dataset.revealFrom === 'above';
+        let shouldEnter = false;
+        if (atTop) {
+          shouldEnter = rect.top < vh - 16 && rect.bottom > 0;
+        } else if (fromAbove) {
+          // Entering while scrolling UP: wait until the element visibly clears the sticky header/spy bar
+          shouldEnter = (rect.bottom > revealTopLine && rect.top < vh - 20)
+            || (rect.top >= revealTopLine - 8 && rect.top < vh - 20);
+        } else {
+          // Entering while scrolling DOWN: trigger cleanly as it enters above the bottom edge
+          shouldEnter = rect.top < revealBottomLine && rect.bottom > hideAboveLine;
+        }
+
+        if (shouldEnter) {
+          entering.push({ el, rect, fromDir: fromAbove ? 'above' : 'below' });
+        }
       }
     }
+
+    if (entering.length) {
+      // Reverse cascade when scrolling UP so the bottom-most entering cards glide in first
+      entering.sort((a, b) => {
+        const dy = scrollDir === 'up'
+          ? b.rect.top - a.rect.top
+          : a.rect.top - b.rect.top;
+        if (Math.abs(dy) > 36) return dy;
+        return a.rect.left - b.rect.left;
+      });
+
+      const rowCounters = new Map();
+      for (const item of entering) {
+        const { el, rect, fromDir } = item;
+        let delayMs = 0;
+        if (!isRouteChange && !el.matches(HEADER_REVEAL_SELECTOR)) {
+          const rowKey = Math.round(rect.top / 56);
+          const idx = rowCounters.get(rowKey) || 0;
+          rowCounters.set(rowKey, idx + 1);
+          delayMs = Math.min(idx * 55, 275);
+        }
+        triggerReveal(el, fromDir, delayMs);
+      }
+    }
+
+    updateActiveSections();
+  }
+
+  function initMotion() {
+    if (reducedMotionQuery.matches) return;
+    motionEnabled = true;
+    document.documentElement.classList.add('js-motion');
+    document.documentElement.dataset.scrollDir = 'down';
   }
 
   function syncReveals(isRouteChange = false) {
-    if (!motionEnabled || !revealObserver) return;
+    if (!motionEnabled) return;
     clearTimeout(revealSafetyTimer);
     const targets = document.querySelectorAll(REVEAL_SELECTOR);
-    const vh = window.innerHeight || 850;
-    const viewportCutoff = vh * 0.98;
-    const immediate = [];
+    const { vh, hideAboveLine } = getScrollBounds();
 
     for (const el of targets) {
       if (el.hidden || el.closest('[hidden]')) continue;
-      el.classList.add('reveal-ready');
-      revealObserver.observe(el);
-
-      const rect = el.getBoundingClientRect();
-      if (rect.top < viewportCutoff && rect.bottom > -20) {
-        immediate.push({ el, rect });
-      } else if (!el.classList.contains('is-visible')) {
-        el.dataset.revealFrom = rect.bottom <= -20 ? 'above' : 'below';
+      if (!el.classList.contains('reveal-ready')) {
+        el.classList.add('reveal-ready');
+        const rect = el.getBoundingClientRect();
+        el.dataset.revealFrom = rect.bottom <= hideAboveLine ? 'above' : 'below';
+      } else if (isRouteChange) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top >= vh || rect.bottom <= hideAboveLine) {
+          disarmReveal(el, rect.bottom <= hideAboveLine ? 'above' : 'below');
+        }
       }
     }
 
-    immediate.sort((a, b) => {
-      const dy = a.rect.top - b.rect.top;
-      if (Math.abs(dy) > 36) return dy;
-      return a.rect.left - b.rect.left;
-    });
-
-    const rowCounters = new Map();
-    const toAnimate = [];
-    for (const { el, rect } of immediate) {
-      if (el.classList.contains('is-visible')) continue;
-      if (isRouteChange || el.matches(CONTAINER_REVEAL_SELECTOR)) {
-        el.style.setProperty('--reveal-delay', '0ms');
-      } else {
-        const rowKey = Math.round(rect.top / 56);
-        const idx = rowCounters.get(rowKey) || 0;
-        rowCounters.set(rowKey, idx + 1);
-        el.style.setProperty('--reveal-delay', Math.min(idx * 45, 225) + 'ms');
-      }
-      toAnimate.push(el);
-    }
-
-    if (toAnimate.length) {
-      requestAnimationFrame(() => {
-        for (const el of toAnimate) el.classList.add('is-visible');
-      });
-    }
-
-    // Safety net: ensure initial in-viewport elements never remain hidden past 280ms.
-    revealSafetyTimer = setTimeout(revealVisibleSafetySweep, 260);
+    requestAnimationFrame(() => evaluateBidirectionalReveals(false, isRouteChange));
+    revealSafetyTimer = setTimeout(() => evaluateBidirectionalReveals(false, false), 260);
   }
 
   initMotion();
@@ -227,9 +268,9 @@
     if (event.matches) {
       motionEnabled = false;
       document.documentElement.classList.remove('js-motion');
-      revealObserver?.disconnect();
       if (cover) cover.style.removeProperty('--hero-parallax');
       for (const el of document.querySelectorAll('.reveal-ready')) {
+        clearEnteringState(el);
         el.classList.add('is-visible');
       }
     } else if (!motionEnabled) {
@@ -398,6 +439,7 @@
       siteHead.style.setProperty('--scroll-progress', progress.toFixed(4));
       siteHead.style.setProperty('--scroll-active', y > 4 ? '1' : '0');
     }
+    document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
 
     if (motionEnabled && cover && !cover.hidden) {
       const rect = cover.getBoundingClientRect();
@@ -407,9 +449,7 @@
     }
 
     updateScrollSpies();
-    const shouldRearm = Math.abs(y - lastRearmY) >= 40;
-    if (shouldRearm) lastRearmY = y;
-    revealVisibleSafetySweep(shouldRearm);
+    evaluateBidirectionalReveals(true, false);
   }
 
   function scheduleScrollSync() {

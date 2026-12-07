@@ -200,29 +200,71 @@ html[lang="th"] .en {
   }
 }
 
+@keyframes cosmicRevealUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cosmicRevealDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -48px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 /* Fastwork-Grade Bi-Directional Scroll Choreography & Route Entrance
  * Strictly gated under prefers-reduced-motion: no-preference + html.js-motion.
- * Zero-specificity :where() wrapper ensures interactive :hover transforms always win.
+ * Uses @keyframes on .is-entering so card transition: properties never swallow opacity/delay,
+ * and clears .is-entering on animationend so :hover transforms always win.
  */
 @media (prefers-reduced-motion: no-preference) {
-  :where(html.js-motion .reveal-ready) {
+  html.js-motion .reveal-ready:not(.is-visible) {
     opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.985);
-    transition:
-      opacity 540ms var(--ease-luxury),
-      transform 620ms var(--ease-luxury);
-    transition-delay: var(--reveal-delay, 0ms);
+    pointer-events: none;
+    transition: none !important;
+  }
+
+  html.js-motion .reveal-ready.is-visible {
+    opacity: 1;
+  }
+
+  html.js-motion .reveal-ready.is-entering[data-reveal-from="below"] {
+    animation: cosmicRevealUp 680ms var(--ease-luxury) var(--reveal-delay, 0ms) both;
     will-change: opacity, transform;
   }
 
-  :where(html.js-motion .reveal-ready[data-reveal-from="above"]) {
-    transform: translate3d(0, -18px, 0) scale(0.988);
+  html.js-motion .reveal-ready.is-entering[data-reveal-from="above"] {
+    animation: cosmicRevealDown 680ms var(--ease-luxury) var(--reveal-delay, 0ms) both;
+    will-change: opacity, transform;
   }
 
-  :where(html.js-motion .reveal-ready.is-visible) {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    will-change: auto;
+  /* Active section luminous focus transition (fires smoothly scrolling both down & up) */
+  html.js-motion :is(.catalog-group, .stack-pipelines, .stack-group, .ops-evidence-block, .system-map, .tech-grid) {
+    transition:
+      border-color 480ms var(--ease-luxury),
+      box-shadow 560ms var(--ease-luxury);
+  }
+
+  html.js-motion :is(.stack-pipelines, .stack-group, .ops-evidence-block).is-section-active {
+    border-color: rgba(129, 140, 248, 0.38);
+    box-shadow:
+      0 20px 56px rgba(2, 4, 15, 0.56),
+      0 0 38px rgba(56, 189, 248, 0.11),
+      inset 0 1px 0 rgba(165, 180, 252, 0.24);
+  }
+
+  html.js-motion .catalog-group.is-section-active > header {
+    border-bottom-color: rgba(129, 140, 248, 0.44);
   }
 
   html.js-motion .page-entering {
@@ -3303,8 +3345,10 @@ html[lang="th"] :is(
   }
 
   html.js-motion .reveal-ready,
+  html.js-motion .reveal-ready:not(.is-visible),
   html.js-motion .reveal-ready[data-reveal-from="above"] {
     opacity: 1 !important;
+    pointer-events: auto !important;
     transform: none !important;
   }
 }
