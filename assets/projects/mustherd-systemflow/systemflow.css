@@ -1,13 +1,13 @@
 /* The three diagrams share native, keyboard-accessible radio controls.
- * Harmonized with Pantone 14-4812 Aqua Splash (#85CED1) & Deep Ocean (#071A26).
+ * Harmonized with Deep Space Tech-Lead Theme (Obsidian-Indigo + Nebula Cyan + Stellar Violet + Aurora Gold).
  */
 .mh-systemflow {
-  --mh-navy: #071A26;
-  --mh-panel: #0F2A3D;
-  --mh-fg: #F4FAFA;
-  --mh-text: #CBE2E6;
-  --mh-mute: #A4C5CE;
-  --mh-wire: #5C8D94;
+  --mh-navy: #060916;
+  --mh-panel: #0E152D;
+  --mh-fg: #F1F5FF;
+  --mh-text: #C5D3EE;
+  --mh-mute: #9FB0D0;
+  --mh-wire: rgba(129, 140, 248, 0.58);
   margin: clamp(30px, 5vw, 74px) 0;
   scroll-margin-top: 90px;
 }
@@ -30,7 +30,7 @@
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.25;
-  color: var(--ink, #0A2230);
+  color: var(--ink, #F1F5FF);
 }
 
 .mh-flow-logo {
@@ -38,10 +38,10 @@
   place-items: center;
   width: 2.6rem;
   height: 2.6rem;
-  color: #85CED1;
-  background: linear-gradient(145deg, #0F2A3D, #071A26);
-  border: 1px solid rgba(133, 206, 209, 0.45);
-  box-shadow: inset 0 1px 0 rgba(133, 206, 209, 0.25), 0 4px 10px rgba(7, 26, 38, 0.14);
+  color: #38BDF8;
+  background: linear-gradient(145deg, #161E3D, #090E22);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 16px rgba(2, 5, 16, 0.44);
   border-radius: 0.76rem;
 }
 
@@ -58,11 +58,11 @@
   min-width: 0;
   overflow: hidden;
   position: relative;
-  border: 1px solid rgba(133, 206, 209, 0.30);
+  border: 1px solid rgba(129, 140, 248, 0.30);
   border-radius: 20px;
   color: var(--mh-fg);
   background: var(--mh-navy);
-  box-shadow: 0 18px 46px rgba(7, 26, 38, 0.18);
+  box-shadow: 0 22px 54px rgba(2, 5, 16, 0.62);
 }
 
 .mh-sr,
@@ -83,8 +83,8 @@
   gap: 6px;
   align-items: center;
   padding: 11px 14px;
-  background: var(--mh-panel);
-  border-bottom: 1px solid rgba(133, 206, 209, 0.22);
+  background: #0B1126;
+  border-bottom: 1px solid rgba(148, 163, 218, 0.20);
 }
 
 .mh-controls label {
@@ -103,7 +103,7 @@
   font-weight: 640;
   line-height: 1.28;
   text-align: center;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
 .mh-controls label .mh-symbol {
@@ -112,29 +112,29 @@
 }
 
 .mh-controls label:hover {
-  background: rgba(133, 206, 209, 0.14);
+  background: rgba(129, 140, 248, 0.16);
   color: #FFFFFF;
 }
 
 #mh-tab-campaign:checked ~ .mh-controls [for="mh-tab-campaign"],
 #mh-tab-roles:checked ~ .mh-controls [for="mh-tab-roles"],
 #mh-tab-data:checked ~ .mh-controls [for="mh-tab-data"] {
-  color: #071A26;
-  background: #85CED1;
-  box-shadow: 0 3px 12px rgba(133, 206, 209, 0.30);
+  color: #FFFFFF;
+  background: var(--pill-active-bg, linear-gradient(135deg, #4F46E5, #7C3AED));
+  box-shadow: var(--pill-active-shadow, 0 6px 20px rgba(99, 102, 241, 0.36));
 }
 
 #mh-tab-campaign:focus-visible ~ .mh-controls [for="mh-tab-campaign"],
 #mh-tab-roles:focus-visible ~ .mh-controls [for="mh-tab-roles"],
 #mh-tab-data:focus-visible ~ .mh-controls [for="mh-tab-data"] {
-  outline: 3px solid #85CED1;
+  outline: 2.5px solid #38BDF8;
   outline-offset: 2px;
 }
 
 .mh-panel {
   display: none;
   padding: clamp(19px, 2.75vw, 40px);
-  background-image: radial-gradient(rgba(133, 206, 209, 0.12) 0.85px, transparent 0.95px);
+  background-image: radial-gradient(rgba(148, 163, 218, 0.14) 0.85px, transparent 0.95px);
   background-size: 16px 16px;
 }
 
@@ -155,7 +155,7 @@
   margin-top: 3px;
   width: 26px;
   height: 26px;
-  color: #85CED1;
+  color: #38BDF8;
 }
 
 .mh-systemflow .mh-panel-title h3 {
@@ -212,25 +212,25 @@
 }
 
 .mh-access {
-  --mh-accent: #9AD9DC;
-  --mh-tint: #0E2F42;
+  --mh-accent: #38BDF8;
+  --mh-tint: #0E1F3F;
 }
 
 .mh-discover {
-  --mh-accent: #85CED1;
-  --mh-tint: #0B353F;
+  --mh-accent: #A78BFA;
+  --mh-tint: #1B1540;
 }
 
 .mh-campaign {
-  --mh-accent: #E8D5B5;
-  --mh-tint: #2D3236;
+  --mh-accent: #FBBF24;
+  --mh-tint: #2B2216;
 }
 
 .mh-step,
 .mh-lane,
 .mh-result,
 .mh-feed {
-  border: 1px solid rgba(133, 206, 209, 0.24);
+  border: 1px solid rgba(148, 163, 218, 0.22);
   border-radius: 14px;
   background: var(--mh-panel);
   overflow-wrap: break-word;
@@ -250,7 +250,7 @@
   place-items: center;
   color: var(--mh-accent);
   background: var(--mh-tint);
-  border: 1px solid color-mix(in srgb, var(--mh-accent) 36%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mh-accent) 42%, transparent);
   border-radius: 9px;
 }
 
@@ -333,7 +333,7 @@
 
 .mh-lane {
   padding: clamp(15px, 1.7vw, 23px);
-  background: linear-gradient(180deg, var(--mh-tint), #0D2536 80px);
+  background: linear-gradient(180deg, var(--mh-tint), #0D142B 84px);
 }
 
 .mh-lane > h4 {
@@ -343,13 +343,13 @@
   color: var(--mh-accent);
   margin: 0 0 0.95rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(133, 206, 209, 0.22);
+  border-bottom: 1px solid rgba(148, 163, 218, 0.22);
 }
 
 .mh-lane li {
   position: relative;
   padding: 0 0 1rem 18px;
-  border-left: 1px solid rgba(133, 206, 209, 0.30);
+  border-left: 1px solid rgba(148, 163, 218, 0.28);
   margin: 0 0 0 4px;
 }
 
@@ -400,7 +400,7 @@
 .mh-confluence {
   margin-top: 26px;
   padding-top: 22px;
-  border-top: 1px solid rgba(133, 206, 209, 0.22);
+  border-top: 1px solid rgba(148, 163, 218, 0.20);
 }
 
 .mh-feeds {
@@ -415,12 +415,12 @@
   align-items: flex-start;
   gap: 12px;
   padding: 16px 19px;
-  background: #0D2536;
+  background: #0F1733;
 }
 
 .mh-feed {
-  --mh-accent: #85CED1;
-  --mh-tint: #0B353F;
+  --mh-accent: #38BDF8;
+  --mh-tint: #0E1F3F;
 }
 
 .mh-feed-icon {
@@ -465,12 +465,12 @@
   margin: 18px auto 0;
   max-width: 69%;
   align-items: center;
-  border-color: rgba(232, 213, 181, 0.45);
-  background: #1B2D36;
+  border-color: rgba(251, 191, 36, 0.45);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 22, 48, 0.96));
 }
 
 .mh-result > .mh-symbol {
-  color: #E8D5B5;
+  color: #FBBF24;
   width: 27px;
   height: 27px;
 }

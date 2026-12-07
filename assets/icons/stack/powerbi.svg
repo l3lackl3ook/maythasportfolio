@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="color:#FACC15" role="img" aria-hidden="true"><rect x="4.5" y="12.5" width="3.5" height="7" rx="1" fill="currentColor"/><rect x="10.25" y="8.5" width="3.5" height="11" rx="1" fill="currentColor"/><rect x="16" y="4.5" width="3.5" height="15" rx="1" fill="currentColor"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true">
+  <title>Microsoft Power BI</title>
+  <defs>
+    <linearGradient id="pbi-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6AD10"/><stop offset="100%" stop-color="#C87E0E"/></linearGradient>
+    <linearGradient id="pbi-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F6D751"/><stop offset="100%" stop-color="#E6AD10"/></linearGradient>
+    <linearGradient id="pbi-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F9E589"/><stop offset="100%" stop-color="#F2C811"/></linearGradient>
+  </defs>
+  <rect x="13.2" y="2.4" width="6.8" height="19.2" rx="1.4" fill="url(#pbi-1)"/>
+  <rect x="8.6" y="7.2" width="6.8" height="14.4" rx="1.4" fill="url(#pbi-2)"/>
+  <rect x="4.0" y="12.0" width="6.8" height="9.6" rx="1.4" fill="url(#pbi-3)"/>
+</svg>

@@ -1,6 +1,6 @@
 {
   "id": "case-tiny-world",
-  "title": "ครัวใต้ถุน: Tiny World · Godot 4.3 & Three.js 3D Adventure",
+  "title": "ครัวใต้ถุน: Tiny World & Tesana AI Godot 3D Workflows",
   "sources": [
     "tiny-world-godot/project.godot",
     "tiny-world-godot/README.md",
@@ -147,20 +147,23 @@
     ["CreatureSpawner (20 ตัว / 10 สายพันธุ์)", "สร้างริกแมลง Low-Poly และรัน AI FSM (ai_base.gd)", "World Scene Tree (Pickups / Colliders / Markers)"],
     ["Core Autoloads (Game / Input / Mission / Dialogue)", "ป้อนอินพุต, สถานะเกม และตรวจเงื่อนไข 7 ภารกิจ", "AntPlayer & FollowCamera (3rd-Person Orbit)"],
     ["AntPlayer & FollowCamera (3rd-Person Orbit)", "โต้ตอบไอเท็ม, สัตว์ในบ้าน และสัญญาณหิ่งห้อย", "World Scene Tree (Pickups / Colliders / Markers)"],
-    ["Core Autoloads (Game / Input / Mission / Dialogue)", "ส่งข้อมูลแถบพลัง, บทสนทนา และ SubViewport Minimap", "HUD Layer & Three.js Web Prototype"]
+    ["Core Autoloads (Game / Input / Mission / Dialogue)", "ส่งข้อมูลแถบพลัง, บทสนทนา และ SubViewport Minimap", "HUD Layer & Three.js Web Prototype"],
+    ["Tesana AI (Text-to-Game Godot Export)", "ทดสอบต้นแบบ 3D/Rigged Shaders บน MacBook (มิ.ย. 2026)", "Windows Acer Nitro 5 Workstation (Tailscale · พัฒนา 3D หลัก)"],
+    ["กรมประมง: ผู้พิทักษ์ท้องทะเลไทย (12-Page GDD)", "ออกแบบระบบนิเวศปลาไทย 100+ สายพันธุ์ / 5 โซนชายฝั่ง", "Godot 4 / Unity 2D Target Architecture"]
   ],
   "limits": [
     "ภาพตัวละครทั้ง 14 แบบใน assets/concept_art/ เป็นภาพอ้างอิง 2D สำหรับกำหนดสรีระและสีเท่านั้น ตัวเกมใน Godot 4.3 ปัจจุบันใช้ริก 3D แบบ Procedural จาก Primitive Meshes",
-    "ระบบทั้งหมดทำงานแบบออฟไลน์ในหน่วยความจำเครื่อง ไม่มีฐานข้อมูล ไม่มีเซิร์ฟเวอร์ และไม่มีการบันทึกไฟล์เซฟลงดิสก์",
+    "ระบบทั้งหมดของ Tiny World ทำงานแบบออฟไลน์ในหน่วยความจำเครื่อง ไม่มีฐานข้อมูล ไม่มีเซิร์ฟเวอร์ และไม่มีการบันทึกไฟล์เซฟลงดิสก์",
     "ใน mission_system.gd ลงทะเบียนภารกิจไว้ 7 ด่านหลักใน _init_missions() (ส่วน push_bottle_cap อยู่ในคอมเมนต์ออกแบบและ deliver_message มีสถานะ delivered รอเชื่อมจุดส่งจดหมายที่หน้าต่าง)",
-    "house_generator.gd สร้าง BoxShape3D StaticBody3D สำหรับพื้นทั้ง 4 โซน และเก็บกรอบ AABB ของผนัง/เฟอร์นิเจอร์ไว้ในอาเรย์ obstacles สำหรับเรนเดอร์ Minimap ส่วนต้นแบบ Three.js ใช้ระบบตรวจชน AABB แบบแยกแกน X/Z โดยตรง"
+    "house_generator.gd สร้าง BoxShape3D StaticBody3D สำหรับพื้นทั้ง 4 โซน และเก็บกรอบ AABB ของผนัง/เฟอร์นิเจอร์ไว้ในอาเรย์ obstacles สำหรับเรนเดอร์ Minimap ส่วนต้นแบบ Three.js ใช้ระบบตรวจชน AABB แบบแยกแกน X/Z โดยตรง",
+    "โปรเจกต์เกม Godot 3D จาก Tesana AI เคยเปิดทดสอบต้นแบบบน MacBook เครื่องนี้ (มิ.ย. 2026 ยืนยันได้จาก Godot GLES3 3D/Skeleton shader cache 14 ไฟล์) ก่อนย้ายไฟล์ซอร์สและงานเรนเดอร์หลักไปพัฒนาบนเครื่อง Windows Acer Nitro 5 จึงไม่ได้จำลองชื่อเกมหรือสร้างภาพหน้าจอปลอมไว้ในเอกสารนี้"
   ],
   "requirements": {
-    "problem": "เกมผจญภัยขนาดจิ๋วส่วนใหญ่มักพึ่งพาไฟล์โมเดล 3D และแอนิเมชันขนาดใหญ่ตั้งแต่ต้น ทำให้สร้างต้นแบบโลกในสเกลมดและทดสอบระบบภารกิจหลายโซนได้ช้า อีกทั้งยังขาดฉากของใช้ในบ้านครอบครัวไทยที่ทำให้สัดส่วนขนาดของสัตว์ตัวเล็กอ่านออกทันที",
-    "objective": "พัฒนาต้นแบบเกมผจญภัย 3D มุมมองบุคคลที่สาม 'ครัวใต้ถุน: Tiny World' สองเวอร์ชัน ได้แก่ ต้นแบบบนเบราว์เซอร์ด้วย Three.js และฉบับเอนจินหลักบน Godot 4.3 (Forward Plus) ที่สร้างบ้านไทย 4 โซน (ครัว โถงกลาง ห้องนั่งเล่น และสวนหลังบ้าน), สัตว์ 20 ตัว 10 สายพันธุ์ และระบบภารกิจเนื้อเรื่อง 7 ด่านแบบ Procedural ทั้งหมด",
+    "problem": "เกมผจญภัยขนาดจิ๋วส่วนใหญ่มักพึ่งพาไฟล์โมเดล 3D และแอนิเมชันขนาดใหญ่ตั้งแต่ต้น ทำให้สร้างต้นแบบโลกในสเกลมดและทดสอบระบบภารกิจหลายโซนได้ช้า อีกทั้งงานพัฒนาเกม 3D ที่ส่งออกจาก Tesana AI ต้องอาศัยเครื่องเวิร์กสเตชัน Windows (Acer Nitro 5) สำหรับงานเรนเดอร์และประกอบฉากหนักควบคู่กับการทดสอบต้นแบบบน MacBook",
+    "objective": "บันทึกงานพัฒนาเกมบน Godot 4 ทั้ง 2 สายอย่างตรงไปตรงมา ได้แก่ (1) ครัวใต้ถุน: Tiny World (Tiny Ant) บน Godot 4.3 Forward+ คู่กับต้นแบบเว็บ Three.js ที่พัฒนาบน MacBook และ (2) เวิร์กโฟลว์ข้ามเครื่องจาก Tesana AI สู่ Godot 3D ที่ทดสอบต้นแบบบน MacBook ก่อนย้ายไปพัฒนาหลักบน Acer Nitro 5 พร้อมเอกสารออกแบบเกมอนุรักษ์ทะเลไทย (กรมประมง: ผู้พิทักษ์ท้องทะเลไทย) สำหรับ Godot 4 / Unity 2D",
     "users": [
       "ผู้เล่นเกมอินดี้แนวสำรวจโลกและเล่าเรื่องในบรรยากาศบ้านไทย",
-      "นักพัฒนาเกมที่ศึกษาการสร้างต้นแบบ 3D Procedural World และ AI FSM จาก Three.js สู่ Godot 4.3"
+      "นักพัฒนาเกมที่ศึกษาการสร้างต้นแบบ 3D Procedural World, AI FSM และเวิร์กโฟลว์ Tesana AI -> Godot ข้ามเครื่อง MacBook / Windows"
     ],
     "functional": [
       {
@@ -192,6 +195,12 @@
         "module": "7-Mission State Machine, Thai Dialogue & Live Minimap HUD",
         "detail": "จัดการภารกิจ 7 ด่าน (collect_sugar, talk_jin, find_leaf_maliwan, signal_ping, find_wing_scaling, evade_spider, deliver_message) ร่วมกับคิวบทสนทนาภาษาไทย 10 ตัวละครใน DialogueSystem และ HUD ที่แสดงแถบ HP/Stamina, FPS, ชื่อโซน, เวลา, ข้อความพูด และแผนที่ย่อ SubViewport",
         "acceptance": "เก็บน้ำตาล คุยกับจิ้น แตะจุดแสง หรือหลบแมงมุมห่างเกิน 15 หน่วยแล้วแถบความคืบหน้าและภารกิจถัดไปอัปเดตอัตโนมัติ รวมถึงกด Tab ข้ามภารกิจได้"
+      },
+      {
+        "id": "REQ-06",
+        "module": "Tesana AI -> Godot 3D Cross-Machine Workflow (MacBook Prototype -> Acer Nitro 5) & Marine Guardian GDD",
+        "detail": "รองรับการรับโปรเจกต์ที่เจนและส่งออกจาก Tesana AI มาเปิดทดสอบฉาก 3D/Skeleton บน MacBook (Godot 4 GLES3) ก่อนย้ายงานพัฒนา 3D หลักไปยังเครื่อง Windows Acer Nitro 5 ผ่าน Tailscale พร้อมแนวทางออกแบบเกมอนุรักษ์ทะเลไทย 'กรมประมง: ผู้พิทักษ์ท้องทะเลไทย' (100+ สายพันธุ์ปลาไทย, 5 โซนชายฝั่ง) สำหรับ Godot 4 / Unity 2D",
+        "acceptance": "ระบุขอบเขตระหว่าง Tiny World (มีซอร์สและภาพจริงบน MacBook) กับโปรเจกต์ Tesana AI (ย้ายพัฒนาหลักบน Acer Nitro 5) อย่างโปร่งใสโดยไม่สร้างภาพหรือชื่อเกมจำลอง"
       }
     ],
     "nonFunctional": [
@@ -241,18 +250,29 @@
       "apis": "Godot Signals, CanvasLayer, SubViewport, ProgressBar, Time.get_ticks_msec()",
       "storage": "Autoload Singletons ในหน่วยความจำ (PROCESS_MODE_ALWAYS)",
       "resilience": "ตั้ง PROCESS_MODE_ALWAYS ให้ Autoload เพื่อให้ควบคุมการ Pause และสลับบทสนทนาได้แม้ฉากหลักหยุดชั่วคราว"
+    },
+    {
+      "name": "Tesana AI -> Godot 3D Cross-Machine Pipeline (MacBook -> Acer Nitro 5)",
+      "layer": "Cross-Machine Game Dev Workflow",
+      "trigger": "Export โปรเจกต์ Godot จาก Tesana AI และทดสอบฉาก 3D บน macOS ก่อนย้ายงานหลักไป Windows GPU workstation",
+      "pipeline": "1. สร้างและส่งออกโปรเจกต์ Godot จาก Tesana AI 2. ทดสอบรัน GLES3 3D/Rigged shaders (Scene, Skeleton, Sky, Particles) บน MacBook (มิ.ย. 2026) 3. ย้ายการพัฒนา 3D หลักและงานแอสเซตหนักไปบน Windows Acer Nitro 5 ที่เชื่อมเครือข่ายผ่าน Tailscale",
+      "apis": "Tesana AI Godot Export, Godot 4 GLES3 / Forward+, Tailscale Mesh",
+      "storage": "ซอร์สและสกรีนช็อตหลักเก็บบน Acer Nitro 5 (ไม่แต่งข้อมูลจำลองในพอร์ต)",
+      "resilience": "แยกงานต้นแบบเบาบน MacBook ออกจากงานเรนเดอร์ 3D หลักบน Acer Nitro 5 เพื่อรักษาความคล่องตัวทั้งสองเครื่อง"
     }
   ],
   "codeDesign": {
-    "summary": "สถาปัตยกรรมเกมเน้นการแยกความรับผิดชอบด้วย Godot 4.3 Autoload Singletons 4 ตัว (GameManager, InputManager, MissionSystem, DialogueSystem) คู่กับตัวสร้างฉากและสัตว์แบบ Procedural ที่พอร์ตต่อยอดมาจากต้นแบบ Three.js ทำให้สามารถขยายโซนจากบ้าน 3 ห้องไปสู่สวนหลังบ้านและเพิ่มสายพันธุ์สัตว์ได้จากพจนานุกรมคอนฟิกโดยไม่ติดคอขวดไฟล์โมเดล 3D",
+    "summary": "สถาปัตยกรรมฝั่ง Tiny World แยกความรับผิดชอบด้วย Godot 4.3 Autoload Singletons 4 ตัว (GameManager, InputManager, MissionSystem, DialogueSystem) คู่กับตัวสร้างฉากและสัตว์แบบ Procedural ที่พอร์ตมาจากต้นแบบ Three.js ควบคู่กับเวิร์กโฟลว์เกม Godot 3D อีกสายที่ส่งออกจาก Tesana AI ซึ่งเริ่มทดสอบบน MacBook ก่อนย้ายพัฒนาหลักไปบน Acer Nitro 5",
     "stack": [
-      "Godot 4.3 (Forward Plus)",
+      "Godot 4.3 (Forward Plus / GLES3)",
       "GDScript",
+      "Tesana AI (Godot Export)",
       "Three.js 0.160.0 (WebGL)",
       "ES Modules",
       "Procedural 3D Meshes",
       "Canvas 2D Procedural Textures",
-      "Finite State Machine AI"
+      "Finite State Machine AI",
+      "Tailscale (MacBook <-> Acer Nitro 5)"
     ],
     "sections": [
       {

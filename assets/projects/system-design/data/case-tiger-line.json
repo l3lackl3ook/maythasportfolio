@@ -1,1 +1,171 @@
-{"id":"case-tiger-line","title":"TigerMALA · LINE OA","stores":[{"name":"Tiger LINE · การตั้งค่าต่อผู้ใช้","engine":"Cloudflare Workers KV","source":"tigermala-line-bot/src/bot.js · tigermala-line-bot/src/index.js","note":"ชื่อที่คั่นด้วยวงเล็บปีกกาเป็นรูปแบบคีย์ ไม่ใช่ค่าจริง $key และ $value เป็นป้ายแทนคีย์ KV และค่าดั้งเดิม ชนิด/optional/null ตามสัญญาของโค้ด ไม่ใช่ SQL constraint","sharedWith":"case-tiger","tableFiles":["data/tables/case-tiger-line-01-01.json"]}],"limits":["โครงสร้างมาจากซอร์ส ไม่ได้สอบถามฐาน production","คีย์อ้างอิงใน KV เป็นความสัมพันธ์ระดับแอป; ตาราง SQL แยกอยู่ใน Durable Object","แสดงเฉพาะ metadata โดยไม่แสดงบัญชี รหัสยืนยัน หรือภาพหลักฐานจริง","เนื้อหาตอบกลับและ rich menu เป็นไฟล์กำหนดค่าของแอป ไม่ใช่ตารางประวัติแชต","การระงับการตอบหมดอายุตาม TTL และผู้ใช้เรียกเมนูเพื่อกลับมาคุยกับบอตได้"],"parent":"case-tiger","architecture":[["ลูกค้าใน LINE","ส่งข้อความหรือกดเมนู","LINE Messaging API"],["LINE Messaging API","ส่งเหตุการณ์ที่มีลายเซ็น","Cloudflare Worker · เว็บฮุก LINE"],["Cloudflare Worker · เว็บฮุก LINE","จับคู่หัวข้อและเลือกคำตอบ","คำตอบร้านและริชเมนู 3 ภาษา"],["Cloudflare Worker · เว็บฮุก LINE","อ่านภาษาและเวลาพักบอต","Workers KV · ภาษาและพักบอต"],["Cloudflare Worker · เว็บฮุก LINE","ขอการ์ดเมื่อกดปุ่มการจอง","บริการการ์ดจองของร้าน"],["Cloudflare Worker · เว็บฮุก LINE","ส่งข้อความหรือ Flex กลับ","LINE Messaging API"]],"flow":[["พิมพ์ชื่อสาขาหรือกดริชเมนู","ส่งคำถาม","อ่านภาษาที่เลือกและจับคู่หัวข้อ"],["อ่านภาษาที่เลือกและจับคู่หัวข้อ","พบหัวข้อและข้อมูลร้าน","แสดงเวลาเปิดหรือข้อมูลติดต่อสาขา"],["แสดงเวลาเปิดหรือข้อมูลติดต่อสาขา","เปิดปุ่มติดต่อพนักงาน","เลือกคุยกับพนักงาน"],["เลือกคุยกับพนักงาน","ให้พนักงานรับช่วง","พักการตอบอัตโนมัติ 12 ชั่วโมง"]],"sources":["src/index.js","src/bot.js","src/booking-card.js","src/replies.json","src/richmenus.json"],"requirements":{"problem":"ลูกค้าถามคำถามเดิมซ้ำทุกวันใน 3 ภาษา (ไทย/อังกฤษ/จีน) เช่น เมนู ราคา เบอร์สาขา และพิกัดร้าน","objective":"สร้างบอท LINE OA 3 ภาษาที่ตอบเมนู ราคา เบอร์สาขา FAQ และส่งการ์ดจองห้อง VIP อัตโนมัติพร้อมตรวจลายเซ็น Webhook","users":["ลูกค้าไทย ต่างชาติ และจีนผ่าน LINE OA"],"functional":[{"id":"REQ-01","module":"Trilingual Intent & Menu Flex Reply","detail":"ตรวจจับภาษา TH/EN/ZH แล้วตอบกลับด้วย LINE Flex Message เมนู ราคา เบอร์สาขา และลิงก์จอง","acceptance":"ตอบตรงภาษาภายใน <500ms"},{"id":"REQ-02","module":"HMAC Webhook Security","detail":"ตรวจสอบ X-Line-Signature ด้วย HMAC-SHA256 ก่อนประมวลผลทุก event","acceptance":"ปฏิเสธคำขอที่ไม่มีลายเซ็นถูกต้อง"}],"nonFunctional":["รันบน edge/worker ไร้ cold start","ซิงก์ข้อมูลเบอร์สาขาจากแหล่งความจริงชุดเดียว"],"securityAndConstraints":["HMAC-SHA256 signature verification","เก็บ Channel Secret ใน secret store เท่านั้น"]},"functionArchitecture":[{"name":"Trilingual LINE Webhook Bot (tigermala-line-bot/src/bot.js)","layer":"Messaging Bot","trigger":"LINE Webhook message/postback event","pipeline":"Verify X-Line-Signature -> detect language (TH/EN/ZH) -> match intent (menu/price/branches/hours/booking) -> reply Flex Message","apis":"LINE Messaging API","storage":"Structured Branch & Menu Catalog","resilience":"Fallback ไปข้อความช่วยเหลือหลักเมื่อไม่เข้าเงื่อนไข"}],"codeDesign":{"summary":"ใช้ Intent Router แบบ deterministic คู่กับ LINE Flex Templates 3 ภาษา เพื่อให้ตอบไว แม่นยำ และราคา/เบอร์สาขาไม่หลอนเหมือนให้ LLM เดาเอง","stack":["JavaScript","LINE Messaging API","Flex Messages","HMAC-SHA256"],"sections":[{"title":"Deterministic Trilingual Intent Routing (Zero Hallucinated Prices)","language":"javascript","explanation":"ข้อมูลราคาและเบอร์โทรสาขาต้องถูกต้อง 100% จึงใช้ตัวจำแนกภาษาและ intent แบบ deterministic ดึงจากแคตตาล็อกจริงแทนการให้ LLM เดาตัวเลข","steps":["ตรวจลายเซ็น HMAC จาก LINE","ตรวจชุดอักขระ CJK/Thai/Latin เพื่อเลือกภาษา","คืน Flex Card ราคาและเบอร์สาขาที่ตรงกับ production"],"code":"// tigermala-line-bot/src/bot.js (sanitized intent router)\nexport function detectLang(text) {\n  if (/[\\u4e00-\\u9fff]/.test(text)) return \"zh\";\n  if (/[\\u0e00-\\u0e7f]/.test(text)) return \"th\";\n  return \"en\";\n}","why":"ไม่เสี่ยงตอบราคาหรือเบอร์โทรสาขาผิดและไม่มีต้นทุน LLM ต่อข้อความลูกค้า"}]}}
+{
+  "id": "case-tiger-line",
+  "title": "TigerMALA · LINE Developers Automation & VIP Lifecycle Alerts",
+  "stores": [
+    {
+      "name": "Tiger LINE · การตั้งค่าต่อผู้ใช้",
+      "engine": "Cloudflare Workers KV",
+      "source": "tigermala-line-bot/src/bot.js · tigermala-line-bot/src/index.js",
+      "note": "ชื่อที่คั่นด้วยวงเล็บปีกกาเป็นรูปแบบคีย์ ไม่ใช่ค่าจริง $key และ $value เป็นป้ายแทนคีย์ KV และค่าดั้งเดิม ชนิด/optional/null ตามสัญญาของโค้ด ไม่ใช่ SQL constraint",
+      "sharedWith": "case-tiger",
+      "tableFiles": ["data/tables/case-tiger-line-01-01.json"]
+    }
+  ],
+  "limits": [
+    "โครงสร้างมาจากซอร์สโค้ดจริง ไม่ได้สอบถามฐานข้อมูล production และไม่เก็บ token หรือเบอร์โทรจริงไว้ในเอกสาร",
+    "เนื้อหาตอบกลับและริชเมนู 3 ภาษาเป็นไฟล์กำหนดค่า (replies.json / richmenus.json) เพื่อรับประกันราคาและเวลาเปิดไม่คลาดเคลื่อน",
+    "การพักบอท 12 ชั่วโมง (PAUSE_SEC = 43200) หมดอายุตาม TTL ใน KV และลูกค้ากดริชเมนูเพื่อเรียกบอทกลับมาได้ทันที",
+    "ภาพตัวอย่างการ์ด LINE ในพอร์ตผ่านการเซนเซอร์เบอร์โทร ชื่อบุคคลที่สาม และใบหน้าพนักงานตาม PDPA"
+  ],
+  "parent": "case-tiger",
+  "architecture": [
+    ["ลูกค้า & พนักงานใน LINE OA", "ส่งข้อความ / กดริชเมนู 6 ปุ่ม / กดสลับ 4 ภาษาบนการ์ด", "LINE Developers Messaging API"],
+    ["LINE Developers Messaging API", "POST /webhook พร้อมลายเซ็น x-line-signature", "Cloudflare Worker (tigermala-line-bot)"],
+    ["Cloudflare Worker (tigermala-line-bot)", "WebCrypto HMAC-SHA256 + ตอบ 200 ทันที + ctx.waitUntil()", "Zero-LLM Router (ed1) & KV (lang / 12h pause)"],
+    ["tigermala-line-bot (booking-card.js)", "ลงนาม HMAC-SHA256 (timestamp.body, 60s skew) -> /api/internal/booking-card", "tigermala-web (booking-card.ts RBAC Renderer)"],
+    ["tigermala-web (notify.ts + booking-flex.ts)", "OAuth2 v3 client_credentials (14m cache) + X-Line-Retry-Key", "Push การ์ดจองใหม่ / สลิป / ยกเลิก / เช็คเอาต์·รูปห้อง"],
+    ["Scoped Checkout Router (notify.ts)", "แยกสิทธิ์ owner/same-branch vs other-branch", "checkoutStaffFlex (รูปห้องเต็ม) / checkoutNoticeFlex (Zero-PII)"]
+  ],
+  "flow": [
+    ["ลูกค้าส่งข้อความหรือกดริชเมนู 3 ภาษา", "LINE ส่ง Webhook พร้อม x-line-signature", "ตรวจ HMAC-SHA256 และคืน 200 OK ทันที"],
+    ["ตรวจ HMAC-SHA256 และคืน 200 OK ทันที", "matchKey() + ed1 กันพิมพ์ผิด 1 ตัว", "ตอบ Flex เมนู / สาขา / เวลาเปิด / GrabFood"],
+    ["ลูกค้าพิมพ์คุยกับแอดมินหรือข้อความอิสระ", "ตั้ง KV pause:<userId> TTL 12 ชม.", "พนักงานรับช่วงคุยต่อ (กดเมนูเพื่อคืนบอท)"],
+    ["ลูกค้าจองห้อง VIP ในเว็บ", "POST /api/bookings -> notifyBooking", "Push การ์ดจองใหม่ + QR + ปุ่มเปิดหลังบ้าน"],
+    ["พนักงานแนบสลิป / ยืนยันมัดจำ / ยกเลิก", "อัปเดตสถานะใน tigermala-web", "Push การ์ดสถานะสีทอง/เขียว/เข้มตามรอบงาน"],
+    ["พนักงานเคลียร์ห้อง VIP เสร็จ", "POST /api/admin/bookings/:code/checkout-reset (R2)", "Push เช็คเอาต์·รูปห้องให้ผู้บริหาร และ Zero-PII ให้ต่างสาขา"],
+    ["พนักงานกดปุ่ม ไทย / EN / 中文 / မြန်မာ บนการ์ด", "Postback action=booking_card พร้อม HMAC 60s", "เรนเดอร์การ์ด Flex ใหม่ตามสิทธิ์และภาษาที่เลือก"]
+  ],
+  "sources": [
+    "tigermala-line-bot/src/index.js",
+    "tigermala-line-bot/src/bot.js",
+    "tigermala-line-bot/src/booking-card.js",
+    "tigermala-line-bot/src/login-reply.ts",
+    "tigermala-line-bot/src/replies.json",
+    "tigermala-line-bot/src/richmenus.json",
+    "tigermala-web/src/worker/notify.ts",
+    "tigermala-web/src/worker/booking-flex.ts",
+    "tigermala-web/src/worker/booking-card.ts"
+  ],
+  "requirements": {
+    "problem": "ลูกค้าถามคำถามเดิมซ้ำทุกวันใน 3 ภาษา (ไทย/จีน/อังกฤษ) ขณะที่ฝั่งปฏิบัติการต้องการแจ้งเตือนการจองห้อง VIP สลิปมัดจำ การยกเลิก และภาพถ่ายยืนยันการเคลียร์ห้องหลังเช็คเอาต์เข้า LINE ผู้จัดการ/ผู้บริหารแบบเรียลไทม์ รองรับทีมงาน 4 ภาษาโดยไม่รั่วข้อมูลแขกข้ามสาขา",
+    "objective": "สร้างระบบ LINE Developers Messaging API ครบวงจรบน Cloudflare Workers รวมบอทตอบอัตโนมัติกันพิมพ์ผิด ริชเมนู 6 ปุ่ม 3 ภาษา การ์ด Flex ตลอดวงจรการจองและเช็คเอาต์พร้อมรูปถ่ายห้องจริง และสะพานสลับ 4 ภาษาที่ตรวจสิทธิ์และลายเซ็น HMAC ทุกครั้ง",
+    "users": [
+      "ลูกค้าไทย จีน และต่างชาติผ่าน LINE OA (@tigermala)",
+      "พนักงานหน้าร้าน 4 ภาษา (ไทย / EN / 中文 / မြန်မာ)",
+      "ผู้จัดการสาขาและผู้บริหารเจ้าของร้าน"
+    ],
+    "functional": [
+      {
+        "id": "REQ-01",
+        "module": "Zero-LLM Typo-Tolerant Bot & 3-Language Rich Menu",
+        "detail": "จับคู่คำถามด้วย matchKey() + edit-distance-1 (ed1), สลับริชเมนู 6 ปุ่มขนาด 2500x1686 (ไทย/中文/EN) ผ่าน postback และพักบอท 12 ชั่วโมง (PAUSE_SEC = 43200) เมื่อส่งต่อให้แอดมิน",
+        "acceptance": "ตอบเมนู/ราคา/เบอร์สาขาตรงภาษาภายใน < 500ms โดยไม่หลอนตัวเลข และคืนบอทได้เมื่อกดริชเมนู"
+      },
+      {
+        "id": "REQ-02",
+        "module": "VIP Booking Lifecycle Flex Cards & OAuth2 Stateless Push",
+        "detail": "มินต์ short-lived access token ผ่าน POST /oauth2/v3/token (grant_type=client_credentials, แคชในหน่วยความจำ 14 นาที) เพื่อ push การ์ดจองใหม่, แนบสลิปแล้ว, ยืนยันมัดจำ, ต่อเวลา และยกเลิก พร้อม QR โค้ดและลิงก์เปิดการจองในหลังบ้าน",
+        "acceptance": "ไม่กระทบ long-lived token ของบอทหลัก และรองรับ X-Line-Retry-Key เมื่อกดส่งซ้ำ"
+      },
+      {
+        "id": "REQ-03",
+        "module": "Post-VIP Checkout Room-Clearing Photo Proof with RBAC Split",
+        "detail": "เมื่อพนักงานส่งรูปเคลียร์ห้องและยืนยันรับชำระ (checkout-reset -> R2) ระบบส่ง checkoutStaffFlex (รูปห้อง 4:3 + ข้อมูลครบ) ให้ผู้จัดการสาขาเดียวกันและผู้บริหาร (role: owner / branchId: all) ส่วนผู้จัดการต่างสาขาได้ checkoutNoticeFlex ที่แสดงเฉพาะสาขา ห้อง และช่วงเวลา (Zero-PII)",
+        "acceptance": "ผู้บริหารตรวจสภาพห้องหลังเช็คเอาต์ได้ทันทีโดยไม่เปิดเผยชื่อ/เบอร์ลูกค้าให้สาขาอื่น"
+      },
+      {
+        "id": "REQ-04",
+        "module": "4-Language HMAC Flex Switcher & iOS PWA LIFF Login",
+        "detail": "ปุ่มสลับภาษา ไทย/EN/中文/မြန်မာ บนการ์ดลงนาม HMAC-SHA256(secret, timestamp.body) ตรวจ skew 60 วินาทีและสิทธิ์ผู้ดู ส่วนข้อความ TM LOGIN ช่วยให้ iOS Home Screen PWA ยืนยันล็อกอินผ่าน LIFF ได้ราบรื่น",
+        "acceptance": "สลับภาษาการ์ดแบบสดในแชต LINE ได้ครบ 4 ภาษาบนแพ็กเกจ LINE OA Basic Plan (15,000 ข้อความ/เดือน)"
+      }
+    ],
+    "nonFunctional": [
+      "คืน HTTP 200 OK จาก /webhook ทันทีแล้วประมวลผลใน ctx.waitUntil() ป้องกัน LINE webhook timeout",
+      "รองรับปริมาณ push การจองและเช็คเอาต์รายเดือนบน LINE OA Basic Plan (15,000 ข้อความ/เดือน)"
+    ],
+    "securityAndConstraints": [
+      "ตรวจ x-line-signature ด้วย WebCrypto HMAC-SHA256 แบบ constant-time ทุกคำขอ",
+      "ไม่เขียน short-lived OAuth2 token ลง KV หรือ logs",
+      "แยก viewer RBAC ระหว่างเจ้าของ/ผู้จัดการสาขาเดียวกัน กับผู้จัดการต่างสาขา (checkoutNoticeOnly)"
+    ]
+  },
+  "functionArchitecture": [
+    {
+      "name": "Webhook Signature Guard & Trilingual Auto-Reply (tigermala-line-bot/src/index.js, bot.js)",
+      "layer": "Messaging Webhook",
+      "trigger": "POST /webhook จาก LINE Platform",
+      "pipeline": "verifySignature(HMAC-SHA256) -> คืน 200 OK -> ctx.waitUntil() -> ตรวจ pause TTL -> detectLang + matchKey (ed1) -> ตอบ Flex / สลับริชเมนู 3 ภาษา",
+      "apis": "LINE Messaging API (Reply & Rich Menu)",
+      "storage": "Workers KV (lang:<userId>, pause:<userId>)",
+      "resilience": "Fallback ไป human handoff pause 12 ชม. เมื่อเจอคำถามอิสระ"
+    },
+    {
+      "name": "4-Language Signed Booking Card Bridge (booking-card.js -> booking-card.ts)",
+      "layer": "Inter-Worker Security",
+      "trigger": "Postback action=booking_card&code=...&lang=(th|en|zh|my)",
+      "pipeline": "สร้างลายเซ็น HMAC-SHA256(secret, timestamp.body) -> POST /api/internal/booking-card -> ตรวจ skew <= 60s และ bookingCardKindForViewer -> คืน Flex Card ในภาษาที่เลือก",
+      "apis": "Internal Signed HTTP Bridge, LINE Reply API",
+      "storage": "BOOKINGS_KV + R2 Media URLs",
+      "resilience": "ปฏิเสธคำขอที่ timestamp หมดอายุหรือผู้ดูไม่มีสิทธิ์เข้าถึงการ์ดสาขานั้น"
+    },
+    {
+      "name": "Scoped Checkout Photo Push (tigermala-web/src/worker/notify.ts, booking-flex.ts)",
+      "layer": "Executive & Branch Alerts",
+      "trigger": "POST /api/admin/bookings/:code/checkout-reset",
+      "pipeline": "มินต์ OAuth2 client_credentials (14m cache) -> คัดกรองผู้รับด้วย staffAccountsForBooking -> ส่ง checkoutStaffFlex (รูปห้องจาก R2) ให้เจ้าของ/สาขาเดียวกัน และ checkoutNoticeFlex (Zero-PII) ให้ต่างสาขา",
+      "apis": "LINE OAuth2 v3 + Messaging Push API",
+      "storage": "Cloudflare R2 + KV delivery audit",
+      "resilience": "บันทึกสถานะรายผู้รับและรองรับ resend รายคนด้วย X-Line-Retry-Key"
+    }
+  ],
+  "codeDesign": {
+    "summary": "รวม Webhook Security แบบ constant-time HMAC-SHA256, Intent Router กันพิมพ์ผิดแบบ deterministic (ไม่หลอนราคา) และระบบส่งการ์ด Flex เช็คเอาต์พร้อมรูปเคลียร์ห้องที่แยกสิทธิ์ผู้รับตามสาขาและรองรับสลับ 4 ภาษา",
+    "stack": [
+      "Cloudflare Workers",
+      "JavaScript & TypeScript",
+      "LINE Developers Messaging API",
+      "LINE Flex Messages & Rich Menu",
+      "LINE OAuth2 v3 & LIFF",
+      "WebCrypto HMAC-SHA256"
+    ],
+    "sections": [
+      {
+        "title": "1. Constant-Time WebCrypto HMAC-SHA256 Webhook Verification",
+        "language": "javascript",
+        "explanation": "ตรวจลายเซ็น x-line-signature ด้วย WebCrypto subtle.importKey และเปรียบเทียบแบบ constant-time ก่อนส่งงานเข้า ctx.waitUntil() เพื่อคืน 200 OK ภายในไม่กี่มิลลิวินาที",
+        "steps": [
+          "คำนวณ HMAC-SHA256 ของ raw request body ด้วย CHANNEL_SECRET",
+          "แปลงเป็น Base64 แล้วเทียบทุกไบต์แบบ constant-time กัน timing attack",
+          "ปฏิเสธคำขอที่ลายเซ็นไม่ตรงด้วย HTTP 401 ทันที"
+        ],
+        "code": "// tigermala-line-bot/src/index.js (sanitized WebCrypto pattern)\nexport async function verifySignature(rawBody, signature, secret) {\n  if (!signature || !secret) return false;\n  const enc = new TextEncoder();\n  const key = await crypto.subtle.importKey(\"raw\", enc.encode(secret), { name: \"HMAC\", hash: \"SHA-256\" }, false, [\"sign\"]);\n  const mac = new Uint8Array(await crypto.subtle.sign(\"HMAC\", key, enc.encode(rawBody)));\n  const expected = btoa(String.fromCharCode(...mac));\n  if (expected.length !== signature.length) return false;\n  let diff = 0;\n  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ signature.charCodeAt(i);\n  return diff === 0;\n}",
+        "why": "ปิดช่องโหว่การปลอมแปลง webhook event โดยไม่ต้องพึ่ง Node crypto polyfill บน Cloudflare Workers"
+      },
+      {
+        "title": "2. Deterministic Trilingual Router with Edit-Distance-1 Typo Tolerance",
+        "language": "javascript",
+        "explanation": "จับภาษา (th/zh/en) และยอมรับคำสะกดคลาดเคลื่อน 1 ตัวอักษร (ed1) เพื่อดึงราคาและข้อมูลสาขาจากแคตตาล็อกจริง 100% โดยไม่เสี่ยงให้ LLM เดาข้อมูลร้านผิด",
+        "steps": [
+          "ตรวจชุดอักขระ CJK / Thai / Latin เพื่อกำหนดภาษาตอบกลับ",
+          "จับคู่คำสำคัญด้วย exact match และ edit-distance-1 (ed1)",
+          "หากเป็นข้อความอิสระให้เปิดโหมดพักบอท 12 ชม. เพื่อให้แอดมินตอบแทน"
+        ],
+        "code": "// tigermala-line-bot/src/bot.js (sanitized intent & typo helper)\nexport function detectLang(text) {\n  if (/[\\u4e00-\\u9fff]/.test(text)) return \"zh\";\n  if (/[\\u0e00-\\u0e7f]/.test(text)) return \"th\";\n  return \"en\";\n}\nexport function ed1(a, b) {\n  if (Math.abs(a.length - b.length) > 1) return false;\n  let i = 0, j = 0, edits = 0;\n  while (i < a.length && j < b.length) {\n    if (a[i] === b[j]) { i++; j++; continue; }\n    if (++edits > 1) return false;\n    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }\n  }\n  return true;\n}",
+        "why": "ตอบแม่นยำ ไร้ต้นทุน LLM ต่อข้อความ และยังรองรับการพิมพ์ผิดของลูกค้าจริงบนมือถือ"
+      },
+      {
+        "title": "3. Scoped Checkout Room-Photo Flex Routing (Owner vs Other Branch)",
+        "language": "typescript",
+        "explanation": "คัดกรองรูปแบบการ์ดเช็คเอาต์ตามบทบาทผู้รับ: เจ้าของร้านและผู้จัดการสาขาเดียวกันได้รูปห้องจาก R2 พร้อมรายละเอียดครบ ส่วนผู้จัดการต่างสาขาได้การ์ดสถานะห้องแบบ Zero-PII พร้อมปุ่มสลับ 4 ภาษา",
+        "steps": [
+          "ตรวจบทบาท role === 'owner' หรือ branchId === 'all' หรือสาขาตรงกับการจอง",
+          "สร้าง checkoutStaffFlex (มีรูปเคลียร์ห้อง + ปุ่มเปิดหลังบ้าน) สำหรับผู้มีสิทธิ์เต็ม",
+          "สร้าง checkoutNoticeFlex (เฉพาะสาขา/ห้อง/ช่วงเวลา) สำหรับผู้จัดการต่างสาขา"
+        ],
+        "code": "// tigermala-web/src/worker/notify.ts (sanitized RBAC routing pattern)\nexport function selectCheckoutFlexKind(viewer: { role: string; branchId: string }, bookingBranchId: string) {\n  if (viewer.role === \"owner\" || viewer.branchId === \"all\" || viewer.branchId === bookingBranchId) {\n    return \"checkout_staff\" as const; // Full R2 room-clearing photo + payment audit + admin link\n  }\n  return \"checkout_notice\" as const; // Zero-PII branch/room/slot status only + 4-lang switcher\n}",
+        "why": "ให้ผู้บริหารตรวจสอบคุณภาพการเคลียร์ห้องข้ามทุกสาขาได้โดยรักษาความเป็นส่วนตัวลูกค้าข้ามสาขา"
+      }
+    ]
+  }
+}

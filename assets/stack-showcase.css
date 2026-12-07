@@ -1,6 +1,6 @@
 /* Visual Tech Stack & Connected App Ecosystem
- * Pantone 14-4812 Aqua Splash (#85CED1) Luxury Light Porcelain + Deep-Ocean Jewel Icon Wells.
- * Shares root tokens from portfolio-reader.css with self-contained fallbacks.
+ * Deep Space Tech-Lead Theme — Obsidian-Indigo Glass, Nebula Cyan, Stellar Violet & Aurora Gold.
+ * Shares root tokens from portfolio-reader.css with self-contained dark cosmic fallbacks.
  */
 
 .stack-showcase {
@@ -24,7 +24,7 @@
 }
 
 .stack-lead {
-  color: var(--muted, #435D6B);
+  color: var(--muted, #9FB0D0);
   font-size: clamp(0.98rem, 1.25vw, 1.12rem);
   line-height: 1.64;
   max-width: 60ch;
@@ -40,18 +40,27 @@
 .stack-metric {
   min-width: 0;
   padding: 13px 13px 13px 15px;
-  border: 1px solid var(--line, #D4E6E8);
-  border-left: 3.5px solid var(--aqua-splash, #85CED1);
+  border: 1px solid var(--line, rgba(148, 163, 218, 0.18));
+  border-left: 3.5px solid var(--aqua-splash, #38BDF8);
   border-radius: 14px;
-  background: var(--surface, #FFFFFF);
-  box-shadow: var(--shadow-card, 0 4px 16px rgba(7, 26, 38, 0.045));
+  background: var(--surface-glass, rgba(14, 20, 40, 0.86));
+  box-shadow: var(--shadow-card, 0 10px 30px rgba(2, 5, 16, 0.46));
+  transition: border-color 200ms ease, box-shadow 240ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.stack-metric:nth-child(2) {
+  border-left-color: var(--stellar-violet, #8B5CF6);
+}
+
+.stack-metric:nth-child(3) {
+  border-left-color: var(--aurora-gold, #FBBF24);
 }
 
 .stack-metric b {
   display: block;
   font: 700 clamp(1.36rem, 2vw, 1.78rem)/1.05 var(--mono);
   letter-spacing: -0.03em;
-  color: var(--ink, #0A2230);
+  color: var(--ink, #F1F5FF);
 }
 
 .stack-metric span {
@@ -59,7 +68,7 @@
   margin-top: 5px;
   font-size: 0.78rem;
   line-height: 1.38;
-  color: var(--muted, #435D6B);
+  color: var(--muted, #9FB0D0);
 }
 
 /* Shared Section Headers */
@@ -77,12 +86,12 @@
   width: fit-content;
   padding: 4px 11px;
   border-radius: 999px;
-  background: var(--aqua-wash, #E6F6F7);
-  border: 1px solid rgba(11, 107, 120, 0.18);
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.34);
   font: 650 0.75rem/1.35 var(--mono);
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--aqua-deep, #0B6B78);
+  color: #DDD6FE;
 }
 
 .stack-eyebrow::before {
@@ -91,7 +100,8 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--aqua-splash, #85CED1);
+  background: linear-gradient(135deg, var(--aqua-splash, #38BDF8), var(--aurora-gold, #FBBF24));
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
   flex: 0 0 auto;
 }
 
@@ -101,11 +111,11 @@
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.18;
-  color: var(--ink, #0A2230);
+  color: var(--ink, #F1F5FF);
 }
 
 .stack-block-desc {
-  color: var(--muted, #435D6B);
+  color: var(--muted, #9FB0D0);
   font-size: 0.94rem;
   line-height: 1.6;
   max-width: 68ch;
@@ -114,6 +124,7 @@
 /* Part A: Connected Production Workflows */
 .stack-pipelines {
   min-width: 0;
+  scroll-margin-top: 132px;
 }
 
 .stack-pipe-list {
@@ -126,24 +137,42 @@
 }
 
 .stack-pipe-card {
+  position: relative;
+  overflow: hidden;
   min-width: 0;
   padding: clamp(16px, 2.2vw, 24px);
   border-radius: 18px;
-  border: 1px solid var(--line, #D4E6E8);
-  background: var(--surface, #FFFFFF);
-  box-shadow: var(--shadow-card, 0 4px 16px rgba(7, 26, 38, 0.045));
+  border: 1px solid var(--line, rgba(148, 163, 218, 0.18));
+  background: var(--surface-glass, rgba(14, 20, 40, 0.86));
+  box-shadow: var(--shadow-card, 0 10px 30px rgba(2, 5, 16, 0.46));
   transition:
     transform 260ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)),
     border-color 200ms ease,
     box-shadow 260ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
+.stack-pipe-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(56, 189, 248, 0.12), rgba(139, 92, 246, 0.08) 45%, transparent 74%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
 .stack-pipe-card:hover {
-  border-color: var(--aqua-splash, #85CED1);
-  box-shadow: var(--shadow-card-hover, 0 16px 34px rgba(7, 26, 38, 0.10));
+  border-color: var(--line-hover, rgba(99, 102, 241, 0.50));
+  box-shadow: var(--shadow-card-hover, 0 20px 44px rgba(2, 5, 18, 0.68), 0 0 0 1px rgba(99, 102, 241, 0.48));
+}
+
+.stack-pipe-card:hover::after {
+  opacity: 1;
 }
 
 .stack-pipe-head {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -151,7 +180,7 @@
   gap: 6px 16px;
   margin-bottom: 15px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--line, #D4E6E8);
+  border-bottom: 1px solid var(--line, rgba(148, 163, 218, 0.18));
   min-width: 0;
 }
 
@@ -165,11 +194,11 @@
 .stack-pipe-num {
   flex: 0 0 auto;
   font: 700 0.76rem/1 var(--mono);
-  color: var(--aqua-deep, #0B6B78);
+  color: var(--award-ink, #FCD34D);
   padding: 5px 8px;
-  border: 1px solid rgba(11, 107, 120, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.38);
   border-radius: 8px;
-  background: var(--aqua-wash, #E6F6F7);
+  background: rgba(245, 158, 11, 0.14);
 }
 
 .stack-pipe-title {
@@ -178,18 +207,20 @@
   font-weight: 700;
   letter-spacing: -0.024em;
   line-height: 1.3;
-  color: var(--ink, #0A2230);
+  color: var(--ink, #F1F5FF);
   min-width: 0;
 }
 
 .stack-pipe-note {
   font-size: 0.85rem;
   line-height: 1.48;
-  color: var(--muted, #435D6B);
+  color: var(--muted, #9FB0D0);
   min-width: 0;
 }
 
 .stack-pipe-track {
+  position: relative;
+  z-index: 1;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -215,8 +246,9 @@
   width: 7px;
   height: 7px;
   margin-inline: 1px 3px;
-  border-right: 2px solid var(--aqua-splash, #85CED1);
-  border-top: 2px solid var(--aqua-splash, #85CED1);
+  border-right: 2px solid var(--aqua-splash, #38BDF8);
+  border-top: 2px solid var(--aqua-splash, #38BDF8);
+  opacity: 0.78;
   transform: rotate(45deg);
 }
 
@@ -228,8 +260,8 @@
   min-width: 0;
   padding: 6px 12px 6px 7px;
   border-radius: 11px;
-  border: 1px solid var(--line, #D4E6E8);
-  background: var(--surface-tint, #EDF6F7);
+  border: 1px solid rgba(148, 163, 218, 0.20);
+  background: var(--surface-tint, #141D38);
   transition:
     transform 180ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)),
     border-color 180ms ease,
@@ -238,12 +270,12 @@
 }
 
 .stack-pipe-chip:hover {
-  border-color: var(--aqua-splash, #85CED1);
-  background: var(--surface, #FFFFFF);
-  box-shadow: 0 6px 16px rgba(7, 26, 38, 0.08);
+  border-color: rgba(129, 140, 248, 0.56);
+  background: #1A2648;
+  box-shadow: 0 6px 18px rgba(2, 5, 18, 0.48), 0 0 14px rgba(56, 189, 248, 0.16);
 }
 
-/* Deep-Ocean Jewel Icon Well (100% WCAG contrast for all 101+ SVGs incl. 15 white monochrome) */
+/* Obsidian-Cosmos Glass Icon Well (high contrast for both multi-color and white brand SVGs) */
 .stack-pipe-icon {
   display: grid;
   place-items: center;
@@ -251,11 +283,11 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: linear-gradient(145deg, #0F2A3D, #071A26);
-  border: 1px solid rgba(133, 206, 209, 0.45);
+  background: linear-gradient(145deg, #0D1630, #162347);
+  border: 1px solid rgba(148, 163, 218, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(133, 206, 209, 0.25),
-    0 4px 10px rgba(7, 26, 38, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 10px rgba(2, 5, 16, 0.38);
 }
 
 .stack-pipe-icon img {
@@ -269,7 +301,7 @@
   font-size: 0.84rem;
   font-weight: 620;
   line-height: 1.25;
-  color: var(--ink, #0A2230);
+  color: var(--ink, #F1F5FF);
   overflow-wrap: anywhere;
 }
 
@@ -286,11 +318,15 @@
 
 .stack-group {
   min-width: 0;
+  scroll-margin-top: 132px;
   padding: clamp(18px, 2.4vw, 26px);
   border-radius: 20px;
-  border: 1px solid var(--line, #D4E6E8);
-  background: var(--surface-tint, #EDF6F7);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 4px 16px rgba(7, 26, 38, 0.035);
+  border: 1px solid var(--line, rgba(148, 163, 218, 0.18));
+  background:
+    radial-gradient(rgba(199, 210, 254, 0.075) 1px, transparent 1px),
+    linear-gradient(160deg, rgba(16, 23, 46, 0.88), rgba(9, 13, 28, 0.94));
+  background-size: 26px 26px, auto;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px rgba(2, 5, 16, 0.44);
 }
 
 .stack-group-head {
@@ -301,7 +337,7 @@
   gap: 8px 16px;
   margin-bottom: 18px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--line, #D4E6E8);
+  border-bottom: 1px solid var(--line, rgba(148, 163, 218, 0.18));
   min-width: 0;
 }
 
@@ -315,7 +351,7 @@
 .stack-group-index {
   flex: 0 0 auto;
   font: 700 0.78rem/1 var(--mono);
-  color: var(--aqua-deep, #0B6B78);
+  color: var(--aurora-gold, #FBBF24);
 }
 
 .stack-group-title {
@@ -324,18 +360,18 @@
   font-weight: 700;
   letter-spacing: -0.028em;
   line-height: 1.28;
-  color: var(--ink, #0A2230);
+  color: var(--ink, #F1F5FF);
   min-width: 0;
 }
 
 .stack-group-count {
   flex: 0 0 auto;
   font: 650 0.75rem/1 var(--mono);
-  color: var(--aqua-deep, #0B6B78);
+  color: var(--aqua-deep, #5EEAD4);
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(11, 107, 120, 0.22);
-  background: var(--surface, #FFFFFF);
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  background: rgba(6, 9, 20, 0.78);
   white-space: nowrap;
 }
 
@@ -350,47 +386,67 @@
 }
 
 .stack-tile {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 0;
   padding: 12px 13px;
   border-radius: 14px;
-  border: 1px solid var(--line, #D4E6E8);
-  background: var(--surface, #FFFFFF);
-  box-shadow: 0 2px 8px rgba(7, 26, 38, 0.035);
+  border: 1px solid var(--line, rgba(148, 163, 218, 0.18));
+  background: var(--surface, #0E1428);
+  box-shadow: 0 6px 18px rgba(2, 5, 16, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   transition:
     transform 220ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)),
     border-color 200ms ease,
-    box-shadow 220ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1));
+    box-shadow 220ms var(--ease-luxury, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color 200ms ease;
+}
+
+.stack-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(180px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(56, 189, 248, 0.13), rgba(139, 92, 246, 0.07) 48%, transparent 74%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
 }
 
 .stack-tile:hover {
-  border-color: var(--aqua-splash, #85CED1);
-  box-shadow: 0 12px 24px rgba(7, 26, 38, 0.08), 0 0 0 1px rgba(133, 206, 209, 0.45);
+  border-color: var(--line-hover, rgba(99, 102, 241, 0.50));
+  background: #131B36;
+  box-shadow: 0 14px 28px rgba(2, 5, 18, 0.58), 0 0 0 1px rgba(99, 102, 241, 0.42), 0 0 22px rgba(56, 189, 248, 0.12);
 }
 
-/* Deep-Ocean Jewel Well Badge (42x42) */
+.stack-tile:hover::after {
+  opacity: 1;
+}
+
+/* Obsidian-Cosmos Glass Badge Well (42x42) */
 .stack-tile-badge {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   flex: 0 0 42px;
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: linear-gradient(145deg, #0F2A3D, #071A26);
-  border: 1px solid rgba(133, 206, 209, 0.45);
+  background: linear-gradient(145deg, #0D1630, #162347);
+  border: 1px solid rgba(148, 163, 218, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(133, 206, 209, 0.25),
-    0 4px 10px rgba(7, 26, 38, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 12px rgba(2, 5, 16, 0.42);
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .stack-tile:hover .stack-tile-badge {
-  border-color: var(--aqua-splash, #85CED1);
+  border-color: rgba(56, 189, 248, 0.62);
   box-shadow:
-    inset 0 1px 0 rgba(133, 206, 209, 0.40),
-    0 0 16px rgba(133, 206, 209, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 18px rgba(99, 102, 241, 0.34);
 }
 
 .stack-tile-badge img {
@@ -401,6 +457,8 @@
 }
 
 .stack-tile-copy {
+  position: relative;
+  z-index: 1;
   display: grid;
   align-content: start;
   gap: 2px;
@@ -413,21 +471,21 @@
   font-weight: 680;
   line-height: 1.28;
   letter-spacing: -0.015em;
-  color: var(--ink, #0A2230);
+  color: var(--ink, #F1F5FF);
   overflow-wrap: break-word;
 }
 
 .stack-tile-role {
   font-size: 0.78rem;
   line-height: 1.4;
-  color: var(--muted, #435D6B);
+  color: var(--muted, #9FB0D0);
   overflow-wrap: break-word;
 }
 
 /* Transition into .notes-index below */
 .stack-index-lead {
   padding-top: 12px;
-  border-top: 1px solid var(--line, #D4E6E8);
+  border-top: 1px solid var(--line, rgba(148, 163, 218, 0.18));
   margin-bottom: 0;
 }
 
@@ -627,11 +685,11 @@ html[lang="th"] .stack-group-count {
   }
 }
 
-/* Case Study Kind & Award Badge Accents (WCAG AA on Light Surfaces) */
+/* Case Study Kind & Award Badge Accents (WCAG AAA on Deep Space Surfaces) */
 .project-kind.project-kind-award {
-  color: var(--award-ink, #7A4B00);
-  border-color: var(--award-border, rgba(180, 125, 12, 0.34));
-  background: var(--award-bg, #FEF7E0);
+  color: var(--award-ink, #FCD34D);
+  border-color: var(--award-border, rgba(251, 191, 36, 0.42));
+  background: var(--award-bg, rgba(245, 158, 11, 0.14));
 }
 
 .case-intro .project-kind {
@@ -641,16 +699,16 @@ html[lang="th"] .stack-group-count {
   margin-bottom: 12px;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(11, 107, 120, 0.22);
-  background: var(--aqua-wash, #E6F6F7);
-  color: var(--aqua-deep, #0B6B78);
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  background: rgba(56, 189, 248, 0.11);
+  color: var(--aqua-deep, #5EEAD4);
   font-size: 0.78rem;
   font-weight: 660;
   letter-spacing: 0.01em;
 }
 
 .case-intro .project-kind.project-kind-award {
-  color: var(--award-ink, #7A4B00);
-  border-color: var(--award-border, rgba(180, 125, 12, 0.36));
-  background: var(--award-bg, #FEF7E0);
+  color: var(--award-ink, #FCD34D);
+  border-color: var(--award-border, rgba(251, 191, 36, 0.42));
+  background: var(--award-bg, rgba(245, 158, 11, 0.14));
 }

@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M2.6 12s3.5-5.8 9.4-5.8S21.4 12 21.4 12s-3.5 5.8-9.4 5.8S2.6 12 2.6 12Z" fill="none" stroke="#67E8F9" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#85CED1" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="#F4FAFA"/><path d="M16.8 16.8 20.4 20.4" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true">
+  <title>Peec AI</title>
+  <rect x="7.6" y="4.2" width="12.2" height="5.6" rx="1.6" fill="#F4F8FF"/>
+  <rect x="4.2" y="11.6" width="12.6" height="8.2" rx="1.8" fill="#F4F8FF"/>
+</svg>

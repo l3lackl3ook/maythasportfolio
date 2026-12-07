@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="color:#93C5FD" role="img" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 9.5l3 2.5-3 2.5M12.5 14.5h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true">
+  <title>OpenCode</title>
+  <defs>
+    <linearGradient id="oc-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="oc-inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect x="7.5" y="5.5" width="9" height="13" fill="url(#oc-inner)"/>
+  <path fill-rule="evenodd" fill="url(#oc-metal)" d="M4 2h16v20H4V2zm4 4v12h8V6H8z"/>
+  <path fill="#94A3B8" opacity="0.55" d="M8 17h8v1H8z"/>
+</svg>

@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="color:#A78BFA" role="img" aria-hidden="true"><path d="M10.5 7.5a5 5 0 1 0 0 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14.5 9v6M18 9v6M13 10.7h6.5M13 13.3h6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true">
+  <title>C#</title>
+  <polygon points="12,1.5 21.1,6.75 21.1,17.25 12,22.5 2.9,17.25 2.9,6.75" fill="#68217A"/>
+  <polygon points="12,1.5 21.1,6.75 12,12 2.9,6.75" fill="#9B4F96"/>
+  <polygon points="21.1,6.75 21.1,17.25 12,22.5 12,12" fill="#813084"/>
+  <!-- Pure vector C centered left -->
+  <path fill="none" stroke="#FFFFFF" stroke-width="2.45" stroke-linecap="butt" d="M13.5 9.1 A4.3 4.3 0 1 0 13.5 14.9"/>
+  <!-- Pure vector # positioned cleanly right -->
+  <path fill="#FFFFFF" d="M15.3 9.7 h0.95 v4.6 h-0.95 z M17.15 9.7 h0.95 v4.6 h-0.95 z M14.4 10.75 h4.6 v0.95 h-4.6 z M14.4 12.35 h4.6 v0.95 h-4.6 z"/>
+</svg>

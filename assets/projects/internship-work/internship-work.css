@@ -1,7 +1,7 @@
 .iw-report {
-  --iw-border: var(--line, #D4E6E8);
-  --iw-highlight: var(--aqua-deep, #0B6B78);
-  --iw-accent: var(--aqua-splash, #85CED1);
+  --iw-border: var(--line, rgba(148, 163, 218, 0.18));
+  --iw-highlight: var(--aqua-deep, #5EEAD4);
+  --iw-accent: var(--stellar-violet, #8B5CF6);
   margin-block: clamp(2.5rem, 6.5vw, 5.5rem);
 }
 
@@ -18,29 +18,30 @@
   align-items: center;
   padding: 6px 13px;
   border-radius: 999px;
-  background: var(--aqua-wash, #E6F6F7);
-  border: 1px solid rgba(11, 107, 120, 0.20);
+  background: rgba(56, 189, 248, 0.11);
+  border: 1px solid rgba(94, 234, 212, 0.28);
   color: var(--iw-highlight);
   font-size: 0.88rem;
   font-weight: 620;
   text-decoration: none;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .iw-report .iw-links a:hover {
-  background: var(--iw-highlight);
+  background: var(--pill-active-bg, linear-gradient(135deg, #4F46E5, #7C3AED));
   color: #FFFFFF;
-  border-color: var(--iw-highlight);
+  border-color: var(--pill-active-border, rgba(167, 139, 250, 0.62));
+  box-shadow: var(--pill-active-shadow, 0 6px 20px rgba(99, 102, 241, 0.36));
 }
 
 .iw-report .iw-links a:focus-visible,
 .iw-photo:focus-visible {
-  outline: 2px solid var(--iw-highlight);
+  outline: 2px solid var(--aqua-splash, #38BDF8);
   outline-offset: 4px;
 }
 
 .iw-chapter {
-  scroll-margin-top: 5.2rem;
+  scroll-margin-top: 5.5rem;
   border-top: 1px solid var(--iw-border);
   padding-block: clamp(1.85rem, 4vw, 3.6rem);
 }
@@ -50,7 +51,7 @@
   font-size: clamp(1.65rem, 3.4vw, 2.85rem);
   line-height: 1.2;
   font-weight: 700;
-  color: var(--ink, #0A2230);
+  color: var(--ink, #F1F5FF);
   max-width: 30ch;
 }
 
@@ -65,20 +66,20 @@ html[lang="th"] .iw-chapter h2 {
   margin-block: 2.3rem 0.65rem;
   line-height: 1.38;
   font-size: clamp(1.15rem, 2.1vw, 1.55rem);
-  color: var(--ink, #0A2230);
+  color: var(--ink, #F1F5FF);
 }
 
 .iw-chapter > p {
   max-width: 78ch;
   margin: 0.68rem 0;
-  color: var(--ink, #0A2230);
+  color: var(--muted, #9FB0D0);
   line-height: 1.7;
   overflow-wrap: break-word;
 }
 
 .iw-chapter > .iw-date {
   margin: 0.55rem 0 1.15rem;
-  color: var(--iw-highlight);
+  color: var(--award-ink, #FCD34D);
   font-family: var(--mono);
   font-size: 0.86rem;
   font-weight: 620;
@@ -107,17 +108,17 @@ html[lang="th"] .iw-chapter h2 {
 .iw-photo {
   display: block;
   overflow: hidden;
-  background: var(--surface, #FFFFFF);
+  background: var(--navy-950, #040711);
   border: 1px solid var(--iw-border);
   border-radius: 12px;
-  box-shadow: var(--shadow-card, 0 4px 16px rgba(7, 26, 38, 0.045));
+  box-shadow: var(--shadow-card, 0 10px 30px rgba(2, 5, 16, 0.46));
   cursor: zoom-in;
   transition: border-color 200ms ease, box-shadow 220ms ease;
 }
 
 .iw-photo:hover {
-  border-color: var(--iw-accent);
-  box-shadow: var(--shadow-card-hover, 0 14px 30px rgba(7, 26, 38, 0.10));
+  border-color: var(--line-hover, rgba(99, 102, 241, 0.50));
+  box-shadow: var(--shadow-card-hover, 0 20px 44px rgba(2, 5, 18, 0.68));
 }
 
 .iw-photo img {
@@ -138,7 +139,7 @@ html[lang="th"] .iw-chapter h2 {
 
 .iw-figure figcaption {
   padding: 0.62rem 0 0.32rem;
-  color: var(--muted, #435D6B);
+  color: var(--muted, #9FB0D0);
   font-size: 0.92rem;
   line-height: 1.56;
   overflow-wrap: break-word;
@@ -149,10 +150,10 @@ html[lang="th"] .iw-chapter h2 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 1.4rem 0;
   padding: 0 1rem;
-  background: var(--surface, #FFFFFF);
+  background: var(--surface-glass, rgba(14, 20, 40, 0.86));
   border: 1px solid var(--iw-border);
   border-radius: 14px;
-  box-shadow: var(--shadow-card, 0 4px 16px rgba(7, 26, 38, 0.045));
+  box-shadow: var(--shadow-card, 0 10px 30px rgba(2, 5, 16, 0.46));
 }
 
 .iw-runbook div {
@@ -172,7 +173,7 @@ html[lang="th"] .iw-chapter h2 {
 
 .iw-runbook dd {
   margin: 0.35rem 0 0;
-  color: var(--muted, #435D6B);
+  color: var(--muted, #9FB0D0);
   overflow-wrap: anywhere;
   font-size: 0.94rem;
   line-height: 1.55;

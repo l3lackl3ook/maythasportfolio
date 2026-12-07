@@ -1,1 +1,249 @@
-{"id":"case-tiger","title":"TigerMALA · ระบบร้านและบุคลากร","stores":[{"name":"Tiger web · การจองและงานหน้าร้าน","engine":"Cloudflare Workers KV","source":"tigermala-web/src/shared/types.ts · tigermala-web/src/worker/vip-bookings.ts · tigermala-web/src/worker/app.ts · tigermala-web/src/worker/phone-index.ts · tigermala-web/src/worker/member-link.ts · tigermala-web/src/worker/slip-verify.ts · tigermala-web/src/worker/admin-accounts.ts · tigermala-web/src/worker/activity.ts","note":"ชื่อที่คั่นด้วยวงเล็บปีกกาเป็นรูปแบบคีย์ ไม่ใช่ค่าจริง $key และ $value เป็นป้ายแทนคีย์ KV และค่าดั้งเดิม ชนิด/optional/null ตามสัญญาของโค้ด ไม่ใช่ SQL constraint","tableFiles":["data/tables/case-tiger-01-01.json"]},{"name":"RoomLock · สิทธิ์จองห้อง","engine":"Cloudflare Durable Object · SQLite","source":"tigermala-web/src/worker/room-lock.ts","note":"แต่ละ Durable Object มีสถานะของตัวเอง ตาราง claims ใช้รหัสจองเป็นคีย์","tableFiles":["data/tables/case-tiger-02-01.json"]},{"name":"ภาพมัดจำและปิดบิล","engine":"Cloudflare R2 หรือ Workers KV","source":"tigermala-web/src/worker/media.ts","note":"เมื่อมี R2 binding ระบบเก็บไบต์ใน object พร้อมประเภท MIME มิฉะนั้นจึงบันทึก JSON ของภาพไว้ใน KV","tableFiles":["data/tables/case-tiger-03-01.json"]},{"name":"Tiger web · สถานะชั่วคราว","engine":"Cloudflare Workers KV","source":"tigermala-web/src/worker/rate-limit.ts · tigermala-web/src/worker/app.ts","note":"ชื่อที่คั่นด้วยวงเล็บปีกกาเป็นรูปแบบคีย์ ไม่ใช่ค่าจริง $key และ $value เป็นป้ายแทนคีย์ KV และค่าดั้งเดิม ชนิด/optional/null ตามสัญญาของโค้ด ไม่ใช่ SQL constraint","tableFiles":["data/tables/case-tiger-04-01.json"]},{"name":"Tiger web · การผูกสมาชิกกับ LINE","engine":"Cloudflare Durable Object · transactional storage","source":"tigermala-web/src/worker/mobile-line.ts","note":"ticket อยู่ใน object ชั่วคราวแยกตามคำขอและตั้ง alarm ล้างข้อมูล ส่วนคีย์จับคู่สองทิศอยู่ใน object ถาวร ใช้ transaction เดียว","tableFiles":["data/tables/case-tiger-05-01.json"]},{"name":"Tiger LINE · การตั้งค่าต่อผู้ใช้","engine":"Cloudflare Workers KV","source":"tigermala-line-bot/src/bot.js · tigermala-line-bot/src/index.js","note":"ชื่อที่คั่นด้วยวงเล็บปีกกาเป็นรูปแบบคีย์ ไม่ใช่ค่าจริง $key และ $value เป็นป้ายแทนคีย์ KV และค่าดั้งเดิม ชนิด/optional/null ตามสัญญาของโค้ด ไม่ใช่ SQL constraint","tableFiles":["data/tables/case-tiger-06-01.json"]},{"name":"Tiger HR · ทะเบียนการทำงาน","engine":"Cloudflare Durable Object · SQLite","source":"tigermala-hr/src/worker/db.ts","note":"สร้าง schema จาก SQL ใน ensureSchema; ตัวระบุที่มีชื่อ *_id แต่ไม่มี REFERENCES เป็นการเชื่อมระดับแอป","tableFiles":["data/tables/case-tiger-07-01.json"]}],"limits":["โครงสร้างมาจากซอร์ส ไม่ได้สอบถามฐาน production","คีย์อ้างอิงใน KV เป็นความสัมพันธ์ระดับแอป; ตาราง SQL แยกอยู่ใน Durable Object","แสดงเฉพาะ metadata โดยไม่แสดงบัญชี รหัสยืนยัน หรือภาพหลักฐานจริง","แผนกจองห้อง หน้าร้าน LINE และ HR เป็นส่วนงานของระบบเดียวกัน เอกสารรายส่วนจะอธิบายชุดข้อมูลเดียวกันตามกรณีใช้งาน"],"architecture":[["Customer Web & VIP Booking (Cloudflare Workers + Hono)","เลือกสาขา/ห้อง/เวลา + แนบสลิปมัดจำ","SQLite Durable Object (room-lock.ts)"],["SQLite Durable Object (room-lock.ts)","Atomic Overlap Check + 5m Stale-Claim GC","Cloudflare KV / D1 / R2 Storage"],["PromptPay Slip Upload","ถอดรหัส QR + ตรวจสลิปซ้ำ (slip-decode / slip-verify)","Booking State Machine & Manager Alerts"],["LINE OA Webhook (tigermala-line-bot)","HMAC-SHA256 Signature Verify + 3-Language FAQ/Menu","LINE Flex Cards & Branch Manager Push"],["Staff Admin & HR Worker (tigermala-hr)","LINE Login + Floor Board + Timemark GPS/Payroll","Multi-Screen Operations (Desktop & Phone)"]],"flow":[["เลือกสาขา วัน ห้อง และเวลา","ส่งคำขอจองห้อง","ตรวจเวลาที่ห้องถูกจอง"],["ตรวจเวลาที่ห้องถูกจอง","เวลาชน · เลือกใหม่","เลือกสาขา วัน ห้อง และเวลา"],["ตรวจเวลาที่ห้องถูกจอง","ห้องว่าง","ออกรหัสการจอง"],["ออกรหัสการจอง","กรณีมีมัดจำ","ส่งสลิปมัดจำ"],["ส่งสลิปมัดจำ","ตรวจสลิปอัตโนมัติผ่าน","ยืนยันการจอง"],["ส่งสลิปมัดจำ","ต้องให้พนักงานตรวจ","พนักงานตรวจหลักฐาน"],["พนักงานตรวจหลักฐาน","อนุมัติ","ยืนยันการจอง"],["ยืนยันการจอง","หลังใช้บริการ","ปิดการใช้งานและเก็บหลักฐาน"]],"sources":["tigermala-web/src/worker/vip-bookings.ts","tigermala-web/src/worker/media.ts","tigermala-web/src/worker/notify.ts","tigermala-hr/wrangler.jsonc","tigermala-hr/src/worker/db.ts"],"requirements":{"problem":"ร้านอาหารหลายสาขาที่มีห้อง VIP รับจองผ่านแชตทำให้จองซ้ำซ้อน เช็กสลิปมัดจำช้า ลูกค้าถามเมนู/ราคา/เบอร์สาขาซ้ำใน 3 ภาษา (ไทย/อังกฤษ/จีน) และผู้จัดการต้องเช็กคิวหลายสาขาพร้อมกัน","objective":"สร้างระบบจองห้อง VIP, ตรวจสลิปมัดจำ, แจ้งเตือนผู้จัดการผ่าน LINE OA, บอทตอบ 3 ภาษา และระบบ HR หน้าสาขาทั้งหมดบน Cloudflare Workers + Durable Objects ที่ตอบสนองระดับ edge (<100ms)","users":["ลูกค้าจองห้อง VIP (TH/EN/ZH)","พนักงานต้อนรับหน้าร้าน","ผู้จัดการสาขาและเจ้าของร้าน"],"functional":[{"id":"REQ-01","module":"Zero Double-Booking Room Lock","detail":"ใช้ SQLite Durable Object แยกตามสาขา (room-lock.ts) ตรวจเวลาซ้อนแบบ atomic และเก็บกวาดการจองค้างเกิน 5 นาทีอัตโนมัติ","acceptance":"ลูกค้า 2 คนกดจองห้องและเวลาเดียวกันพร้อมกัน ไม่มีทางได้คิวซ้ำ"},{"id":"REQ-02","module":"PromptPay Slip Decode & Duplicate Guard","detail":"อ่าน QR/ข้อมูลสลิปมัดจำผ่าน slip-decode.ts + slip-verify.ts และตรวจดัชนีสลิปซ้ำป้องกันนำสลิปเก่ามาใช้ซ้ำ","acceptance":"ปฏิเสธสลิปซ้ำอัตโนมัติและแจ้งเตือนผู้จัดการผ่าน LINE Flex Card"},{"id":"REQ-03","module":"Trilingual LINE OA Bot & Multi-Screen Floor Admin","detail":"ตอบคำถามเมนู/ราคา/เบอร์สาขา 3 ภาษา (TH/EN/ZH) พร้อมหน้าบอร์ดสถานะห้อง VIP และหลังบ้านล็อกอินด้วย LINE รองรับทั้งจอคอมและมือถือ","acceptance":"ตอบอัตโนมัติทันทีใน LINE และพนักงานเปิดจัดการคิวจากมือถือได้"}],"nonFunctional":["โฮสต์บน Cloudflare Workers โซน SIN ตอบสนองเฉลี่ย ~90ms","Strong consistency ต่อสาขาผ่าน SQLite Durable Objects","รองรับ 5 สาขาพร้อมเวลาเปิด-ปิดและค่าเกินเวลาเฉพาะสาขา"],"securityAndConstraints":["ตรวจ HMAC-SHA256 ลายเซ็น LINE Webhook ทุกคำขอ","ซ่อนรหัสจองจริงบนบอร์ดสาธารณะ (TM-...W2G) และเซนเซอร์ชื่อพนักงานในภาพเก่า","แยกสิทธิ์ Admin/Staff ด้วย LINE OAuth"]},"functionArchitecture":[{"name":"Branch Room Lock (room-lock.ts)","layer":"Strong Consistency","trigger":"ลูกค้ายืนยันช่วงเวลาจองห้อง VIP","pipeline":"Route ไป Durable Object ประจำสาขา -> ลบ stale claim เกิน 5 นาที -> ตรวจ overlaps(start, end) -> lock ห้องแบบ atomic -> เขียน KV/D1","apis":"Cloudflare Durable Objects (SQLite)","storage":"DO SQLite + KV","resilience":"รับประกัน zero double-booking ภายใต้ concurrent requests"},{"name":"Slip Verification & LINE Flex Push (slip-verify.ts, booking-flex.ts)","layer":"Payments & Alerts","trigger":"ลูกค้าอัปโหลดสลิปมัดจำ","pipeline":"ถอดรหัส PromptPay QR -> ตรวจซ้ำใน slip index -> อัปเดตสถานะการจอง -> ส่ง LINE Flex Message แจ้งผู้จัดการสาขา","apis":"LINE Messaging API, Slip Verification","storage":"Cloudflare R2 + KV/D1","resilience":"กัน replay สลิปเดิมและ retry การส่ง LINE notification"},{"name":"Trilingual LINE Bot & HR Attendance (tigermala-line-bot, tigermala-hr)","layer":"Bot & Branch Ops","trigger":"ข้อความ LINE ลูกค้า / พนักงานเช็กอินเข้างาน","pipeline":"ตรวจ HMAC-SHA256 -> จับภาษา TH/EN/ZH -> ส่ง Flex เมนู/ราคา/เบอร์สาขา; ส่วน HR ตรวจ Timemark photo + GPS geofence (`geo.ts`) + คำนวณ mileage/payroll","apis":"LINE Webhook API, Cloudflare Workers","storage":"D1 / R2","resilience":"Edge execution ไร้ cold start"}],"codeDesign":{"summary":"แก้โจทย์ classic race condition ของการจองห้องอาหารด้วย SQLite Durable Objects แยกตามสาขา ผสานกับการตรวจสลิปมัดจำและ LINE Webhook HMAC Security บน Cloudflare Edge","stack":["Cloudflare Workers","Hono","SQLite Durable Objects","Cloudflare D1/KV/R2","React 19","Vite 6","LINE Messaging API"],"sections":[{"title":"Atomic Branch Room Lock via Cloudflare Durable Objects","language":"typescript","explanation":"แทนที่จะใช้ eventual-consistent KV ซึ่งเสี่ยงจองชนกัน ระบบส่งทุกคำขอจองของสาขาเดียวกันผ่าน Durable Object ตัวเดียวที่ทำงานแบบ single-threaded atomic transaction","steps":["ลบ claim ที่ค้างชำระเกิน 5 นาทีออกก่อนตรวจ","ตรวจช่วงเวลาซ้อนทับ (start < existing.end && end > existing.start)","บันทึก lock และคืนผลอนุมัติทันทีแบบ atomic"],"code":"// tigermala-web/src/worker/room-lock.ts (sanitized Durable Object pattern)\nexport class BranchRoomLock {\n  async claimSlot(roomId: string, startMs: number, endMs: number, bookingId: string) {\n    const staleCutoff = Date.now() - 5 * 60_000;\n    this.sql.exec(\"DELETE FROM claims WHERE status = 'PENDING' AND created_at < ?\", staleCutoff);\n    const conflict = this.sql.exec(\n      \"SELECT booking_id FROM claims WHERE room_id = ? AND start_ms < ? AND end_ms > ? LIMIT 1\",\n      roomId, endMs, startMs,\n    ).toArray();\n    if (conflict.length > 0) return { ok: false, reason: \"slot_taken\" };\n    this.sql.exec(\n      \"INSERT INTO claims (booking_id, room_id, start_ms, end_ms, status, created_at) VALUES (?, ?, ?, ?, 'PENDING', ?)\",\n      bookingId, roomId, startMs, endMs, Date.now(),\n    );\n    return { ok: true, bookingId };\n  }\n}","why":"รับประกัน 100% ว่าจะไม่มีลูกค้าสองกลุ่มจองห้อง VIP เดียวกันชนกันแม้กดพร้อมกันในเสี้ยววินาที"}]}}
+{
+  "id": "case-tiger",
+  "title": "TigerMALA · ระบบจองห้อง VIP, LINE Developers และ HR Phase 2",
+  "stores": [
+    {
+      "name": "Tiger web · การจองและงานหน้าร้าน",
+      "engine": "Cloudflare Workers KV",
+      "source": "tigermala-web/src/shared/types.ts · tigermala-web/src/worker/vip-bookings.ts · tigermala-web/src/worker/app.ts · tigermala-web/src/worker/phone-index.ts · tigermala-web/src/worker/member-link.ts · tigermala-web/src/worker/slip-verify.ts · tigermala-web/src/worker/admin-accounts.ts · tigermala-web/src/worker/activity.ts",
+      "note": "ชื่อที่คั่นด้วยวงเล็บปีกกาเป็นรูปแบบคีย์ ไม่ใช่ค่าจริง $key และ $value เป็นป้ายแทนคีย์ KV และค่าดั้งเดิม ชนิด/optional/null ตามสัญญาของโค้ด ไม่ใช่ SQL constraint",
+      "tableFiles": ["data/tables/case-tiger-01-01.json"]
+    },
+    {
+      "name": "RoomLock · สิทธิ์จองห้อง",
+      "engine": "Cloudflare Durable Object · SQLite",
+      "source": "tigermala-web/src/worker/room-lock.ts",
+      "note": "แต่ละ Durable Object มีสถานะของตัวเอง ตาราง claims ใช้รหัสจองเป็นคีย์",
+      "tableFiles": ["data/tables/case-tiger-02-01.json"]
+    },
+    {
+      "name": "ภาพมัดจำและปิดบิล",
+      "engine": "Cloudflare R2 หรือ Workers KV",
+      "source": "tigermala-web/src/worker/media.ts",
+      "note": "เมื่อมี R2 binding ระบบเก็บไบต์ใน object พร้อมประเภท MIME มิฉะนั้นจึงบันทึก JSON ของภาพไว้ใน KV",
+      "tableFiles": ["data/tables/case-tiger-03-01.json"]
+    },
+    {
+      "name": "Tiger web · สถานะชั่วคราว",
+      "engine": "Cloudflare Workers KV",
+      "source": "tigermala-web/src/worker/rate-limit.ts · tigermala-web/src/worker/app.ts",
+      "note": "ชื่อที่คั่นด้วยวงเล็บปีกกาเป็นรูปแบบคีย์ ไม่ใช่ค่าจริง $key และ $value เป็นป้ายแทนคีย์ KV และค่าดั้งเดิม ชนิด/optional/null ตามสัญญาของโค้ด ไม่ใช่ SQL constraint",
+      "tableFiles": ["data/tables/case-tiger-04-01.json"]
+    },
+    {
+      "name": "Tiger web · การผูกสมาชิกกับ LINE",
+      "engine": "Cloudflare Durable Object · transactional storage",
+      "source": "tigermala-web/src/worker/mobile-line.ts",
+      "note": "ticket อยู่ใน object ชั่วคราวแยกตามคำขอและตั้ง alarm ล้างข้อมูล ส่วนคีย์จับคู่สองทิศอยู่ใน object ถาวร ใช้ transaction เดียว",
+      "tableFiles": ["data/tables/case-tiger-05-01.json"]
+    },
+    {
+      "name": "Tiger LINE · การตั้งค่าต่อผู้ใช้",
+      "engine": "Cloudflare Workers KV",
+      "source": "tigermala-line-bot/src/bot.js · tigermala-line-bot/src/index.js",
+      "note": "ชื่อที่คั่นด้วยวงเล็บปีกกาเป็นรูปแบบคีย์ ไม่ใช่ค่าจริง $key และ $value เป็นป้ายแทนคีย์ KV และค่าดั้งเดิม ชนิด/optional/null ตามสัญญาของโค้ด ไม่ใช่ SQL constraint",
+      "tableFiles": ["data/tables/case-tiger-06-01.json"]
+    },
+    {
+      "name": "Tiger HR · ทะเบียนการทำงานและเลขไมล์ (HrStore)",
+      "engine": "Cloudflare Durable Object · SQLite",
+      "source": "tigermala-hr/src/worker/hr-store.ts · tigermala-hr/src/worker/db.ts",
+      "note": "สร้าง schema ใน HrStore (new_sqlite_classes) พร้อมตาราง media_files เก็บภาพลงเวลาและรองรับ async D1 adapter",
+      "tableFiles": ["data/tables/case-tiger-07-01.json"]
+    }
+  ],
+  "limits": [
+    "โครงสร้างมาจากซอร์สโค้ดจริง ไม่ได้สอบถามฐานข้อมูล production และตัด token/เบอร์โทร/ข้อมูลส่วนบุคคลออกทั้งหมด",
+    "คีย์อ้างอิงใน KV เป็นความสัมพันธ์ระดับแอป; ตาราง SQL แยกอยู่ใน SQLite Durable Objects (RoomLock และ HrStore)",
+    "ภาพตัวอย่างในคู่มือพนักงาน 4 ภาษา (32 โปสเตอร์) ใช้ข้อมูลจำลอง 100% (TM-20261121-DEMO) ส่วนภาพหน้าจอจริงผ่านการเซนเซอร์ตาม PDPA",
+    "แผนกจองห้อง หน้าร้าน LINE Developers และ HR Phase 2 เป็นส่วนงานของระบบเดียวกัน เอกสารรายส่วนอธิบายมุมมองแต่ละโมดูล"
+  ],
+  "architecture": [
+    ["Customer Web & Staff Floor Admin (Cloudflare Workers + Hono)", "เลือกสาขา/ห้อง/เวลา + แนบสลิปมัดจำ + อัปโหลดรูปเคลียร์ห้อง", "SQLite Durable Object (room-lock.ts) & Cloudflare R2"],
+    ["SQLite Durable Object (room-lock.ts) & Cloudflare R2", "Atomic Overlap Check + เก็บสลิปและรูปเช็คเอาต์ (/api/media/checkout/:code)", "Booking State Machine & Scoped LINE Push (notify.ts)"],
+    ["LINE Developers Webhook (tigermala-line-bot)", "WebCrypto HMAC-SHA256 + บอทกันพิมพ์ผิด ed1 + ริชเมนู 3 ภาษา", "LINE Flex Cards (จองใหม่ / สลิป / ยกเลิก / เช็คเอาต์ · รูปห้อง)"],
+    ["Scoped LINE Push (notify.ts + booking-card.ts)", "OAuth2 client_credentials (14m cache) + ปุ่มสลับ 4 ภาษาพร้อม HMAC 60s", "ผู้จัดการสาขา & ผู้บริหาร (เต็มรูปแบบ) / ต่างสาขา (Zero-PII)"],
+    ["Phase 2 HR & Fleet PWA (tigermala-hr Worker)", "LINE Login OAuth2 + Timemark GPS 900x1200 + validateOdometerLog", "SQLite Durable Object (HrStore) & Payroll CSV Export"],
+    ["Grokbot (Tiger MALA Content Team)", "ร่วมจัดทำคู่มือพนักงาน 4 ภาษา (32 โปสเตอร์) + LINE OA Basic Plan (15,000 msgs/mo)", "Staff PWA Guide (ไทย / EN / 中文 / မြန်မာ)"]
+  ],
+  "flow": [
+    ["เลือกสาขา วัน ห้อง และเวลา", "ส่งคำขอจองผ่าน React/Hono", "RoomLock ตรวจเวลาซ้อนแบบ atomic"],
+    ["RoomLock ตรวจเวลาซ้อนแบบ atomic", "ห้องว่าง · ออกรหัส TM-...", "ส่งการ์ด LINE Flex จองใหม่พร้อม QR"],
+    ["ส่งการ์ด LINE Flex จองใหม่พร้อม QR", "ลูกค้าแนบสลิปมัดจำ 500 บาท", "สแกน QR/OCR และกันสลิปซ้ำในดัชนี"],
+    ["สแกน QR/OCR และกันสลิปซ้ำในดัชนี", "พนักงานยืนยันมัดจำในหลังบ้าน", "ส่งการ์ดยืนยันมัดจำพร้อมปุ่มสลับ 4 ภาษา"],
+    ["ส่งการ์ดยืนยันมัดจำพร้อมปุ่มสลับ 4 ภาษา", "ลูกค้าใช้ห้องเสร็จ", "พนักงานถ่ายรูปเคลียร์ห้อง + ยืนยันชำระ (checkout-reset)"],
+    ["พนักงานถ่ายรูปเคลียร์ห้อง + ยืนยันชำระ (checkout-reset)", "บันทึกรูปลง R2 + ตรวจสิทธิ์ผู้รับ", "ส่งเช็คเอาต์·รูปห้องให้ผู้บริหาร และ Zero-PII ให้ต่างสาขา"],
+    ["พนักงานเข้ากะ / ขับรถส่งของ (Phase 2 HR)", "ล็อกอิน LINE + ถ่าย Timemark GPS / กรอกเลขไมล์", "ตรวจ Geofence 5 สาขา, เตือนเช็กระยะ และคำนวณ OT/เงินเดือน"]
+  ],
+  "sources": [
+    "tigermala-web/src/worker/app.ts",
+    "tigermala-web/src/worker/vip-bookings.ts",
+    "tigermala-web/src/worker/room-lock.ts",
+    "tigermala-web/src/worker/slip-verify.ts",
+    "tigermala-web/src/worker/media.ts",
+    "tigermala-web/src/worker/notify.ts",
+    "tigermala-web/src/worker/booking-flex.ts",
+    "tigermala-web/src/worker/booking-card.ts",
+    "tigermala-web/staff-pwa/guide/{th,en,zh,my}",
+    "tigermala-line-bot/src/index.js",
+    "tigermala-line-bot/src/bot.js",
+    "tigermala-line-bot/src/booking-card.js",
+    "tigermala-hr/wrangler.jsonc",
+    "tigermala-hr/src/worker/hr-store.ts",
+    "tigermala-hr/src/worker/routes/{auth,attendance,mileage,payroll}.ts",
+    "tigermala-hr/src/client/lib/timemark.ts",
+    "tigermala-hr/src/shared/mileage.ts"
+  ],
+  "requirements": {
+    "problem": "ร้านอาหารหลายสาขาที่มีห้อง VIP รับจองผ่านแชตทำให้จองชนกัน เช็กสลิปมัดจำช้า ลูกค้าถามเมนู/ราคา/เบอร์สาขาซ้ำใน 3 ภาษา ผู้บริหารต้องตรวจสอบภาพเคลียร์ห้องหลังเช็คเอาต์ทุกสาขา และฝ่ายปฏิบัติการต้องการระบบลงเวลา/เลขไมล์รถส่งของโดยไม่ต้องซื้อเครื่องสแกนนิ้ว พร้อมคู่มือสำหรับทีมงาน 4 ภาษา (ไทย/อังกฤษ/จีน/เมียนมา)",
+    "objective": "สร้างระบบปฏิบัติการ Tiger MALA ครบวงจรบน Cloudflare Workers + SQLite Durable Objects + LINE Developers Messaging API ครอบคลุมตั้งแต่การจองห้อง VIP ไร้คิวซ้ำ ตรวจสลิปมัดจำ แจ้งเตือนภาพถ่ายเคลียร์ห้องหลังเช็คเอาต์แยกสิทธิ์ผู้รับ แอป HR Phase 2 (Timemark GPS + เลขไมล์รถ) จนถึงคู่มือพนักงาน 4 ภาษาที่ร่วมวางระบบผ่าน Grokbot",
+    "users": [
+      "ลูกค้าจองห้อง VIP (ไทย / อังกฤษ / จีน)",
+      "พนักงานหน้าร้านและพนักงานส่งของ (ไทย / อังกฤษ / จีน / เมียนมา)",
+      "ผู้จัดการสาขาและผู้บริหารเจ้าของร้าน"
+    ],
+    "functional": [
+      {
+        "id": "REQ-01",
+        "module": "Zero Double-Booking Room Lock (room-lock.ts)",
+        "detail": "ใช้ SQLite Durable Object แยกตามสาขาตรวจช่วงเวลาซ้อนทับแบบ atomic และล้าง claim ค้างเกิน 5 นาทีอัตโนมัติ",
+        "acceptance": "คำขอจองห้อง VIP ช่วงเวลาเดียวกันที่ส่งเข้ามาพร้อมกันจะอนุมัติได้เพียงรายการเดียว"
+      },
+      {
+        "id": "REQ-02",
+        "module": "LINE Developers VIP Lifecycle & Checkout Room-Clearing Photo Proof",
+        "detail": "ส่งการ์ด Flex ทุกสถานะ (จองใหม่, แนบสลิปแล้ว, ยืนยันมัดจำ, ต่อเวลา, ยกเลิก) และหลังเช็คเอาต์ (POST /api/admin/bookings/:code/checkout-reset -> R2) ส่งการ์ดเช็คเอาต์·รูปห้องเต็มรูปแบบให้ผู้จัดการสาขาและผู้บริหาร (role: owner / branchId: all) ขณะที่ผู้จัดการต่างสาขาได้การ์ดสถานะห้องแบบ Zero-PII พร้อมปุ่มสลับ 4 ภาษา",
+        "acceptance": "ผู้บริหารเห็นภาพเคลียร์ห้องพร้อมสถานะชำระเงินทันที และไม่รั่วข้อมูลแขกไปยังผู้จัดการต่างสาขา"
+      },
+      {
+        "id": "REQ-03",
+        "module": "Zero-LLM Trilingual LINE Bot & Basic Plan (15,000 msgs/mo)",
+        "detail": "บอทตอบอัตโนมัติแบบ deterministic พร้อมตรวจพิมพ์ผิดระยะ 1 ตัวอักษร (ed1), ริชเมนู 6 ปุ่ม 3 ภาษา (2500x1686), พักบอท 12 ชม. เมื่อส่งต่อแอดมิน และรองรับโควตา LINE OA Basic Plan 15,000 ข้อความ/เดือน",
+        "acceptance": "ตอบเมนู/ราคา/สาขาตรงภาษาโดยไม่หลอนราคา และสลับภาษาการ์ดจอง 4 ภาษาผ่านสะพาน HMAC ได้ในเวลา < 1 วินาที"
+      },
+      {
+        "id": "REQ-04",
+        "module": "Phase 2 HR PWA: GPS Timemark Attendance & Driver Odometer (tigermala-hr)",
+        "detail": "ลงเวลาด้วยกล้องมือถือ + ตรวจ Haversine Geofence 5 สาขา + แปลงที่อยู่ถนนภาษาไทย + ฝังลายน้ำ Canvas 900x1200 (TigerMark ภาพจริง 100%) ทดแทนเครื่องสแกนนิ้ว พร้อมบันทึกเลขไมล์รถส่งของ (validateOdometerLog), แจ้งเตือนเช็กระยะ (ok / due_soon <= 500km / overdue), อนุมัติ OT และส่งออก CSV เงินเดือน",
+        "acceptance": "ปฏิเสธการกรอกเลขไมล์ย้อนหลัง ฝังพิกัดและรหัสยืนยันลงภาพลงเวลาจริง และสร้างไฟล์ CSV เงินเดือนแยกแผนกได้"
+      },
+      {
+        "id": "REQ-05",
+        "module": "4-Language Operational Staff Guide & Grokbot Collaboration",
+        "detail": "ฝังโปสเตอร์คู่มือพนักงาน 32 แผ่น (4 ภาษา ไทย/EN/中文/မြန်မာ x 4 บท x มือถือ/iPad) ด้วยข้อมูลจำลอง 100% ที่ร่วมผลิตผ่านห้อง Grokbot Tiger MALA Content Team",
+        "acceptance": "พนักงานทั้ง 4 ภาษาเปิดดูวิธีรับจอง ตรวจสลิป และถ่ายรูปเคลียร์ห้องได้จากใน Staff PWA ทันที"
+      }
+    ],
+    "nonFunctional": [
+      "โฮสต์บน Cloudflare Workers โซน edge ตอบสนองเฉลี่ย < 100ms ไร้ cold start",
+      "Strong consistency แยกสาขาและทะเบียน HR ผ่าน SQLite Durable Objects (RoomLock และ HrStore)",
+      "LINE Push ใช้ OAuth2 client_credentials แคชในหน่วยความจำ 14 นาที ไม่เขียนลง KV/log และไม่กระทบ token หลักของบอท"
+    ],
+    "securityAndConstraints": [
+      "ตรวจลายเซ็น x-line-signature ด้วย WebCrypto HMAC-SHA256 แบบ constant-time ทุก webhook event",
+      "สะพานสลับภาษาการ์ด 4 ภาษา (/api/internal/booking-card) ตรวจ HMAC-SHA256 + timestamp skew 60 วินาที + viewer RBAC",
+      "เซนเซอร์เบอร์โทร ชื่อบุคคลที่สาม ทะเบียนรถ และใบหน้าพนักงานทุกภาพหลักฐานก่อนเผยแพร่ตาม PDPA"
+    ]
+  },
+  "functionArchitecture": [
+    {
+      "name": "Atomic Branch Room Lock (tigermala-web/src/worker/room-lock.ts)",
+      "layer": "Strong Consistency",
+      "trigger": "ลูกค้าหรือพนักงานยืนยันช่วงเวลาจองห้อง VIP",
+      "pipeline": "Route ไป Durable Object ประจำสาขา -> ลบ stale claim เกิน 5 นาที -> ตรวจ overlaps(start, end) -> lock ห้องแบบ atomic -> เขียน KV",
+      "apis": "Cloudflare Durable Objects (SQLite)",
+      "storage": "DO SQLite + KV",
+      "resilience": "รับประกัน zero double-booking ภายใต้คำขอจองพร้อมกัน"
+    },
+    {
+      "name": "Post-VIP Checkout Reset & Scoped LINE Push (app.ts, notify.ts, booking-flex.ts)",
+      "layer": "LINE Developers & Audit",
+      "trigger": "POST /api/admin/bookings/:code/checkout-reset พร้อมรูปห้องและยืนยันการชำระเงิน",
+      "pipeline": "อัปโหลดรูปห้องลง R2 (/api/media/checkout/:code) -> ตั้ง awaitingRoomReady = true -> มินต์ LINE OAuth2 token (14m cache) -> ส่ง checkoutStaffFlex (รูปเต็ม+ข้อมูลครบ) ให้ผู้จัดการสาขา/ผู้บริหาร และส่ง checkoutNoticeFlex (Zero-PII) ให้ผู้จัดการต่างสาขา",
+      "apis": "LINE Messaging API (/v2/bot/message/push), OAuth2 v3, Cloudflare R2",
+      "storage": "Cloudflare R2 + KV",
+      "resilience": "บันทึกสถานะส่งรายบุคคล (sent/partial/failed) และรองรับ /api/admin/line/resend-checkout พร้อม X-Line-Retry-Key"
+    },
+    {
+      "name": "GPS Timemark Attendance (tigermala-hr · TimemarkCamera.tsx, timemark.ts, attendance.ts)",
+      "layer": "Phase 2 HR Attendance",
+      "trigger": "พนักงานกดถ่ายรูปลงเวลาเข้างาน/ออกงานผ่าน LINE Login PWA",
+      "pipeline": "getUserMedia + Geolocation -> GET /api/attendance/geocode (Haversine 5 สาขา + ที่อยู่ไทย) + /api/attendance/map-tile -> composeTimemarkPhoto ฝังลายน้ำ 900x1200 (TigerMark ภาพจริง 100%) -> บันทึก HrStore + จับคู่กะข้ามคืนและคำนวณ OT",
+      "apis": "LINE Login OAuth2, Geolocation API, OSM Tile Proxy",
+      "storage": "HrStore SQLite Durable Object (media_files BLOB / R2)",
+      "resilience": "มี fallback แผนที่เวกเตอร์เมื่อโหลดไทล์ไม่ได้ และติด soft-flag (in_branch/other_branch/off_site/gps_unavailable) เพื่อไม่บล็อกการเข้างาน"
+    },
+    {
+      "name": "Driver Odometer & Service Alerts (tigermala-hr · shared/mileage.ts, routes/mileage.ts)",
+      "layer": "Phase 2 Fleet Ops",
+      "trigger": "พนักงานส่งของบันทึกเลขไมล์ (shift_start / delivery / shift_end / service_reset)",
+      "pipeline": "validateOdometerLog ตรวจเลขไมล์ห้ามลดลง -> คำนวณ distance_km -> evaluateVehicleHealth เช็กช่วงเช็กระยะ (ok > 500km / due_soon <= 500km / overdue <= 0km) -> แสดงแถบแจ้งเตือนบนแดชบอร์ด HR",
+      "apis": "Hono REST API, React 19 PWA",
+      "storage": "HrStore SQLite Durable Object",
+      "resilience": "บังคับ monotonic km เว้นแต่แอดมินปลดล็อกพร้อมบันทึก audit log"
+    }
+  ],
+  "codeDesign": {
+    "summary": "รวมสถาปัตยกรรม Cloudflare Edge 3 ตัว (tigermala-web, tigermala-line-bot, tigermala-hr) ที่ใช้ SQLite Durable Objects แก้ปัญหาจองซ้ำและเก็บทะเบียน HR, ใช้ LINE Developers OAuth2 + HMAC สำหรับการ์ด Flex 4 ภาษาและรูปเคลียร์ห้องแยกสิทธิ์, และใช้ Canvas 900x1200 + Haversine Geofence แทนเครื่องสแกนนิ้ว",
+    "stack": [
+      "Cloudflare Workers",
+      "Hono 4.7",
+      "SQLite Durable Objects (RoomLock & HrStore)",
+      "Cloudflare R2 & KV",
+      "React 19",
+      "TypeScript & Vite 6",
+      "LINE Developers (Messaging API, Flex, LIFF, LINE Login)",
+      "Grokbot (4-Language Ops Guide)"
+    ],
+    "sections": [
+      {
+        "title": "1. Atomic Branch Room Lock via Cloudflare Durable Objects",
+        "language": "typescript",
+        "explanation": "ส่งทุกคำขอจองของสาขาเดียวกันผ่าน Durable Object ตัวเดียวที่ทำงานแบบ single-threaded SQLite transaction เพื่อตัด race condition การจองซ้ำออก 100%",
+        "steps": [
+          "ลบ claim ที่ค้างชำระเกิน 5 นาทีออกก่อนตรวจ",
+          "ตรวจช่วงเวลาซ้อนทับ (start_ms < end && end_ms > start)",
+          "บันทึก lock แบบ atomic และคืนสถานะการจอง"
+        ],
+        "code": "// tigermala-web/src/worker/room-lock.ts (sanitized pattern)\nexport class BranchRoomLock {\n  async claimSlot(roomId: string, startMs: number, endMs: number, bookingId: string) {\n    const staleCutoff = Date.now() - 5 * 60_000;\n    this.sql.exec(\"DELETE FROM claims WHERE status = 'PENDING' AND created_at < ?\", staleCutoff);\n    const conflict = this.sql.exec(\n      \"SELECT booking_id FROM claims WHERE room_id = ? AND start_ms < ? AND end_ms > ? LIMIT 1\",\n      roomId, endMs, startMs,\n    ).toArray();\n    if (conflict.length > 0) return { ok: false, reason: \"slot_taken\" };\n    this.sql.exec(\n      \"INSERT INTO claims (booking_id, room_id, start_ms, end_ms, status, created_at) VALUES (?, ?, ?, ?, 'PENDING', ?)\",\n      bookingId, roomId, startMs, endMs, Date.now(),\n    );\n    return { ok: true, bookingId };\n  }\n}",
+        "why": "รับประกันว่าจะไม่มีลูกค้าสองกลุ่มจองห้อง VIP เดียวกันชนกันแม้กดยืนยันพร้อมกัน"
+      },
+      {
+        "title": "2. Post-VIP Checkout Room-Clearing Photo Proof & Scoped LINE Push",
+        "language": "typescript",
+        "explanation": "เมื่อพนักงานเคลียร์ห้อง VIP เสร็จและยืนยันการชำระเงิน ระบบเก็บรูปลง R2 แล้วแยกสิทธิ์ส่งการ์ด LINE Flex: ผู้จัดการสาขาเดียวกันและผู้บริหารเห็นรูปห้องพร้อมรายละเอียดครบ ส่วนผู้จัดการต่างสาขาเห็นเฉพาะสถานะห้องแบบ Zero-PII",
+        "steps": [
+          "ตรวจ paymentConfirmed และบันทึกรูปเคลียร์ห้องลง R2 (/api/media/checkout/:code)",
+          "อัปเดต booking.awaitingRoomReady = true ก่อนเรียก notifyBooking(..., 'checkout')",
+          "แยกผู้รับเป็น checkoutStaffFlex (เจ้าของ/สาขาเดียวกัน) vs checkoutNoticeFlex (ต่างสาขา Zero-PII)"
+        ],
+        "code": "// tigermala-web/src/worker/app.ts + notify.ts (sanitized pattern)\nexport async function checkoutReset(env: Env, code: string, payload: { paymentConfirmed: boolean; proofBytes: Uint8Array }) {\n  if (!payload.paymentConfirmed) return { ok: false, reason: \"payment_required\" };\n  const mediaKey = `checkout/${code}.webp`;\n  await env.MEDIA_R2.put(mediaKey, payload.proofBytes, { httpMetadata: { contentType: \"image/webp\" } });\n  const booking = await markAwaitingRoomReady(env.BOOKINGS_KV, code, `/api/media/checkout/${code}`);\n  const recipients = await staffAccountsForBooking(env.BOOKINGS_KV, booking.branchId);\n  await pushBookingCards(env, booking, \"checkout\", recipients); // owner/same-branch -> photo Flex; other-branch -> zero-PII notice\n  return { ok: true, mediaKey };\n}",
+        "why": "ให้ผู้บริหารตรวจมาตรฐานการเคลียร์ห้อง VIP ทุกสาขาได้จาก LINE ทันทีโดยยังคงแยกขอบเขตข้อมูลส่วนบุคคลข้ามสาขา"
+      },
+      {
+        "title": "3. Anti-Spoofing GPS Timemark Watermark (900x1200 Canvas)",
+        "language": "typescript",
+        "explanation": "ฝังแผนที่ย่อ GPS, เวลา Bangkok, สถานะ Geofence 5 สาขา, ที่อยู่ถนนภาษาไทย และลายน้ำ TigerMark ภาพจริง 100% ลงในเฟรม JPEG โดยตรงก่อนอัปโหลดเข้า HrStore",
+        "steps": [
+          "เรนเดอร์ภาพจากกล้องลง Canvas อัตราส่วน 3:4 (900x1200)",
+          "วาดกรอบแผนที่ย่อ 196x196 พร้อมหมุด GPS, เวลาปัจจุบัน และแถบสาขา/ประเภทการลงเวลา",
+          "ฝังรหัสยืนยันแนวตั้ง (TMXXXXXXXX) และข้อความ TigerMark ภาพจริง 100%"
+        ],
+        "code": "// tigermala-hr/src/client/lib/timemark.ts (sanitized pattern)\nexport async function composeTimemarkPhoto(frame: CanvasImageSource, meta: TimemarkMeta): Promise<Blob> {\n  const canvas = Object.assign(document.createElement(\"canvas\"), { width: 900, height: 1200 });\n  const ctx = canvas.getContext(\"2d\")!;\n  ctx.drawImage(frame, 0, 0, 900, 1200);\n  drawMiniMapPin(ctx, meta.tileImage, 28, 28, 196, meta.headingDeg);\n  drawStampOverlay(ctx, { timeText: meta.bkkTime, branch: meta.branchLabel, address: meta.thaiAddress, geofence: meta.geoStatus });\n  drawVerticalBadge(ctx, `${meta.verifyCode} · TigerMark ภาพจริง 100%`);\n  return await new Promise(res => canvas.toBlob(b => res(b!), \"image/jpeg\", 0.88));\n}",
+        "why": "ป้องกันการส่งรูปแกลเลอรีย้อนหลังและลดต้นทุนซื้อเครื่องสแกนนิ้วทุกสาขา"
+      },
+      {
+        "title": "4. Monotonic Driver Odometer & Service Interval Guard",
+        "language": "typescript",
+        "explanation": "ตรวจเลขไมล์รถส่งของให้เพิ่มขึ้นตามจริงเสมอ คำนวณระยะวิ่งต่อรอบ และคืนสถานะแจ้งเตือนเช็กระยะ (ok / due_soon / overdue)",
+        "steps": [
+          "ปฏิเสธเลขไมล์ที่ต่ำกว่าค่าล่าสุดเว้นแต่เป็น adminOverride",
+          "คำนวณระยะทาง trip distance_km จากค่าก่อนหน้า",
+          "ประเมินระยะคงเหลือก่อนรอบซ่อม (<= 0 overdue, <= 500 due_soon)"
+        ],
+        "code": "// tigermala-hr/src/shared/mileage.ts (sanitized pattern)\nexport function validateOdometerLog(prevKm: number, nextKm: number, adminOverride = false) {\n  if (!Number.isFinite(nextKm) || nextKm < 0) return { ok: false, reason: \"invalid_km\" } as const;\n  if (nextKm < prevKm && !adminOverride) return { ok: false, reason: \"odometer_rollback\" } as const;\n  return { ok: true, distanceKm: Math.max(0, nextKm - prevKm) } as const;\n}\nexport function evaluateVehicleHealth(currentKm: number, nextServiceKm: number) {\n  const remainingKm = nextServiceKm - currentKm;\n  if (remainingKm <= 0) return { status: \"overdue\" as const, remainingKm };\n  if (remainingKm <= 500) return { status: \"due_soon\" as const, remainingKm };\n  return { status: \"ok\" as const, remainingKm };\n}",
+        "why": "กันการกรอกเลขไมล์ผิดพลาดและแจ้งเตือนซ่อมบำรุงรถส่งของก่อนเกิดเหตุเสียกลางทาง"
+      }
+    ]
+  }
+}
