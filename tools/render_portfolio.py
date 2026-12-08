@@ -239,6 +239,24 @@ def add_design_links(source, registry):
     return source
 
 
+ASSET_CODE_RE = re.compile(r'((?:href|src)=")(assets/[^"?#]+\.(?:css|js))(")')
+
+
+def version_assets(source):
+    digests = {}
+
+    def stamp(match):
+        prefix, rel_path, suffix = match.groups()
+        if rel_path not in digests:
+            asset_file = ROOT / rel_path
+            if not asset_file.is_file():
+                raise FileNotFoundError(f'Cannot fingerprint missing asset: {rel_path}')
+            digests[rel_path] = sha256(asset_file.read_bytes()).hexdigest()[:8]
+        return f'{prefix}{rel_path}?v={digests[rel_path]}{suffix}'
+
+    return ASSET_CODE_RE.sub(stamp, source)
+
+
 def render(source):
     tree = Elements(source)
     edits = []
@@ -274,7 +292,7 @@ def render(source):
         source = source[:start] + value + source[end:]
         previous = start
     registry = json.loads((ROOT / DESIGN_PATH / "index.json").read_text())
-    return add_design_links(source, registry)
+    return version_assets(add_design_links(source, registry))
 
 
 if __name__ == '__main__':

@@ -2,6 +2,11 @@ FROM python:3.12-alpine AS render
 WORKDIR /source
 COPY index.html ./
 COPY components/portfolio/ ./components/portfolio/
+COPY assets/portfolio-reader.css assets/stack-showcase.css assets/portfolio-reader.js assets/tiger-menu.js ./assets/
+COPY assets/projects/internship-work/internship-work.css ./assets/projects/internship-work/internship-work.css
+COPY assets/projects/mustherd-systemflow/systemflow.css ./assets/projects/mustherd-systemflow/systemflow.css
+COPY assets/projects/ootdwithu/roster-links.css ./assets/projects/ootdwithu/roster-links.css
+COPY assets/projects/system-design/links.css ./assets/projects/system-design/links.css
 COPY assets/projects/system-design/index.json ./assets/projects/system-design/index.json
 COPY tools/render_portfolio.py ./tools/render_portfolio.py
 RUN python tools/render_portfolio.py /output/index.html

@@ -1,0 +1,197 @@
+{
+  "id": "case-marine-guardian",
+  "title": "กรมประมง: ผู้พิทักษ์ท้องทะเลไทย · เกมสำรวจใต้ทะเล (Tesana AI · Godot 4)",
+  "sources": [
+    "GameProp.pdf (12-Page Game Concept Proposal · มี.ค. 2026)",
+    "tesana-3d-intern-turnaround.webp (Thai Male Intern 3-View 3D Reference · 14 มิ.ย. 2026)",
+    "Godot 4 GLES3 3D/Skeleton Shader Cache (14 ไฟล์บน MacBook · 27 มิ.ย. 2026)",
+    "Windows Acer Nitro 5 Workstation (ซอร์สฉาก 3D และบิลด์หลักผ่าน Tailscale)"
+  ],
+  "stores": [
+    {
+      "name": "Thai Marine Zones & Species Taxonomy Catalog",
+      "engine": "GDD Data Model · Godot 4 Resource Tables & Django/PostgreSQL Target",
+      "source": "GameProp.pdf (หน้า 3-8) · 5 โซนภูมิภาค · 100+ สายพันธุ์สัตว์น้ำไทย",
+      "note": "โครงสร้างข้อมูลแผนที่สำรวจ 5 โซนหลักพร้อมศูนย์บัญชาการกรมประมง กรุงเทพฯ และฐานข้อมูลสัตว์น้ำไทย 100+ สายพันธุ์แบ่งความหายาก 5 ระดับ",
+      "tables": [
+        {
+          "name": "MarineZoneSpec",
+          "description": "ผังโซนสำรวจใต้ทะเลและแหล่งน้ำ 5 ภูมิภาคที่ปลดล็อกตามระดับข้าราชการฝึกหัดและคำสั่งโยกย้าย",
+          "pk": ["zone_code"],
+          "fields": [
+            {"name": "zone_code", "type": "String", "width": "", "description": "รหัสพื้นที่ ได้แก่ HUB (กรมประมง กรุงเทพฯ), ZONE_1 (อ่าวไทย เกาะสมุย/เกาะเต่า), ZONE_2 (ป่าชายเลน ระยอง/ชุมพร), ZONE_3 (ทะเลอันดามัน กระบี่/ตรัง), ZONE_4 (แม่น้ำโขง เชียงราย/นครพนม), ZONE_5_SECRET (ทะเลลึกเขตอนุรักษ์พะยูน)", "key": "PK", "nullable": false},
+            {"name": "unlock_requirement", "type": "String", "width": "", "description": "เงื่อนไขการเปิดโซน เช่น เริ่มต้นเกม, Level 1, Level 5, Level 12, Level 20 และ Quest พิเศษสำหรับโซนลับ", "key": "", "nullable": false},
+            {"name": "signature_species", "type": "Array<String>", "width": "", "description": "สัตว์น้ำเด่นประจำโซน เช่น ปลาการ์ตูน ปะการัง ปลากะพง, ปูม้า ปลาตีน นกกระยาง, ฉลามวาฬ เต่าทะเล กระเบนราหู, ปลาบึก โลมาอิรวดี และพะยูน Legendary", "key": "", "nullable": false},
+            {"name": "minigame_hooks", "type": "Array<String>", "width": "", "description": "มินิเกมประจำโซนทั้ง 4 รูปแบบ: พายเรือหลบคลื่น, ดำน้ำเก็บขยะแนวปะการัง, ถ่ายภาพใต้น้ำแบบ Timing-based และจัดแยกตัวอย่างในห้องแล็บ", "key": "", "nullable": false}
+          ]
+        },
+        {
+          "name": "AquaticSpeciesEntry",
+          "description": "ทะเบียนสัตว์น้ำไทย 100+ สายพันธุ์อ้างอิงอนุกรมวิธานกรมประมงสำหรับสมุดสะสมและการ์ด",
+          "pk": ["species_id"],
+          "fields": [
+            {"name": "species_id / thai_name / scientific_name", "type": "String", "width": "", "description": "รหัสสายพันธุ์ ชื่อภาษาไทย และชื่อวิทยาศาสตร์สำหรับแสดงบนการ์ดความรู้หลังถ่ายภาพสำเร็จ", "key": "PK", "nullable": false},
+            {"name": "rarity_tier", "type": "Enum (5 Tiers)", "width": "", "description": "ระดับความหายาก 5 ขั้น: Common (ปลาการ์ตูน), Uncommon (ปูม้า), Rare (เต่าทะเล), Epic (ฉลามวาฬ), Legendary (พะยูน + 4 ชนิด Secret)", "key": "", "nullable": false},
+            {"name": "depth_band & habitat", "type": "String", "width": "", "description": "ช่วงความลึกและสภาพแวดล้อมใต้น้ำ เช่น แนวปะการังน้ำตื้น ป่าชายเลน ร่องน้ำลึก หรือแม่น้ำน้ำจืด", "key": "", "nullable": false},
+            {"name": "photo_score_criteria", "type": "Dictionary", "width": "", "description": "เกณฑ์ให้คะแนนภาพถ่ายใต้น้ำ (กรอบภาพ ระยะชัด จังหวะการว่าย) เพื่อบันทึกเข้าบอร์ดใต้น้ำและคำนวณ EXP", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tesana AI 3D Asset & Cross-Machine Godot Pipeline",
+      "engine": "Tesana AI 3D Generation · Godot 4 (GLES3 / Forward+) · Tailscale",
+      "source": "tesana-3d-intern-turnaround.webp · macOS Godot GLES3 Shader Cache · Acer Nitro 5",
+      "note": "ไปป์ไลน์สร้างโมเดลตัวละครและฉาก 3D จากภาพอ้างอิง 3 มุมผ่าน Tesana AI และทดสอบใน Godot 4 ข้ามเครื่องระหว่าง MacBook กับ Acer Nitro 5",
+      "tables": [
+        {
+          "name": "Character3DReference",
+          "description": "ชุดภาพอ้างอิงตัวละคร A-pose 3 มุมสำหรับป้อนเข้า Tesana AI เจนโมเดล 3D และโครงกระดูก",
+          "pk": ["asset_id"],
+          "fields": [
+            {"name": "asset_id", "type": "String", "width": "", "description": "รหัสตัวละครหลัก เช่น thai_male_intern_v1 (เจ้าหน้าที่กรมประมงฝึกหัด)", "key": "PK", "nullable": false},
+            {"name": "turnaround_views", "type": "Array<String>", "width": "", "description": "มุมมอง Front / Side / Back แบบ A-pose (สร้างวันที่ 14 มิ.ย. 2026) เพื่อคุมสัดส่วนและชุดปฏิบัติงานให้ตรงกันทุกด้าน", "key": "", "nullable": false},
+            {"name": "godot_shader_profile", "type": "String", "width": "", "description": "ชุด GLES3 3D/Skeleton/Sky/Particles shaders 14 ไฟล์ที่คอมไพล์ทดสอบบน MacBook (27 มิ.ย. 2026) ก่อนย้ายฉากหนักไปเรนเดอร์บน GPU ของ Acer Nitro 5", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Station Progression, Quests & Achievement Race Backend",
+      "engine": "Django + PostgreSQL Target API & Steam Achievements",
+      "source": "GameProp.pdf (หน้า 9-12) · 7 Main Quests · 8 Expert NPCs",
+      "note": "ระบบบันทึกความคืบหน้า เควสต์หลัก 7 บท NPC ผู้เชี่ยวชาญ 8 ตัวละคร และตารางแข่งขัน Steam Achievement Race",
+      "tables": [
+        {
+          "name": "PlayerExpeditionLog",
+          "description": "ประวัติการออกเรือดำน้ำ ภาพที่ส่งตรวจที่สถานีประมง และระดับขั้นข้าราชการ",
+          "pk": ["expedition_id"],
+          "fields": [
+            {"name": "expedition_id / player_id", "type": "UUID", "width": "", "description": "รหัสรอบการออกสำรวจและบัญชีผู้เล่นสำหรับซิงก์อันดับและ Steam Achievement", "key": "PK", "nullable": false},
+            {"name": "logged_species_ids", "type": "Array<String>", "width": "", "description": "รายการสัตว์น้ำที่บันทึกบนบอร์ดใต้น้ำ (Underwater Slate) และส่งมอบให้สถานีกรมประมงแล้ว", "key": "", "nullable": false},
+            {"name": "quest_stage / rank_level", "type": "int", "width": "", "description": "ความคืบหน้าเควสต์หลัก 7 บทและระดับยศที่ใช้ออกหนังสือโอนย้ายสถานีภูมิภาคถัดไป", "key": "", "nullable": false}
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": [
+    ["3-View Character Turnaround (14 มิ.ย. 2026)", "ป้อนภาพ A-pose Front/Side/Back เข้าขั้นตอนเจนโมเดล 3D", "Tesana AI (3D Asset & Godot Export)"],
+    ["Tesana AI (3D Asset & Godot Export)", "ส่งออกโมเดล 3D และต้นแบบฉากมาทดสอบ GLES3 Shaders บน MacBook", "Godot 4 Prototype (macOS -> Acer Nitro 5)"],
+    ["ผู้เล่น (เจ้าหน้าที่กรมประมงฝึกหัด)", "รับภารกิจจาก HUB กรุงเทพฯ และขับเรือไปยัง 1 ใน 5 โซนทะเลไทย", "Boat & Dive Exploration Controller"],
+    ["Boat & Dive Exploration Controller", "ดำน้ำสำรวจแนวปะการัง ป่าชายเลน หรือทะเลลึกพร้อมหลบอุปสรรค", "Timing-Based Underwater Camera"],
+    ["Timing-Based Underwater Camera", "จับจังหวะถ่ายภาพสัตว์น้ำ 100+ ชนิดและบันทึกคะแนนลงบอร์ดใต้น้ำ", "Underwater Slate & 5-Tier Species Catalog"],
+    ["Underwater Slate & 5-Tier Species Catalog", "ส่งภาพตรวจที่สถานีกรมประมง รับ EXP และหนังสือโอนย้ายโซนใหม่", "7 Main Quests & 8 Expert NPCs"],
+    ["7 Main Quests & 8 Expert NPCs", "ปลดล็อกโซนลับพะยูน Legendary และอัปเดตคะแนนสะสม", "Django/PostgreSQL Fish DB & Steam Achievement Race"]
+  ],
+  "architecture": [
+    ["12-Page Game Concept Proposal (GameProp.pdf)", "กำหนดโครงเรื่อง 5 โซน 100+ สายพันธุ์ 7 เควสต์ และ 4 มินิเกม", "Game Design & Taxonomy Blueprint"],
+    ["Thai Male Intern Turnaround (A-Pose 3 มุม)", "ใช้เป็นต้นแบบสร้างโมเดลตัวละคร 3D และโครงกระดูก", "Tesana AI 3D Generation Pipeline"],
+    ["Tesana AI 3D Generation Pipeline", "ทดสอบ GLES3 3D/Rigged Shaders (14 ไฟล์) บน MacBook แล้วโอนงานหนักผ่าน Tailscale", "Godot 4 Primary Build (Windows Acer Nitro 5)"],
+    ["Game Design & Taxonomy Blueprint", "ขับเคลื่อนระบบดำน้ำ ถ่ายภาพTiming-based และ 4 มินิเกมใต้น้ำ", "Godot 4 Primary Build (Windows Acer Nitro 5)"],
+    ["Godot 4 Primary Build (Windows Acer Nitro 5)", "ซิงก์สารานุกรมสัตว์น้ำไทยและสถิติการสะสมข้ามแพลตฟอร์ม PC/iOS/Android", "Django + PostgreSQL Fish DB & Steam Achievement Race"]
+  ],
+  "limits": [
+    "ไฟล์ฉาก .godot และบิลด์ 3D หลักของเกมสำรวจใต้ทะเลที่เจนจาก Tesana AI ถูกย้ายไปพัฒนาต่อและเรนเดอร์บนเครื่องเวิร์กสเตชัน Windows Acer Nitro 5 เป็นหลัก จึงไม่มีไฟล์ซอร์สฉากเล่นจริงอยู่ใน MacBook เครื่องนี้",
+    "หลักฐานที่ตรวจสอบได้ตรงบน MacBook เครื่องนี้ประกอบด้วยเอกสาร Game Concept Proposal 12 หน้า (GameProp.pdf), ภาพ Character Turnaround ต้นแบบ 3D วันที่ 14 มิ.ย. 2026 และ Godot 4 GLES3 3D/Skeleton shader cache 14 ไฟล์วันที่ 27 มิ.ย. 2026",
+    "พอร์ตโฟลิโอนี้แสดงเฉพาะไฟล์ออกแบบและภาพต้นแบบจริงที่มีอยู่ ไม่สร้างหรือตกแต่งภาพหน้าจอฉากเล่น 3D จำลองขึ้นมาแทนบิลด์บน Acer Nitro 5"
+  ],
+  "requirements": {
+    "problem": "เกมให้ความรู้ด้านอนุรักษ์ทะเลไทยมักอยู่ในรูปแบบเว็บควิซหรือสไลด์ที่ไม่ดึงดูดผู้เล่นรุ่นใหม่ ขณะเดียวกันการปั้นโมเดลตัวละครและสัตว์น้ำ 3D หลายสิบชนิดด้วยมือตั้งแต่ศูนย์ใช้เวลานานเกินรอบต้นแบบของนักพัฒนาคนเดียว",
+    "objective": "ออกแบบและสร้างต้นแบบเกมผจญภัยสำรวจใต้ทะเล 'กรมประมง: ผู้พิทักษ์ท้องทะเลไทย (Marine Guardian)' ที่ใช้ Tesana AI เร่งการเจนโมเดล 3D และโครงสร้างฉากเข้าสู่ Godot 4 พร้อมวางระบบนิเวศสัตว์น้ำไทยจริง 100+ สายพันธุ์ใน 5 โซนภูมิภาคสำหรับ PC (Steam), iOS และ Android",
+    "users": [
+      "ผู้เล่นทั่วไปและเยาวชนอายุ 8+ ปีที่ชื่นชอบเกมแนวผจญภัยสำรวจธรรมชาติและสะสมสารานุกรม (Alba / Stardew Valley)",
+      "หน่วยงานด้านประมงและการศึกษาที่ต้องการสื่อเกมอินเทอร์แอกทีฟถ่ายทอดความรู้สัตว์น้ำและระบบนิเวศชายฝั่งไทย"
+    ],
+    "functional": [
+      {
+        "id": "REQ-01",
+        "module": "Tesana AI -> Godot 4 3D Model & Cross-Machine Pipeline",
+        "detail": "เตรียมภาพ Character Turnaround 3 มุมมอง (Front/Side/Back A-pose) ป้อนเข้า Tesana AI เพื่อสร้างโมเดล 3D และส่งออกเข้าสู่ Godot 4 โดยทดสอบรัน GLES3 3D/Skeleton shaders บน MacBook ก่อนย้ายงานเรนเดอร์และประกอบฉาก 3D เต็มรูปแบบไปบน Windows Acer Nitro 5 ผ่าน Tailscale",
+        "acceptance": "มีภาพต้นแบบตัวละคร 3D Turnaround และแผนสถาปัตยกรรมครบถ้วน พร้อมระบุสถานะการพัฒนาข้ามเครื่องอย่างโปร่งใส"
+      },
+      {
+        "id": "REQ-02",
+        "module": "Underwater Core Loop & Timing-Based Photography",
+        "detail": "วงจรการเล่นหลัก 5 ขั้นตอน: รับงานที่ HUB กรุงเทพฯ -> ขับเรือไปโซนทะเล -> ดำน้ำสำรวจ -> ถ่ายภาพสัตว์น้ำแบบ Timing-based -> จดบันทึกบนบอร์ดใต้น้ำและส่งมอบที่สถานีกรมประมงเพื่อรับ EXP",
+        "acceptance": "ผู้เล่นสามารถเก็บภาพสัตว์น้ำ จัดระดับคุณภาพภาพถ่าย และปลดล็อกการ์ดความรู้ของแต่ละสายพันธุ์ได้"
+      },
+      {
+        "id": "REQ-03",
+        "module": "5 Thai Aquatic Zones & Career Transfer Progression",
+        "detail": "แบ่งแผนที่ตามภูมิภาคจริง 5 โซน (อ่าวไทย, ป่าชายเลนระยอง/ชุมพร, ทะเลอันดามัน, แม่น้ำโขง, และโซนลับทะเลลึกเขตอนุรักษ์พะยูน) โดยใช้กลไก 'หนังสือโอนย้ายสถานีงาน' เมื่อเลเวลถึงเกณฑ์ (Lv.1, 5, 12, 20 และ Quest พิเศษ)",
+        "acceptance": "ทุกโซนมีระบบนิเวศ สัตว์น้ำเด่น และเงื่อนไขปลดล็อกแยกชัดเจนตามตารางแผนที่ 5 ภูมิภาค"
+      },
+      {
+        "id": "REQ-04",
+        "module": "100+ Thai Species Collection, 4 Mini-Games & Achievement Race",
+        "detail": "การ์ดสะสมสัตว์น้ำไทยกว่า 100 ชนิดแบ่งความหายาก 5 ระดับ (Common ถึง Legendary พะยูน) คู่กับ 4 มินิเกมใต้น้ำ (พายเรือหลบคลื่น, ดำน้ำเก็บขยะ, ถ่ายรูปคมชัด, จัดตัวอย่างในแล็บ), 7 Main Quests, 8 Expert NPCs และระบบแข่งขัน Steam Achievement Race บน Django + PostgreSQL",
+        "acceptance": "รองรับการขยายข้อมูลสายพันธุ์และตารางอันดับความสำเร็จได้โดยไม่ต้องแก้โค้ดเกมหลัก"
+      }
+    ],
+    "nonFunctional": [
+      "รองรับการพอร์ตข้ามแพลตฟอร์มทั้ง PC (Steam), iOS และ Android ด้วยโครงสร้างฉาก Godot 4 และชุดทรัพยากรข้อมูลแบบ Data-Driven",
+      "แยกเครื่องทำงานตามโหลดงานจริง: ออกแบบ GDD/Turnaround และทดสอบ shader เบาบน MacBook และทำฉาก 3D หนักบน GPU ของ Acer Nitro 5",
+      "ข้อมูลชื่อพันธุ์ปลาและถิ่นอาศัยอ้างอิงชุดข้อมูลอนุกรมวิธานจริงของกรมประมงประเทศไทย"
+    ],
+    "securityAndConstraints": [
+      "แยกหลักฐานที่มีอยู่จริงบน MacBook ออกจากซอร์สฉาก 3D บน Acer Nitro 5 อย่างชัดเจนในเอกสารพอร์ตโฟลิโอ",
+      "สำหรับระบบ Achievement Race ฝั่งเซิร์ฟเวอร์ออกแบบให้ตรวจสิทธิ์และรับเฉพาะผลสำรวจที่ผ่านการตรวจสอบรูปแบบ JSON schema"
+    ]
+  },
+  "functionArchitecture": [
+    {
+      "name": "Tesana AI 3D Asset Intake & Godot 4 Rig Check",
+      "layer": "3D Asset & Engine Pipeline",
+      "trigger": "เมื่อเตรียมภาพ Turnaround A-pose 3 มุมและส่งออกแพ็กเกจ 3D จาก Tesana AI",
+      "pipeline": "1. เตรียมแผ่น Character Turnaround (Front/Side/Back) 2. เจนโมเดล 3D และวัสดุผ่าน Tesana AI 3. ทดสอบคอมไพล์ GLES3 3D/Skeleton/Sky/Particles shaders ใน Godot 4 บน MacBook 4. ซิงก์งานฉาก 3D หลักเข้าสู่ Windows Acer Nitro 5 ผ่าน Tailscale",
+      "apis": "Tesana AI 3D Export, Godot 4 GLES3 / Forward+, Tailscale Mesh",
+      "storage": "แผ่น Turnaround และ GDD บน MacBook · ซอร์สฉาก .godot หลักบน Acer Nitro 5",
+      "resilience": "แยกโปรไฟล์ GLES3 บน MacBook ออกจากโปรไฟล์ GPU เต็มรูปแบบบน Acer Nitro 5 เพื่อลดคอขวดระหว่างสร้างต้นแบบ"
+    },
+    {
+      "name": "Underwater Diving & Timing Photography Controller",
+      "layer": "Core Gameplay Loop",
+      "trigger": "เมื่อผู้เล่นดำน้ำเข้าสู่ระยะมองเห็นสัตว์น้ำในโซนสำรวจ",
+      "pipeline": "1. ควบคุมการว่ายน้ำ 3 มิติและการจัดการอากาศใต้น้ำ 2. เปิดโหมดกล้องใต้น้ำพร้อมกรอบวัดระยะและจังหวะ Timing-based 3. คำนวณคะแนนความคมชัดและมุมภาพ 4. บันทึกลง Underwater Slate เพื่อรอส่งงานที่สถานี",
+      "apis": "Godot 4 CharacterBody3D / Camera3D / RayCast3D",
+      "storage": "Session Slate Buffer -> Save Resource ของผู้เล่น",
+      "resilience": "ใช้เกณฑ์คะแนนแบบยืดหยุ่นให้ผู้เล่นวัย 8+ ปีถ่ายภาพติดได้ง่ายขึ้นในโซนเริ่มต้นและท้าทายขึ้นในทะเลลึก"
+    },
+    {
+      "name": "5-Zone Unlock & 100+ Species Taxonomy Registry",
+      "layer": "Progression & Content Data",
+      "trigger": "เมื่อส่งมอบภาพถ่ายที่สถานีกรมประมงหรือจบ Main Quest ทั้ง 7 บท",
+      "pipeline": "1. ตรวจสอบสายพันธุ์ใหม่และระดับความหายาก 5 ระดับ 2. เพิ่ม EXP และปลดล็อกการ์ดความรู้พร้อมชื่อวิทยาศาสตร์ 3. เมื่อเลเวลถึงเกณฑ์ (1/5/12/20) ออกหนังสือโอนย้ายปลดล็อกโซนภูมิภาคถัดไป 4. อัปเดตความคืบหน้า Steam Achievement Race",
+      "apis": "Godot Resource Catalog · Django REST + PostgreSQL Target API",
+      "storage": "ตาราง MarineZoneSpec, AquaticSpeciesEntry และ PlayerExpeditionLog",
+      "resilience": "จัดเก็บข้อมูลสัตว์น้ำแบบแยกตาราง Data-Driven เพื่อให้เพิ่มสายพันธุ์ใหม่หรือปรับเงื่อนไขโซนได้โดยไม่กระทบระบบหลัก"
+    }
+  ],
+  "codeDesign": {
+    "summary": "สถาปัตยกรรมเกมสำรวจใต้ทะเล 'กรมประมง: ผู้พิทักษ์ท้องทะเลไทย' ผสานเวิร์กโฟลว์เจนโมเดล 3D จาก Tesana AI เข้ากับระบบ Data-Driven ใน Godot 4 เพื่อรองรับ 5 โซนทะเลไทย สัตว์น้ำ 100+ สายพันธุ์ 4 มินิเกมใต้น้ำ และแบ็กเอนด์สารานุกรม/Achievement Race บน Django + PostgreSQL",
+    "stack": [
+      "Tesana AI (3D Model & Game Generation)",
+      "Godot 4 (GLES3 / Forward+)",
+      "GDScript",
+      "3-View Character Turnaround (A-Pose)",
+      "Django & PostgreSQL (Fish DB / Achievement Race)",
+      "Steam / iOS / Android Target",
+      "Tailscale (MacBook <-> Acer Nitro 5)"
+    ],
+    "sections": [
+      {
+        "title": "1. Data-Driven 5-Zone Unlock & Species Rarity Blueprint (GDScript Target)",
+        "language": "gdscript",
+        "explanation": "แบบจำลองโครงสร้าง Resource สำหรับจัดเก็บโซนสำรวจ 5 ภูมิภาคและระดับความหายากของสัตว์น้ำ 5 ขั้นตามเอกสาร GameProp.pdf เพื่อให้ระบบโอนย้ายสถานีและบอร์ดถ่ายภาพใต้น้ำดึงข้อมูลจากแหล่งเดียว",
+        "steps": [
+          "นิยามระดับความหายาก 5 ขั้นตั้งแต่ Common จนถึง Legendary (พะยูนและสัตว์น้ำลับ 4 ชนิด)",
+          "ผูกเงื่อนไขเลเวล (1, 5, 12, 20) และเควสต์พิเศษเข้ากับแต่ละโซนเพื่อให้ระบบออกหนังสือโอนย้ายอัตโนมัติ",
+          "คำนวณคะแนนภาพถ่ายใต้น้ำจากระยะกล้องและการอยู่ในกรอบเพื่อบันทึกเข้าสมุดสะสมสัตว์น้ำ"
+        ],
+        "code": "# Design blueprint aligned with GameProp.pdf (5 zones, 5 rarity tiers)\nenum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }\n\nconst ZONE_UNLOCK_RULES := {\n\t\"HUB\": {\"label\": \"กรมประมง กรุงเทพฯ\", \"min_level\": 0},\n\t\"ZONE_1\": {\"label\": \"อ่าวไทย (เกาะสมุย / เกาะเต่า)\", \"min_level\": 1},\n\t\"ZONE_2\": {\"label\": \"ป่าชายเลน (ระยอง / ชุมพร)\", \"min_level\": 5},\n\t\"ZONE_3\": {\"label\": \"ทะเลอันดามัน (กระบี่ / ตรัง)\", \"min_level\": 12},\n\t\"ZONE_4\": {\"label\": \"แม่น้ำโขง (เชียงราย / นครพนม)\", \"min_level\": 20},\n\t\"ZONE_5_SECRET\": {\"label\": \"ทะเลลึก / เขตอนุรักษ์พะยูน\", \"requires_quest\": \"secret_dugong\"}\n}\n\nfunc can_transfer_to(zone_key: String, player_level: int, completed_quests: Array[String]) -> bool:\n\tvar rule: Dictionary = ZONE_UNLOCK_RULES.get(zone_key, {})\n\tif rule.has(\"requires_quest\"):\n\t\treturn completed_quests.has(rule[\"requires_quest\"])\n\treturn player_level >= int(rule.get(\"min_level\", 999))",
+        "why": "การแยกตารางเงื่อนไขโซนและสายพันธุ์ออกจากสคริปต์ควบคุมตัวละครช่วยให้ขยายจำนวนสัตว์น้ำเกิน 100 ชนิดและซิงก์กับแบ็กเอนด์ Django/PostgreSQL ได้ตรงกันทั้ง PC และมือถือ"
+      }
+    ]
+  }
+}

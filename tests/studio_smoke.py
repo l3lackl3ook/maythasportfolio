@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"enterprise": 5, "commercial": 4, "ai-games": 9, "creative-tools": 4, "university": 8}
+CATEGORIES = {"enterprise": 5, "commercial": 4, "ai-games": 10, "creative-tools": 4, "university": 8}
 
 
 @contextmanager
@@ -270,6 +270,7 @@ def check_galleries(browser, url):
                         ("claude-lofi", "assets/projects/claude-lofi/backdrop-scene.webp"),
                         ("cloudbar", "assets/projects/cloudbar-tour/entrance.webp"),
                         ("tiny-world", "assets/projects/tiny-world/world-gameplay.webp"),
+                        ("marine-guardian", "assets/projects/marine-guardian/cover.webp"),
                         ("meshy-3d", "assets/projects/meshy-3d/meshy-walk-run-anim.webp"),
                         ("nexus", "assets/projects/nexusnote/workspace-qa.webp"),
                         ("smart-tv", "assets/projects/smart-tv/dashboard-home.webp"),
@@ -282,7 +283,7 @@ def check_galleries(browser, url):
                        ("case-leave",4), ("case-snooplens",11), ("case-coins",2),
                        ("case-nexus",3), ("case-smart-tv",2), ("case-aquaworld",3), ("case-webhooks",2),
                        ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
-                       ("case-ootd",7), ("case-cloudbar",18), ("case-tiny-world",4), ("case-meshy-3d",3), ("case-health-research",4), ("case-tiger-booking",7),
+                       ("case-ootd",7), ("case-cloudbar",18), ("case-tiny-world",4), ("case-marine-guardian",5), ("case-meshy-3d",3), ("case-health-research",4), ("case-tiger-booking",7),
                        ("case-search",18), ("case-arena",23), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
                        ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-antigravity-theme",5), ("case-claude-lofi",2), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
@@ -350,6 +351,7 @@ def check_design_guides(browser, url):
                                 ("case-snooplens", "architecture", "สถาปัตยกรรม"),
                                 ("case-antigravity-theme", "design", "ออกแบบโค้ดและ AI"),
                                 ("case-claude-lofi", "architecture", "สถาปัตยกรรม"),
+                                ("case-marine-guardian", "architecture", "สถาปัตยกรรม"),
                                 ("case-qoder", "requirements", "ข้อกำหนดระบบ")]:
         page.goto(url + f"assets/projects/system-design/index.html?project={proj}&view={view}")
         expect(page.locator("#sections a[aria-current]")).to_contain_text(heading)
@@ -400,7 +402,7 @@ def check_mobile(browser, url):
     page.locator('[data-lang="en"]').tap()
     page.reload()
     expect(page.locator("html")).to_have_attribute("lang","en")
-    for target in ("directory","work","projects","university","stack","case-antigravity-theme","case-claude-lofi","case-qoder","case-thaiwatsadu","case-mustherd-screens","case-sql-lab","case-dencrm","case-marketing","case-tiger-line","case-search","case-one-life","profile","contact"):
+    for target in ("directory","work","projects","university","stack","case-antigravity-theme","case-claude-lofi","case-marine-guardian","case-qoder","case-thaiwatsadu","case-mustherd-screens","case-sql-lab","case-dencrm","case-marketing","case-tiger-line","case-search","case-one-life","profile","contact"):
         page.goto(url+"#"+target,wait_until="domcontentloaded")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), target
     page.goto(url + "#stack", wait_until="networkidle")

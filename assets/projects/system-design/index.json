@@ -200,6 +200,11 @@
     "file": "data/case-tiny-world.json"
   },
   {
+    "id": "case-marine-guardian",
+    "title": "กรมประมง: ผู้พิทักษ์ท้องทะเลไทย · เกมสำรวจใต้ทะเล (Tesana AI · Godot 4)",
+    "file": "data/case-marine-guardian.json"
+  },
+  {
     "id": "case-meshy-3d",
     "title": "Meshy AI · 3D Avatar Generation, Auto-Rigging & Skeletal Animation Pipeline",
     "file": "data/case-meshy-3d.json"

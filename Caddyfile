@@ -33,14 +33,14 @@
 		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
 	}
 
-	@html {
-		path / *.html
+	@fresh {
+		path / *.html *.css *.js *.json
 	}
-	header @html Cache-Control "public, max-age=0, must-revalidate"
+	header @fresh Cache-Control "public, max-age=0, must-revalidate"
 
 	@static {
 		path /assets/* /favicon.ico /Maythas-site-logo.png
-		not path *.html *.json
+		not path *.html *.css *.js *.json
 	}
 	header @static Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
 
