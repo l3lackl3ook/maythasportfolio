@@ -33,45 +33,111 @@
     try { localStorage.setItem('portfolio-lang', b.dataset.lang); } catch {}
   };
 
-  // Motion capability & bi-directional scroll choreography state.
+  // Motion capability & bi-directional scroll choreography state (Option 2: Mission Control).
   const REVEAL_SELECTOR = [
     '.splash',
-    '.directory-head',
+    '.section-line',
+    '#directory > .filters',
     '.catalog-group > header',
     '.project-item',
-    '.stack-intro',
+    '#stack > h1',
+    '.stack-lead',
     '.stack-metric',
-    '.stack-pipelines-head',
+    '.stack-block-head',
     '.stack-pipe-card',
     '.stack-group-head',
     '.stack-tile',
-    '.case-hero',
-    '.case-section > h2',
+    '.stack-items',
+    '.case-hero:not(:has(.case-intro, .case-media))',
+    '.case-intro',
+    '.case-media',
+    '.design-links',
+    '.system-map > h2',
     '.system-map dl > div',
+    '.architecture > h2',
     '.tech-grid > div',
-    '.case-flow li',
-    '.step-card',
-    '.cert-card',
-    '.work-origin',
-    '.study-note',
-    '.notes-index a',
-    '.case-row',
-    '.workflow-links',
     '.ops-evidence-head',
+    '.ops-evidence-block > h2',
     '.ops-shot-card',
     '.ops-shot-grid > figure',
     '.ops-shot-grid > a',
     '.guide-quad-card',
     '.guide-quad-grid > figure',
     '.guide-quad-grid > a',
-    '#about > header',
-    '#about .about-grid > *',
+    '.study-note',
+    '.workflow-links',
+    '.mh-systemflow:not(:has(.mh-step))',
+    '.mh-flow-head',
+    '.mh-step',
+    '.atlas-title',
+    '.platform-card',
+    '.chart-report > h2',
+    '.chart-report figure',
+    '.tm-phone',
+    '.deep',
+    '.end-links',
+    '#profile > img',
+    '#profile > div',
+    '#engineering h1',
+    '.note > h1',
+    '.notes-index a',
+    '.case-row',
+    '#journey h1',
+    '.journey-head',
+    '.section-header',
+    '.step-card',
     '.timeline li',
-    '#contact .contact-card'
+    '.cert-card',
+    '.extra-certs-bar',
+    '#contact .location',
+    '#contact h1',
+    '#contact .contact-links a'
   ].join(', ');
 
-  const HEADER_REVEAL_SELECTOR = '.splash, .case-hero, .directory-head, .catalog-group > header, .stack-intro, .stack-pipelines-head, .stack-group-head, .ops-evidence-head, .case-section > h2, #about > header';
-  const SECTION_FOCUS_SELECTOR = '.splash, .catalog-group, .stack-pipelines, .stack-group, .ops-evidence-block, .case-hero, .system-map, .tech-grid';
+  const HEADER_REVEAL_SELECTOR = [
+    '.section-line',
+    '.catalog-group > header',
+    '#stack > h1',
+    '.stack-lead',
+    '.stack-intro',
+    '.stack-block-head',
+    '.stack-group-head',
+    '.ops-evidence-head',
+    '.ops-evidence-block > h2',
+    '.mh-flow-head',
+    '.atlas-title',
+    '.case-intro',
+    '.system-map > h2',
+    '.architecture > h2',
+    '.chart-report > h2',
+    '#engineering h1',
+    '.note > h1',
+    '#journey h1',
+    '.journey-head',
+    '.section-header',
+    '#contact h1'
+  ].join(', ');
+
+  const SECTION_FOCUS_SELECTOR = [
+    '#cover',
+    '.catalog-group',
+    '.stack-pipelines',
+    '.stack-group',
+    '.ops-evidence-block',
+    '.case-hero',
+    '.screen-atlas',
+    '.system-map',
+    '.architecture',
+    '.mh-systemflow',
+    '.chart-report',
+    '#profile',
+    '#engineering',
+    '#journey',
+    '#journey-timeline',
+    '#journey-credentials',
+    '#contact'
+  ].join(', ');
+
   const SPOTLIGHT_SELECTOR = [
     '.stack-pipe-card',
     '.project-item',
@@ -83,20 +149,42 @@
     '.guide-quad-card',
     '.guide-quad-grid > figure',
     '.guide-quad-grid > a',
-    '.stack-tile'
+    '.stack-tile',
+    '.platform-card',
+    '.cert-card',
+    '.step-card'
   ].join(', ');
+
+  const REVEAL_ANIMATIONS = new Set([
+    'cosmicRevealUp',
+    'cosmicRevealDown',
+    'missionHeaderUp',
+    'missionHeaderDown'
+  ]);
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fineMotionQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const enterCleanupTimers = new WeakMap();
+  const enterCleanupListeners = new WeakMap();
+  const revealSafetyTimers = [];
   let motionEnabled = false;
   let lastScrollY = window.scrollY;
   let scrollRaf = 0;
-  let revealSafetyTimer = 0;
+  let scrollStopTimer = 0;
   const spyRegistries = [];
+
+  function clearRevealSafetyTimers() {
+    while (revealSafetyTimers.length) clearTimeout(revealSafetyTimers.pop());
+  }
 
   function clearEnteringState(el) {
     clearTimeout(enterCleanupTimers.get(el));
+    enterCleanupTimers.delete(el);
+    const listener = enterCleanupListeners.get(el);
+    if (listener) {
+      el.removeEventListener('animationend', listener);
+      enterCleanupListeners.delete(el);
+    }
     el.classList.remove('is-entering');
   }
 
@@ -105,9 +193,17 @@
     el.dataset.revealFrom = fromDir;
     el.style.setProperty('--reveal-delay', delayMs + 'ms');
     el.classList.add('is-visible', 'is-entering');
-    const done = () => clearEnteringState(el);
-    el.addEventListener('animationend', done, { once: true });
-    enterCleanupTimers.set(el, setTimeout(done, delayMs + 840));
+    if (el !== cover) {
+      const onEnd = event => {
+        if (event.target !== el || event.pseudoElement) return;
+        if (event.animationName && !REVEAL_ANIMATIONS.has(event.animationName)) return;
+        clearEnteringState(el);
+      };
+      enterCleanupListeners.set(el, onEnd);
+      el.addEventListener('animationend', onEnd);
+    }
+    const timeoutMs = el === cover ? delayMs + 1080 : delayMs + 960;
+    enterCleanupTimers.set(el, setTimeout(() => clearEnteringState(el), timeoutMs));
   }
 
   function disarmReveal(el, fromDir) {
@@ -133,8 +229,8 @@
       atTop: window.scrollY <= 36,
       // Re-arm once cleanly tucked behind the opaque sticky header (zero visible flicker)
       hideAboveLine: Math.max(20, headerBottom - 6),
-      // Trigger upward reveal ONLY once clearly emerging below the sticky header + spy bar
-      revealTopLine: stickyBottom + 22,
+      // Trigger upward reveal immediately as elements emerge below the sticky header + spy bar
+      revealTopLine: stickyBottom + 10,
       // Trigger downward reveal once entering above bottom margin
       revealBottomLine: vh - 40
     };
@@ -180,18 +276,24 @@
 
       if (el.classList.contains('is-visible')) {
         if (!allowRearm || atTop) continue;
-        if (rect.bottom <= hideAboveLine) {
+        // Guard against 74px entry transform shifting an entering element across its own disarm line
+        const enteringNow = el.classList.contains('is-entering');
+        const topDisarmLine = enteringNow && el.dataset.revealFrom === 'above' ? hideAboveLine - 110 : hideAboveLine;
+        const bottomDisarmLine = enteringNow && el.dataset.revealFrom === 'below' ? vh + 110 : vh + 12;
+        if (rect.bottom <= topDisarmLine) {
           disarmReveal(el, 'above');
-        } else if (rect.top >= vh + 12) {
+        } else if (rect.top >= bottomDisarmLine) {
           disarmReveal(el, 'below');
         }
       } else {
         const fromAbove = el.dataset.revealFrom === 'above';
         let shouldEnter = false;
         if (atTop) {
-          shouldEnter = rect.top < vh - 16 && rect.bottom > 0;
+          shouldEnter = rect.top < vh && rect.bottom > 0;
+        } else if (!allowRearm) {
+          shouldEnter = rect.top < vh - 4 && rect.bottom > hideAboveLine;
         } else if (fromAbove) {
-          // Entering while scrolling UP: wait until the element visibly clears the sticky header/spy bar
+          // Entering while scrolling UP: kick off immediately as the element emerges below sticky bars
           shouldEnter = (rect.bottom > revealTopLine && rect.top < vh - 20)
             || (rect.top >= revealTopLine - 8 && rect.top < vh - 20);
         } else {
@@ -216,14 +318,16 @@
       });
 
       const rowCounters = new Map();
+      const rowOrder = new Map();
       for (const item of entering) {
         const { el, rect, fromDir } = item;
         let delayMs = 0;
-        if (!isRouteChange && !el.matches(HEADER_REVEAL_SELECTOR)) {
+        if (!isRouteChange && el !== cover && !el.matches(HEADER_REVEAL_SELECTOR)) {
           const rowKey = Math.round(rect.top / 56);
+          if (!rowOrder.has(rowKey)) rowOrder.set(rowKey, rowOrder.size);
           const idx = rowCounters.get(rowKey) || 0;
           rowCounters.set(rowKey, idx + 1);
-          delayMs = Math.min(idx * 55, 275);
+          delayMs = Math.min(idx * 65 + rowOrder.get(rowKey) * 45, 325);
         }
         triggerReveal(el, fromDir, delayMs);
       }
@@ -241,12 +345,16 @@
 
   function syncReveals(isRouteChange = false) {
     if (!motionEnabled) return;
-    clearTimeout(revealSafetyTimer);
+    clearRevealSafetyTimers();
     const targets = document.querySelectorAll(REVEAL_SELECTOR);
     const { vh, hideAboveLine } = getScrollBounds();
 
     for (const el of targets) {
       if (el.hidden || el.closest('[hidden]')) continue;
+      if (el.parentElement?.closest('.reveal-ready')) continue;
+      if (el.matches(HEADER_REVEAL_SELECTOR)) {
+        el.dataset.revealKind = 'header';
+      }
       if (!el.classList.contains('reveal-ready')) {
         el.classList.add('reveal-ready');
         const rect = el.getBoundingClientRect();
@@ -255,20 +363,30 @@
         const rect = el.getBoundingClientRect();
         if (rect.top >= vh || rect.bottom <= hideAboveLine) {
           disarmReveal(el, rect.bottom <= hideAboveLine ? 'above' : 'below');
+        } else if (!el.classList.contains('is-visible')) {
+          el.dataset.revealFrom = 'below';
         }
       }
     }
 
     requestAnimationFrame(() => evaluateBidirectionalReveals(false, isRouteChange));
-    revealSafetyTimer = setTimeout(() => evaluateBidirectionalReveals(false, false), 260);
+    revealSafetyTimers.push(
+      setTimeout(() => evaluateBidirectionalReveals(false, false), 260),
+      setTimeout(() => evaluateBidirectionalReveals(false, false), 700)
+    );
   }
 
   initMotion();
   reducedMotionQuery.addEventListener?.('change', event => {
     if (event.matches) {
       motionEnabled = false;
+      clearRevealSafetyTimers();
+      clearTimeout(scrollStopTimer);
       document.documentElement.classList.remove('js-motion');
-      if (cover) cover.style.removeProperty('--hero-parallax');
+      if (cover) {
+        cover.style.removeProperty('--hero-parallax');
+        cover.style.removeProperty('--hero-bg-y');
+      }
       for (const el of document.querySelectorAll('.reveal-ready')) {
         clearEnteringState(el);
         el.classList.add('is-visible');
@@ -426,7 +544,7 @@
   function syncScrollFrame() {
     scrollRaf = 0;
     const y = window.scrollY;
-    if (Math.abs(y - lastScrollY) > 2) {
+    if (Math.abs(y - lastScrollY) >= 2) {
       document.documentElement.dataset.scrollDir = y < lastScrollY ? 'up' : 'down';
       lastScrollY = y;
     }
@@ -442,10 +560,11 @@
     document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
 
     if (motionEnabled && cover && !cover.hidden) {
-      const rect = cover.getBoundingClientRect();
-      const ratio = Math.max(-1, Math.min(1, -rect.top / Math.max(1, rect.height)));
-      const parallax = Math.max(-14, Math.min(14, ratio * 14));
+      const clampedY = Math.max(0, y);
+      const parallax = Math.min(clampedY * 0.08, 28);
+      const bgY = Math.min(clampedY * 0.14, 48);
       cover.style.setProperty('--hero-parallax', parallax.toFixed(2) + 'px');
+      cover.style.setProperty('--hero-bg-y', bgY.toFixed(2) + 'px');
     }
 
     updateScrollSpies();
@@ -454,6 +573,10 @@
 
   function scheduleScrollSync() {
     if (!scrollRaf) scrollRaf = requestAnimationFrame(syncScrollFrame);
+    if (motionEnabled) {
+      clearTimeout(scrollStopTimer);
+      scrollStopTimer = setTimeout(() => evaluateBidirectionalReveals(false, false), 220);
+    }
   }
 
   window.addEventListener('scroll', scheduleScrollSync, { passive: true });
@@ -489,18 +612,29 @@
 
   // Smooth route entrance helper (cleans up class post-animation so position: sticky is never affected).
   const pageEnterTimers = new WeakMap();
+  const pageEnterListeners = new WeakMap();
+  function clearPageEnterState(pageEl) {
+    clearTimeout(pageEnterTimers.get(pageEl));
+    pageEnterTimers.delete(pageEl);
+    const listener = pageEnterListeners.get(pageEl);
+    if (listener) {
+      pageEl.removeEventListener('animationend', listener);
+      pageEnterListeners.delete(pageEl);
+    }
+    pageEl.classList.remove('page-entering');
+  }
   function playPageEnter(pageEl) {
     if (!motionEnabled || !pageEl || pageEl.hidden) return;
-    clearTimeout(pageEnterTimers.get(pageEl));
-    pageEl.classList.remove('page-entering');
+    clearPageEnterState(pageEl);
     void pageEl.offsetWidth;
     pageEl.classList.add('page-entering');
-    const clear = () => {
-      pageEl.classList.remove('page-entering');
-      clearTimeout(pageEnterTimers.get(pageEl));
+    const onEnd = event => {
+      if (event.target !== pageEl || event.pseudoElement) return;
+      clearPageEnterState(pageEl);
     };
-    pageEl.addEventListener('animationend', clear, { once: true });
-    pageEnterTimers.set(pageEl, setTimeout(clear, 420));
+    pageEnterListeners.set(pageEl, onEnd);
+    pageEl.addEventListener('animationend', onEnd);
+    pageEnterTimers.set(pageEl, setTimeout(() => clearPageEnterState(pageEl), 580));
   }
 
   // Existing bookmarks from the former tour continue to open the relevant work.
@@ -566,6 +700,11 @@
     const current = home ? cover : isFilter ? directory : target;
 
     for (const page of pages) page.hidden = page !== current && !(home && page === directory);
+    if (motionEnabled) {
+      for (const el of document.querySelectorAll('.reveal-ready.is-entering')) {
+        if (el.hidden || el.closest('[hidden]')) clearEnteringState(el);
+      }
+    }
     for (const project of projects) {
       project.hidden = isFilter && id !== 'directory' && !matchesFilter(project, id);
     }
@@ -594,8 +733,13 @@
     document.title = (current === cover || current === directory) ? originalTitle : localized(current.querySelector('h1')) + ' — Maythas Bodkennari';
     for (const media of current.querySelectorAll('.case-media')) enhanceGallery(media);
 
-    if (subpage) subpage.scrollIntoView({ block: 'start', behavior: 'instant' });
-    else window.scrollTo({ top: 0, behavior: 'instant' });
+    if (subpage) {
+      subpage.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      lastScrollY = 0;
+      if (motionEnabled) document.documentElement.dataset.scrollDir = 'down';
+    }
 
     const routeSignature = current.id + (isFilter ? ':' + id : '');
     if (hasRouted && routeSignature !== lastPageId && !subpage) {
@@ -828,5 +972,12 @@
   });
 
   window.addEventListener('hashchange', () => route(true));
+  window.addEventListener('load', () => {
+    const h = location.hash;
+    if (h === '#cover' || h === '#top') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      requestAnimationFrame(() => evaluateBidirectionalReveals(false, false));
+    }
+  }, { once: true });
   route();
 })();

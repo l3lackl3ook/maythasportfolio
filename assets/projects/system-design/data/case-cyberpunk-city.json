@@ -1,0 +1,126 @@
+{
+  "id": "case-cyberpunk-city",
+  "title": "Cyberpunk City · สำรวจเมืองนีออน",
+  "sources": [],
+  "stores": [
+    {
+      "name": "Game state",
+      "engine": "Browser",
+      "source": "Game runtime",
+      "note": "สถานะชั่วคราวบนเบราว์เซอร์ ไม่มีบัญชีหรือเซิร์ฟเวอร์",
+      "tables": [
+        {
+          "name": "Runtime model",
+          "description": "Logical data model, not database tables",
+          "pk": [],
+          "fields": [
+            {
+              "name": "World bounds",
+              "type": "Array",
+              "description": "ขอบเขตอาคารและข้อมูลฉากที่ใช้ในการเดินและกล้อง",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "Travel mode",
+              "type": "Enum",
+              "description": "เดินหรือใช้พาหนะ",
+              "key": "",
+              "nullable": false
+            },
+            {
+              "name": "Actor position",
+              "type": "Vector3",
+              "description": "ตำแหน่งผู้เล่นและวัตถุในฉากสำหรับเรนเดอร์",
+              "key": "",
+              "nullable": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": [
+    [
+      "อินพุต",
+      "อัปเดตผู้เล่นและกล้อง",
+      "เรนเดอร์ฉาก"
+    ],
+    [
+      "ฉากและการจราจร",
+      "วงรอบเฟรมเดียวกัน",
+      "แผนที่ย่อและ HUD"
+    ]
+  ],
+  "architecture": [
+    [
+      "อินพุต",
+      "อัปเดตผู้เล่นและกล้อง",
+      "เรนเดอร์ฉาก"
+    ],
+    [
+      "ฉากและการจราจร",
+      "วงรอบเฟรมเดียวกัน",
+      "แผนที่ย่อและ HUD"
+    ]
+  ],
+  "limits": [
+    "สถานะชั่วคราวบนเบราว์เซอร์ ไม่มีบัญชีหรือเซิร์ฟเวอร์",
+    "เป็นต้นแบบ WebGL ยังไม่ยืนยันประสิทธิภาพบนเครื่องสเปกต่ำ"
+  ],
+  "functionArchitecture": [
+    {
+      "name": "World and actors",
+      "layer": "Simulation",
+      "trigger": "โหลดหน้าและรอบเฟรม",
+      "pipeline": "สร้างอาคาร → อัปเดตคนเดินและพาหนะ",
+      "storage": "In-memory scene graph",
+      "resilience": "แยกการสร้างฉากจากการอัปเดตต่อเฟรม"
+    },
+    {
+      "name": "Movement and camera",
+      "layer": "Player",
+      "trigger": "อินพุตและเปลี่ยนโหมดเดินทาง",
+      "pipeline": "อ่านอินพุต → เปลี่ยนสถานะผู้เล่น → อัปเดตกล้องและ HUD",
+      "storage": "In-memory player state",
+      "resilience": "แยกมุมกล้องและขอบเขตฉากจากอินพุต"
+    }
+  ],
+  "codeDesign": {
+    "summary": "แยกการรับอินพุต กฎของเกม และการแสดงผล โดยไม่ต้องมีเซิร์ฟเวอร์เกม",
+    "stack": [
+      "JavaScript ES modules",
+      "Three.js r160",
+      "WebGL"
+    ],
+    "sections": []
+  },
+  "requirements": {
+    "problem": "ฉากทดลอง 3D ต้องทำให้ผู้เล่นรู้ทิศและการเปลี่ยนมุมมอง",
+    "objective": "สำรวจเมืองจากพื้นและจากพาหนะภายในหน้าเดียว",
+    "users": [
+      "ผู้เล่นต้นแบบ"
+    ],
+    "functional": [
+      {
+        "id": "GAME-01",
+        "module": "Third-person exploration",
+        "detail": "เดินและหมุนกล้องอย่างอิสระ",
+        "acceptance": "ภาพตามผู้เล่นและการเคลื่อนไหวอัปเดตเมื่อได้รับอินพุต"
+      },
+      {
+        "id": "GAME-02",
+        "module": "Navigation",
+        "detail": "แผนที่ย่อแสดงตำแหน่ง",
+        "acceptance": "ตำแหน่งบน HUD สอดคล้องกับตำแหน่งในโลก"
+      }
+    ],
+    "nonFunctional": [
+      "แยกอินพุต สถานะ และการแสดงผลเพื่อทดสอบทีละส่วน"
+    ],
+    "securityAndConstraints": [
+      "สถานะชั่วคราวบนเบราว์เซอร์ ไม่มีบัญชีหรือเซิร์ฟเวอร์",
+      "เป็นต้นแบบ WebGL ยังไม่ยืนยันประสิทธิภาพบนเครื่องสเปกต่ำ"
+    ]
+  }
+}

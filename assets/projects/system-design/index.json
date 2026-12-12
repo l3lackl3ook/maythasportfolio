@@ -208,5 +208,15 @@
     "id": "case-meshy-3d",
     "title": "Meshy AI · 3D Avatar Generation, Auto-Rigging & Skeletal Animation Pipeline",
     "file": "data/case-meshy-3d.json"
+  },
+  {
+    "id": "case-soi-sorcery",
+    "title": "Soi Sorcery · เกมเสกคำไทย",
+    "file": "data/case-soi-sorcery.json"
+  },
+  {
+    "id": "case-cyberpunk-city",
+    "title": "Cyberpunk City · สำรวจเมืองนีออน",
+    "file": "data/case-cyberpunk-city.json"
   }
 ]

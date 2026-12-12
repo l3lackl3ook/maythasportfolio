@@ -1,32 +1,53 @@
+/* ==========================================================================
+ * Maythas.tech — System Design & Architecture Viewer (Mission Control Theme)
+ * Official CI Anchor: Pantone 14-4812 TCX Aqua Splash (#85CED1)
+ * Palette: Deep Maritime-Aerospace Slate (#06131B) + 44px Coordinate Grid
+ *   + Frosted Glass Cards rgba(12, 30, 43, 0.86) (18px radius)
+ *   + Deep Ocean-Teal Active Tabs (#0E5E67 -> #177C86) with #85CED1 Rim
+ *   + Amber Telemetry Badges (#F5C469) · Zero Purple / Indigo
+ * ========================================================================== */
 :root {
   color-scheme: dark;
-  --aqua-splash: #38BDF8;
-  --aqua-bright: #67E8F9;
-  --aqua-deep: #5EEAD4;
-  --aqua-deep-hover: #99F6E4;
-  --aqua-wash: rgba(56, 189, 248, 0.12);
-  --aqua-tint: rgba(139, 92, 246, 0.20);
-  --stellar-violet: #8B5CF6;
-  --aurora-gold: #FBBF24;
-  --award-ink: #FCD34D;
-  --pill-active-bg: linear-gradient(135deg, #4F46E5, #7C3AED);
-  --pill-active-border: rgba(167, 139, 250, 0.62);
-  --pill-active-shadow: 0 6px 20px rgba(99, 102, 241, 0.36);
-  --navy-950: #040711;
-  --navy-900: #0A1024;
-  --ink-on-dark: #F8FAFF;
-  --paper: #060914;
-  --surface: #0E1428;
-  --surface-glass: rgba(14, 20, 40, 0.88);
-  --surface-tint: #141D38;
-  --ink: #F1F5FF;
-  --muted: #9FB0D0;
-  --edge: rgba(148, 163, 218, 0.20);
-  --edge-strong: rgba(129, 140, 248, 0.52);
+  --pantone-aqua: #85CED1;
+  --aqua-splash: #85CED1;
+  --aqua-bright: #BCE9EB;
+  --aqua-deep: #85CED1;
+  --aqua-deep-hover: #D4E7EC;
+  --aqua-wash: rgba(133, 206, 209, 0.13);
+  --aqua-tint: rgba(29, 140, 150, 0.22);
+  --accent-secondary: #D4E7EC;
+  --aurora-gold: #F5C469;
+  --award-ink: #F5C469;
+  --award-bg: rgba(245, 196, 105, 0.13);
+  --award-border: rgba(245, 196, 105, 0.42);
+  --pill-active-bg: linear-gradient(135deg, #0E5E67 0%, #177C86 100%);
+  --pill-active-hover: linear-gradient(135deg, #126E78 0%, #1C8C97 100%);
+  --pill-active-ink: #F4FCFD;
+  --pill-active-border: rgba(133, 206, 209, 0.82);
+  --pill-active-shadow:
+    0 8px 24px rgba(3, 14, 21, 0.54),
+    inset 0 1px 0 rgba(133, 206, 209, 0.78);
+  --navy-950: #040D13;
+  --navy-900: #081823;
+  --ink-on-dark: #F4FCFD;
+  --paper: #06131B;
+  --surface: #0C1E2B;
+  --surface-glass: rgba(12, 30, 43, 0.86);
+  --surface-tint: #11293A;
+  --surface-hover: #153347;
+  --ink: #EDF8FA;
+  --muted: #9AC0CA;
+  --edge: rgba(133, 206, 209, 0.22);
+  --edge-strong: rgba(133, 206, 209, 0.48);
   --green: var(--aqua-deep);
   --mint: var(--aqua-wash);
-  --white: #0E1428;
-  --shadow-card: 0 10px 30px rgba(2, 5, 16, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --white: #0C1E2B;
+  --radius-card: 18px;
+  --card-backdrop: blur(18px);
+  --ease-aerospace: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-card:
+    0 14px 36px rgba(2, 10, 16, 0.50),
+    inset 0 1px 0 rgba(212, 231, 236, 0.10);
   --mono: "IBM Plex Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "IBM Plex Sans Thai", "Noto Sans Thai", "Sukhumvit Set", "Thonburi", Arial, sans-serif;
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "IBM Plex Sans Thai", "Noto Sans Thai", "Sukhumvit Set", sans-serif;
@@ -44,12 +65,13 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse 86% 520px at 86% -6%, rgba(49, 46, 129, 0.34), transparent 64%),
-    radial-gradient(ellipse 68% 440px at 10% 18%, rgba(109, 40, 217, 0.22), transparent 60%),
-    radial-gradient(ellipse 50% 360px at 56% 70%, rgba(14, 165, 233, 0.11), transparent 64%),
-    radial-gradient(rgba(199, 210, 254, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 520px at 82% -4%, rgba(133, 206, 209, 0.14), transparent 62%),
+    radial-gradient(ellipse 64% 460px at 10% 22%, rgba(29, 140, 150, 0.12), transparent 62%),
+    radial-gradient(ellipse 46% 340px at 86% 86%, rgba(245, 196, 105, 0.055), transparent 64%),
+    repeating-linear-gradient(90deg, rgba(133, 206, 209, 0.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(133, 206, 209, 0.045) 0 1px, transparent 1px 44px),
     var(--paper);
-  background-size: auto, auto, auto, 38px 38px, auto;
+  background-size: auto, auto, auto, auto, auto, auto;
   color: var(--ink);
   font: 16px/1.62 var(--text);
   overflow-wrap: anywhere;
@@ -85,6 +107,23 @@ summary:focus-visible,
   outline-offset: 3px;
 }
 
+@keyframes missionViewEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #view > * {
+    animation: missionViewEnter 460ms var(--ease-aerospace) both;
+  }
+}
+
 .wrap {
   max-width: 1280px;
   margin: auto;
@@ -95,11 +134,11 @@ summary:focus-visible,
   position: sticky;
   top: 0;
   z-index: 30;
-  border-bottom: 1px solid rgba(148, 163, 218, 0.18);
-  background: rgba(6, 9, 20, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 10px 28px rgba(2, 5, 16, 0.50);
+  border-bottom: 1px solid rgba(133, 206, 209, 0.22);
+  background: rgba(6, 19, 27, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 14px 36px rgba(2, 10, 16, 0.62);
 }
 
 .mast-inner {
@@ -119,11 +158,11 @@ summary:focus-visible,
 .portfolio {
   display: inline-flex;
   align-items: center;
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.11);
-  border: 1px solid rgba(94, 234, 212, 0.28);
-  color: var(--aqua-deep);
+  background: rgba(133, 206, 209, 0.13);
+  border: 1px solid rgba(133, 206, 209, 0.34);
+  color: var(--aqua-bright);
   text-decoration: none;
   white-space: nowrap;
   transition: background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
@@ -131,7 +170,7 @@ summary:focus-visible,
 
 .portfolio:hover {
   background: var(--pill-active-bg);
-  color: #FFFFFF;
+  color: var(--pill-active-ink);
   border-color: var(--pill-active-border);
   box-shadow: var(--pill-active-shadow);
 }
@@ -152,10 +191,10 @@ summary:focus-visible,
   background: var(--surface);
   color: var(--ink);
   max-width: min(39vw, 360px);
-  padding: 7px 26px 7px 10px;
+  padding: 7px 26px 7px 12px;
   border: 1px solid var(--edge-strong);
-  border-radius: 9px;
-  box-shadow: 0 2px 10px rgba(2, 5, 16, 0.36);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(2, 10, 16, 0.42);
 }
 
 .intro {
@@ -167,21 +206,25 @@ summary:focus-visible,
 }
 
 .eyebrow {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
   color: var(--award-ink);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--award-bg);
+  border: 1px solid var(--award-border);
 }
 
 .mark {
-  width: 13px;
-  height: 13px;
+  width: 11px;
+  height: 11px;
   border: 2px solid var(--aqua-splash);
   border-radius: 3px;
-  box-shadow: 3px -3px 0 var(--paper), 4px -4px 0 var(--stellar-violet);
+  box-shadow: 2px -2px 0 var(--paper), 3px -3px 0 var(--aurora-gold);
   transform: rotate(-2deg);
 }
 
@@ -213,18 +256,19 @@ h3 {
 
 .stats {
   display: flex;
-  border-left: 2px solid var(--stellar-violet);
+  border-left: 2px solid var(--aqua-splash);
   color: var(--muted);
   padding-bottom: 2px;
 }
 
 .stats div {
-  min-width: 76px;
-  padding: 2px 15px;
+  min-width: 118px;
+  padding: 2px 16px;
 }
 
 .stats dt {
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .stats dd {
@@ -233,10 +277,12 @@ h3 {
   font: 700 clamp(19px, 2.1vw, 28px)/1.1 var(--mono);
 }
 
+/* Mission Control Ocean-Teal Active Tabs (#0E5E67 -> #177C86 with #85CED1 Rim) */
 .sections {
   display: flex;
-  gap: 22px;
+  gap: 8px;
   overflow: auto;
+  padding: 8px 0 14px;
   border-bottom: 1px solid var(--edge);
   scrollbar-width: thin;
 }
@@ -244,24 +290,37 @@ h3 {
 .sections a {
   display: inline-flex;
   align-items: center;
-  padding: 12px 2px 11px;
+  padding: 8px 16px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--surface-glass);
   color: var(--muted);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 650;
   white-space: nowrap;
-  border-bottom: 3px solid transparent;
-  transition: color 160ms ease, border-color 160ms ease;
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+  transition: background 180ms var(--ease-aerospace), color 160ms ease, border-color 160ms ease, box-shadow 180ms ease;
 }
 
-.sections a:hover {
+.sections a:hover:not([aria-current="page"]) {
   color: var(--ink);
-  border-color: rgba(129, 140, 248, 0.55);
+  background: rgba(133, 206, 209, 0.16);
+  border-color: var(--edge-strong);
 }
 
 .sections a[aria-current="page"] {
-  color: var(--aqua-bright);
-  border-color: var(--aqua-splash);
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+.sections a[aria-current="page"]:hover {
+  background: var(--pill-active-hover);
+  color: var(--pill-active-ink);
 }
 
 .view-head {
@@ -280,21 +339,24 @@ h3 {
 
 .count {
   white-space: nowrap;
-  font: 650 13px var(--mono);
+  font: 700 13px var(--mono);
   color: var(--award-ink);
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(245, 158, 11, 0.14);
-  border: 1px solid rgba(251, 191, 36, 0.36);
+  background: var(--award-bg);
+  border: 1px solid var(--award-border);
 }
 
 .graph-board {
   border: 1px solid var(--edge);
-  border-radius: 16px;
-  background-color: rgba(10, 15, 32, 0.92);
-  background-image: radial-gradient(rgba(148, 163, 218, 0.18) 0.85px, transparent 0.85px);
-  background-size: 18px 18px;
-  padding: clamp(14px, 2.6vw, 30px);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-glass);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(133, 206, 209, 0.045) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(0deg, rgba(133, 206, 209, 0.045) 0 1px, transparent 1px 36px);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+  padding: clamp(16px, 2.6vw, 32px);
   box-shadow: var(--shadow-card);
 }
 
@@ -303,7 +365,7 @@ h3 {
 }
 
 .graph-piece + .graph-piece {
-  border-top: 1px dashed rgba(148, 163, 218, 0.24);
+  border-top: 1px dashed rgba(133, 206, 209, 0.24);
 }
 
 .pair {
@@ -316,19 +378,19 @@ h3 {
 }
 
 .node {
-  padding: 12px 15px;
+  padding: 13px 16px;
   background: var(--surface);
   border: 1px solid var(--edge);
   border-left: 4px solid var(--aqua-splash);
-  border-radius: 10px;
+  border-radius: 12px;
   font-weight: 650;
   line-height: 1.45;
   color: var(--ink);
-  box-shadow: 0 6px 18px rgba(2, 5, 16, 0.42);
+  box-shadow: 0 8px 22px rgba(2, 10, 16, 0.44);
 }
 
 .node.target {
-  border-left-color: var(--stellar-violet);
+  border-left-color: var(--aqua-bright);
   background: var(--surface-tint);
 }
 
@@ -363,11 +425,11 @@ h3 {
 
 .edge span {
   position: relative;
-  background: #131B36;
-  border: 1px solid rgba(129, 140, 248, 0.34);
-  border-radius: 6px;
+  background: #0A1D29;
+  border: 1px solid rgba(133, 206, 209, 0.34);
+  border-radius: 7px;
   display: inline-block;
-  padding: 3px 8px;
+  padding: 3px 9px;
   max-width: 86%;
 }
 
@@ -383,7 +445,7 @@ h3 {
   max-width: none;
 }
 
-/* Override graph.js presentation attributes into Deep Space Tech-Lead surfaces */
+/* Override graph.js presentation attributes into Mission Control Aqua Splash surfaces */
 .network svg marker path {
   fill: var(--aqua-splash);
 }
@@ -394,7 +456,7 @@ h3 {
 
 .network svg rect[rx="10"] {
   fill: var(--surface);
-  stroke: rgba(148, 163, 218, 0.28);
+  stroke: rgba(133, 206, 209, 0.30);
 }
 
 .network svg rect[rx="1.5"] {
@@ -418,19 +480,21 @@ h3 {
   text-align: center;
   font: 600 12.5px/1.24 var(--text);
   color: var(--aqua-bright);
-  background: rgba(14, 20, 40, 0.94);
-  border: 1px solid rgba(129, 140, 248, 0.34);
-  border-radius: 6px;
-  padding: 2px 4px;
+  background: rgba(12, 30, 43, 0.96);
+  border: 1px solid rgba(133, 206, 209, 0.36);
+  border-radius: 7px;
+  padding: 2px 5px;
 }
 
 .edge-list,
 .evidence details {
   margin-top: 16px;
   border: 1px solid var(--edge);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--surface-glass);
-  padding: 14px 18px;
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+  padding: 15px 19px;
   box-shadow: var(--shadow-card);
 }
 
@@ -477,8 +541,10 @@ h3 {
 .finder,
 .table-card {
   border: 1px solid var(--edge);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--surface-glass);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
   box-shadow: var(--shadow-card);
   min-width: 0;
 }
@@ -499,7 +565,7 @@ h3 {
   margin: 6px 0 9px;
   padding: 9px 12px;
   border: 1px solid var(--edge-strong);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--navy-950);
   color: var(--ink);
 }
@@ -530,16 +596,19 @@ h3 {
 .table-list a {
   display: block;
   text-decoration: none;
-  border-radius: 7px;
-  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  padding: 7px 10px;
   font: 13px/1.45 var(--mono);
   color: var(--muted);
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .table-list a[aria-current="true"] {
   background: var(--pill-active-bg);
-  color: #FFFFFF;
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
   font-weight: 700;
 }
 
@@ -644,7 +713,7 @@ tbody tr:last-child td {
   background: var(--surface);
   color: var(--aqua-bright);
   border: 1px solid var(--aqua-splash);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 7px 12px;
   z-index: 40;
 }
@@ -668,21 +737,22 @@ tbody tr:last-child td {
 }
 
 .network-controls button {
-  border: 1px solid rgba(94, 234, 212, 0.30);
-  color: var(--aqua-deep);
-  background: rgba(56, 189, 248, 0.11);
+  border: 1px solid rgba(133, 206, 209, 0.34);
+  color: var(--aqua-bright);
+  background: rgba(133, 206, 209, 0.13);
   border-radius: 999px;
   padding: 5px 12px;
   font-size: 12px;
   font-weight: 650;
   cursor: pointer;
-  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .network-controls button:hover {
   background: var(--pill-active-bg);
   border-color: var(--pill-active-border);
-  color: #FFFFFF;
+  color: var(--pill-active-ink);
+  box-shadow: var(--pill-active-shadow);
 }
 
 .captures {
@@ -699,8 +769,10 @@ tbody tr:last-child td {
 .capture-grid figure {
   margin: 0;
   background: var(--surface-glass);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
   border: 1px solid var(--edge);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: var(--shadow-card);
 }
@@ -717,7 +789,7 @@ tbody tr:last-child td {
 
 .capture-grid figcaption {
   font-size: 14px;
-  padding: 10px 13px;
+  padding: 11px 14px;
   color: var(--muted);
 }
 
@@ -736,8 +808,10 @@ tbody tr:last-child td {
 
 .spec-card {
   border: 1px solid var(--edge);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: var(--surface-glass);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
   padding: 20px 22px;
   box-shadow: var(--shadow-card);
   min-width: 0;
@@ -771,11 +845,11 @@ tbody tr:last-child td {
   display: inline-block;
   padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.11);
-  color: var(--aqua-deep);
+  background: rgba(133, 206, 209, 0.13);
+  color: var(--aqua-bright);
   font-size: 13px;
   font-weight: 620;
-  border: 1px solid rgba(94, 234, 212, 0.28);
+  border: 1px solid rgba(133, 206, 209, 0.34);
 }
 
 .spec-list {
@@ -795,22 +869,22 @@ tbody tr:last-child td {
 
 .req-id,
 .lang-badge {
-  font: 650 12px var(--mono);
-  background: rgba(245, 158, 11, 0.14);
+  font: 680 12px var(--mono);
+  background: var(--award-bg);
   color: var(--award-ink);
-  padding: 3px 8px;
-  border-radius: 6px;
-  border: 1px solid rgba(251, 191, 36, 0.36);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--award-border);
 }
 
 .spec-accept {
   margin-top: 6px;
   font-size: 13.5px;
   color: var(--ink);
-  background: rgba(99, 102, 241, 0.14);
-  padding: 8px 12px;
+  background: rgba(133, 206, 209, 0.10);
+  padding: 9px 13px;
   border-left: 3.5px solid var(--aqua-splash);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .spec-bullets {
@@ -836,14 +910,14 @@ tbody tr:last-child td {
 .module-card {
   border: 1px solid var(--edge);
   border-top: 3px solid var(--aqua-splash);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--surface-tint);
   padding: 15px 17px;
   min-width: 0;
 }
 
 .module-card:nth-child(even) {
-  border-top-color: var(--stellar-violet);
+  border-top-color: var(--accent-secondary);
 }
 
 .module-head {
@@ -887,14 +961,14 @@ tbody tr:last-child td {
 .code-block {
   margin: 12px 0;
   padding: 16px 18px;
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--navy-950);
   color: var(--ink-on-dark);
   font: 13px/1.6 var(--mono);
   overflow: auto;
   max-width: 100%;
-  border: 1px solid rgba(129, 140, 248, 0.34);
-  box-shadow: 0 12px 28px rgba(2, 5, 16, 0.56);
+  border: 1px solid rgba(133, 206, 209, 0.30);
+  box-shadow: 0 12px 28px rgba(2, 10, 16, 0.56);
 }
 
 .code-block code {
@@ -933,7 +1007,7 @@ tbody tr:last-child td {
   }
 
   .sections {
-    gap: 16px;
+    gap: 7px;
   }
 
   .view-head {
@@ -1001,13 +1075,13 @@ tbody tr:last-child td {
   }
 
   .sections {
-    justify-content: space-between;
-    gap: 10px;
+    gap: 6px;
   }
 
   .sections a {
     font-size: 13px;
-    padding: 10px 0 8px;
+    min-height: 34px;
+    padding: 6px 12px;
   }
 
   .view-head {
@@ -1054,7 +1128,8 @@ tbody tr:last-child td {
   }
 
   .graph-board {
-    padding: 8px 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
   }
 
   .node {
@@ -1078,6 +1153,7 @@ tbody tr:last-child td {
 
   .spec-card {
     padding: 15px 16px;
+    border-radius: 16px;
   }
 
   .module-meta {
@@ -1092,5 +1168,14 @@ tbody tr:last-child td {
   .code-block {
     font-size: 12px;
     padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

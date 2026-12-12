@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"enterprise": 5, "commercial": 4, "ai-games": 10, "creative-tools": 4, "university": 8}
+CATEGORIES = {"enterprise": 5, "commercial": 4, "ai-games": 12, "creative-tools": 4, "university": 8}
 
 
 @contextmanager
@@ -65,7 +65,7 @@ def check_pages(browser, url):
         expect(page.locator(f'.catalog-group[data-origin="{key}"]')).to_be_visible()
         expect(links).to_have_count(count)
         if key == "ai-games":
-            expect(links.first).to_have_attribute("href", "#case-one-life")
+            expect(links.first).to_have_attribute("href", "#case-soi-sorcery")
         expect(page.locator(".catalog-group:visible")).to_have_count(1)
         for target in links.evaluate_all("links => links.map(a => a.hash)"):
             links.locator(f'xpath=self::a[@href="{target}"]').click()
@@ -420,6 +420,183 @@ def check_mobile(browser, url):
     plain.close()
 
 
+def check_mission_control_and_motion(browser, url):
+    viewports = [
+        ("desktop", 1440, 900, False),
+        ("ipad-landscape", 1024, 768, False),
+        ("ipad-portrait", 768, 1024, False),
+        ("mobile-390", 390, 844, True),
+        ("mobile-320", 320, 780, True),
+    ]
+    routes = (
+        "#cover",
+        "#directory",
+        "#stack",
+        "#case-marine-guardian",
+        "#case-mustherd",
+        "#profile",
+        "#contact",
+    )
+
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, locale="th-TH", reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    hero_resp = page.request.get(url + "assets/hero/hero-mission.webp")
+    assert hero_resp.status == 200 and hero_resp.body()[8:12] == b"WEBP", hero_resp.status
+    for removed in ("hero-orbital.webp", "hero-aerospace.webp"):
+        removed_resp = page.request.get(url + f"assets/hero/{removed}")
+        assert removed_resp.status == 404, (removed, removed_resp.status)
+
+    page.goto(url, wait_until="domcontentloaded")
+    expect(page.locator("#themeDock")).to_have_count(0)
+    expect(page.locator('meta[name="theme-color"]')).to_have_attribute("content", "#06131B")
+    assert not page.evaluate("document.documentElement.hasAttribute('data-theme')")
+    expect(page.locator("#cover h1")).to_be_visible()
+
+    hero_loaded = page.evaluate(r"""async () => {
+        const el = document.querySelector('#cover.splash');
+        if (!el) return { ok: false, reason: 'missing-cover' };
+        const bg = [
+            getComputedStyle(el).backgroundImage,
+            getComputedStyle(el, '::before').backgroundImage,
+            getComputedStyle(el, '::after').backgroundImage,
+        ].join(' ');
+        const match = bg.match(/url\(["']?([^"')]*hero-mission\.webp[^"')]*)["']?\)/i);
+        if (!match) return { ok: false, reason: 'missing-mission-hero', bg };
+        const res = await fetch(match[1]);
+        if (res.status !== 200) return { ok: false, status: res.status, url: match[1] };
+        const img = new Image();
+        img.src = match[1];
+        await img.decode();
+        return { ok: img.naturalWidth > 0, width: img.naturalWidth, height: img.naturalHeight, url: match[1] };
+    }""")
+    assert hero_loaded["ok"], hero_loaded
+    assert not errors, errors
+    page.close()
+
+    for label, width, height, is_mobile in viewports:
+        page = browser.new_page(
+            viewport={"width": width, "height": height},
+            locale="th-TH",
+            is_mobile=is_mobile,
+            has_touch=is_mobile,
+            reduced_motion="reduce",
+        )
+        vp_errors = []
+        page.on("pageerror", lambda e: vp_errors.append(str(e)))
+
+        for route_hash in routes:
+            page.goto(url + route_hash, wait_until="domcontentloaded")
+            expect(page.locator("#themeDock")).to_have_count(0)
+            expect(page.locator('meta[name="theme-color"]')).to_have_attribute("content", "#06131B")
+            overflow = page.evaluate("({ sw: document.documentElement.scrollWidth, iw: innerWidth })")
+            assert overflow["sw"] <= overflow["iw"], (label, route_hash, overflow)
+
+            if label == "mobile-390" and route_hash in ("#cover", "#directory"):
+                for check_lang in ("th", "en"):
+                    page.locator(f'[data-lang="{check_lang}"]').click()
+                    metrics = page.evaluate("""() => {
+                        const links = [...document.querySelectorAll('.site-head nav a')];
+                        const langs = document.querySelector('.site-head .langs').getBoundingClientRect();
+                        const rects = links.map(a => a.getBoundingClientRect());
+                        return {
+                            count: rects.length,
+                            topSpread: Math.max(...rects.map(r => r.top)) - Math.min(...rects.map(r => r.top)),
+                            navRight: Math.max(...rects.map(r => r.right)),
+                            langsLeft: langs.left,
+                            sw: document.documentElement.scrollWidth,
+                            iw: innerWidth,
+                        };
+                    }""")
+                    assert metrics["count"] >= 4 and metrics["topSpread"] < 12, (label, route_hash, check_lang, metrics)
+                    assert metrics["navRight"] <= metrics["langsLeft"] - 2, (label, route_hash, check_lang, metrics)
+                    assert metrics["sw"] <= metrics["iw"], (label, route_hash, check_lang, metrics)
+                page.locator('[data-lang="th"]').click()
+
+        assert not vp_errors, (label, vp_errors)
+        page.close()
+
+    # Live bi-directional scroll-down AND scroll-up animation verification
+    motion = browser.new_page(
+        viewport={"width": 1440, "height": 900},
+        locale="th-TH",
+        reduced_motion="no-preference",
+    )
+    motion_errors = []
+    motion.on("pageerror", lambda e: motion_errors.append(str(e)))
+    motion.goto(url, wait_until="load")
+    assert motion.evaluate("document.documentElement.classList.contains('js-motion')"), "missing html.js-motion"
+    motion.wait_for_timeout(160)
+
+    def collect_entering_anims():
+        return motion.evaluate("""() => [...document.querySelectorAll('.reveal-ready.is-entering')]
+            .filter(el => !el.hidden && !el.closest('[hidden]'))
+            .flatMap(el =>
+                getComputedStyle(el).animationName
+                    .split(',')
+                    .map(s => s.trim())
+                    .filter(s => s && s !== 'none')
+            )""")
+
+    max_y = motion.evaluate("Math.max(0, document.documentElement.scrollHeight - window.innerHeight)")
+    assert max_y > 900, f"expected scrollable home/directory page, got max_y={max_y}"
+
+    down_steps = list(range(320, max_y, 320)) + [max_y]
+    down_anims = set()
+    saw_parallax = False
+    for y in down_steps:
+        motion.evaluate("(pos) => window.scrollTo({ top: pos, behavior: 'instant' })", y)
+        motion.wait_for_timeout(110)
+        down_anims.update(collect_entering_anims())
+        if y <= 700:
+            pvals = motion.evaluate("""() => {
+                const c = document.getElementById('cover');
+                return {
+                    p: parseFloat(c?.style.getPropertyValue('--hero-parallax') || '0'),
+                    bg: parseFloat(c?.style.getPropertyValue('--hero-bg-y') || '0'),
+                };
+            }""")
+            if pvals["p"] > 0 and pvals["bg"] > 0:
+                saw_parallax = True
+
+    assert saw_parallax, "expected --hero-parallax and --hero-bg-y to update on scroll"
+    assert "cosmicRevealUp" in down_anims, f"expected cosmicRevealUp on scroll down, got: {down_anims}"
+    assert "missionHeaderUp" in down_anims, f"expected missionHeaderUp on scroll down, got: {down_anims}"
+
+    motion.wait_for_timeout(260)
+    up_steps = list(range(max_y - 320, 0, -320)) + [0]
+    up_anims = set()
+    for y in up_steps:
+        motion.evaluate("(pos) => window.scrollTo({ top: pos, behavior: 'instant' })", y)
+        motion.wait_for_timeout(110)
+        up_anims.update(collect_entering_anims())
+
+    assert "cosmicRevealDown" in up_anims, f"expected cosmicRevealDown on scroll up, got: {up_anims}"
+    assert "missionHeaderDown" in up_anims, f"expected missionHeaderDown on scroll up, got: {up_anims}"
+
+    motion.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+    motion.wait_for_timeout(900)
+    stuck = motion.evaluate("""() => {
+        const bad = [];
+        for (const el of document.querySelectorAll('.reveal-ready')) {
+            if (el.hidden || el.closest('[hidden]')) continue;
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 && r.height === 0) continue;
+            if (r.top < window.innerHeight && r.bottom > 0) {
+                const op = parseFloat(getComputedStyle(el).opacity);
+                if (op < 0.9) {
+                    bad.push({ tag: el.tagName, cls: el.className, id: el.id, opacity: op, top: r.top, bottom: r.bottom });
+                }
+            }
+        }
+        return bad;
+    }""")
+    assert not stuck, f"stuck invisible elements at y=0: {stuck}"
+    assert not motion_errors, motion_errors
+    motion.close()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("url", nargs="?")
@@ -433,6 +610,7 @@ if __name__ == "__main__":
             check_design_guides(chromium, base)
             check_mustherd_diagrams(chromium, base)
             check_mobile(chromium, base)
+            check_mission_control_and_motion(chromium, base)
         finally:
             chromium.close()
-    print("Passed project routes, module descriptions, five original film excerpts, galleries, Thai mobile and no-JS evidence.")
+    print("Passed project routes, module descriptions, five original film excerpts, galleries, Thai mobile, Mission Control responsive + bi-directional motion and no-JS evidence.")

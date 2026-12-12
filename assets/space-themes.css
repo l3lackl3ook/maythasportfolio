@@ -1,0 +1,2280 @@
+/* ==========================================================================
+ * Maythas.tech — Permanent Mission Control Design System & Motion Choreography
+ * Official CI Anchor: Pantone 14-4812 TCX Aqua Splash (#85CED1 / rgb(133, 206, 209))
+ * Permanent Theme: Deep Maritime-Aerospace Slate (#06131B) + Frosted Glass (#0C1E2B)
+ *   + 44px Coordinate Blueprint Grid + Brushed Titanium (#D4E7EC) + Amber Telemetry (#F5C469)
+ *   + SpaceX Dragon Cupola Hero (assets/hero/hero-mission.webp)
+ * Zero purple / indigo / violet across every surface, state, and module.
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 1. PERMANENT MISSION CONTROL CI TOKENS (:root)
+ * -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* Pantone 14-4812 TCX Aqua Splash Core Tokens */
+  --pantone-aqua: #85CED1;
+  --pantone-aqua-rgb: 133, 206, 209;
+  --aqua-splash: #85CED1;
+  --aqua-bright: #BCE9EB;
+  --aqua-deep: #85CED1;
+  --aqua-deep-hover: #D4E7EC;
+  --aqua-wash: rgba(133, 206, 209, 0.13);
+  --aqua-tint: rgba(29, 140, 150, 0.22);
+  --aqua-glow: rgba(133, 206, 209, 0.40);
+
+  /* Bridge legacy accent tokens cleanly into Mission Control Aqua & Titanium */
+  --stellar-violet: #62B7BC;
+  --stellar-indigo: #1D8C96;
+  --accent-secondary: #D4E7EC;
+  --titanium: #D4E7EC;
+
+  /* Deep Maritime-Aerospace Slate & Frosted Command Deck Glass */
+  --paper: #06131B;
+  --surface: #0C1E2B;
+  --surface-glass: rgba(12, 30, 43, 0.84);
+  --surface-tint: #11293A;
+  --surface-hover: #153347;
+  --navy-950: #040D13;
+  --navy-900: #081823;
+  --navy-850: #0F2534;
+
+  /* High-Contrast Typography (WCAG AAA on Slate) */
+  --ink: #EDF8FA;
+  --muted: #9AC0CA;
+  --ink-on-dark: #F4FCFD;
+  --muted-on-dark: #B6D8E0;
+  --champagne: #F5C469;
+
+  /* Hairline Telemetry Borders */
+  --line: rgba(133, 206, 209, 0.22);
+  --line-strong: rgba(133, 206, 209, 0.48);
+  --line-hover: rgba(133, 206, 209, 0.74);
+
+  /* Deep Ocean-Teal Active Pills (#0E5E67 -> #177C86) with Luminous #85CED1 Rim */
+  --pill-active-bg: linear-gradient(135deg, #0E5E67 0%, #177C86 100%);
+  --pill-active-hover: linear-gradient(135deg, #126E78 0%, #1C8C97 100%);
+  --pill-active-ink: #F4FCFD;
+  --pill-active-num: #F5C469;
+  --pill-active-border: rgba(133, 206, 209, 0.82);
+  --pill-active-shadow:
+    0 8px 24px rgba(3, 14, 21, 0.54),
+    inset 0 1px 0 rgba(133, 206, 209, 0.78);
+
+  /* Primary CTA (Luminous Aqua Splash, WCAG AAA Contrast) */
+  --cta-bg: linear-gradient(135deg, #85CED1 0%, #A9E2E4 100%);
+  --cta-hover: linear-gradient(135deg, #9EE0E2 0%, #C6F1F3 100%);
+  --cta-ink: #04161E;
+  --cta-border: rgba(212, 231, 236, 0.72);
+  --cta-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 12px 32px rgba(133, 206, 209, 0.30);
+
+  /* Amber Telemetry Numerals & Award Accents */
+  --aurora-gold: #F5C469;
+  --aurora-coral: #85CED1;
+  --award-ink: #F5C469;
+  --award-bg: rgba(245, 196, 105, 0.13);
+  --award-border: rgba(245, 196, 105, 0.42);
+
+  /* Legacy Token Bridge */
+  --blue: var(--aqua-splash);
+  --warm: var(--aurora-gold);
+  --mint: var(--aqua-deep);
+  --panel: var(--surface);
+  --accent: var(--aqua-splash);
+
+  /* Elevated Frosted Glass Geometry & Aerospace Easing */
+  --shadow-card:
+    0 14px 36px rgba(2, 10, 16, 0.50),
+    inset 0 1px 0 rgba(212, 231, 236, 0.10);
+  --shadow-card-hover:
+    0 24px 52px rgba(2, 10, 16, 0.68),
+    0 0 0 1px rgba(133, 206, 209, 0.56),
+    0 0 34px rgba(133, 206, 209, 0.18);
+  --shadow-header: 0 14px 36px rgba(2, 10, 16, 0.62);
+  --ease-aerospace: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-hero: 26px;
+  --radius-card: 18px;
+  --radius-panel: 20px;
+  --radius-badge: 999px;
+  --radius-pill: 999px;
+
+  /* Component-Specific Surface Tokens */
+  --header-bg: rgba(6, 19, 27, 0.78);
+  --header-bg-scrolled: rgba(6, 19, 27, 0.92);
+  --header-border: rgba(133, 206, 209, 0.20);
+  --header-border-scrolled: rgba(133, 206, 209, 0.36);
+  --scroll-beam: linear-gradient(90deg, #177C86 0%, #85CED1 64%, #F5C469 100%);
+  --scroll-beam-glow:
+    0 0 14px rgba(133, 206, 209, 0.72),
+    0 0 26px rgba(245, 196, 105, 0.28);
+
+  --brand-mark-bg: linear-gradient(145deg, #13394B, #071924);
+  --brand-mark-border: rgba(133, 206, 209, 0.62);
+  --brand-mark-ink: #85CED1;
+  --brand-mark-shadow:
+    inset 0 1px 0 rgba(212, 231, 236, 0.28),
+    0 6px 18px rgba(18, 106, 115, 0.36);
+
+  --langs-bg: rgba(12, 30, 43, 0.88);
+  --spy-bg: rgba(8, 23, 33, 0.84);
+  --spy-border: rgba(133, 206, 209, 0.28);
+  --spy-shadow:
+    0 14px 36px rgba(2, 10, 16, 0.56),
+    inset 0 1px 0 rgba(212, 231, 236, 0.10);
+
+  --card-hover-bg: rgba(17, 41, 58, 0.90);
+  --card-backdrop: blur(18px);
+  --card-spotlight: radial-gradient(300px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(133, 206, 209, 0.16), rgba(29, 140, 150, 0.08) 46%, transparent 74%);
+  --card-top-bar: linear-gradient(90deg, #85CED1 0%, #D4E7EC 52%, #F5C469 100%);
+
+  --badge-bg: rgba(133, 206, 209, 0.13);
+  --badge-border: rgba(133, 206, 209, 0.34);
+  --badge-ink: #BCE9EB;
+
+  --code-bg: rgba(29, 140, 150, 0.18);
+  --code-border: rgba(133, 206, 209, 0.32);
+  --code-ink: #BCE9EB;
+
+  --icon-well-bg: linear-gradient(145deg, #0A1D2A, #143245);
+  --icon-well-border: rgba(133, 206, 209, 0.34);
+  --icon-well-shadow:
+    inset 0 1px 0 rgba(212, 231, 236, 0.14),
+    0 6px 14px rgba(2, 10, 16, 0.44);
+
+  --evidence-bg: linear-gradient(155deg, rgba(14, 35, 49, 0.88), rgba(7, 20, 29, 0.92));
+  --evidence-cell-bg: rgba(10, 26, 37, 0.86);
+  --stack-group-bg:
+    repeating-linear-gradient(90deg, rgba(133, 206, 209, 0.04) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(0deg, rgba(133, 206, 209, 0.04) 0 1px, transparent 1px 36px),
+    linear-gradient(160deg, rgba(14, 34, 48, 0.86), rgba(8, 21, 31, 0.92));
+
+  --media-bg: #051118;
+  --hover-tint: rgba(133, 206, 209, 0.16);
+
+  /* SpaceX Dragon Cupola Hero Artwork & Double-Hairline HUD Frame */
+  --hero-base-bg: #06131B;
+  --hero-image: url("hero/hero-mission.webp");
+  --hero-bg-pos: center right;
+  --hero-scrim-desktop: linear-gradient(100deg, rgba(6, 19, 27, 0.86) 0%, rgba(6, 19, 27, 0.56) 46%, rgba(6, 19, 27, 0.16) 76%, rgba(6, 19, 27, 0.10) 100%);
+  --hero-scrim-tablet: linear-gradient(180deg, rgba(6, 19, 27, 0.76) 0%, rgba(6, 19, 27, 0.42) 50%, rgba(6, 19, 27, 0.78) 100%);
+  --hero-scrim-mobile: linear-gradient(180deg, rgba(6, 19, 27, 0.78) 0%, rgba(6, 19, 27, 0.42) 52%, rgba(6, 19, 27, 0.80) 100%);
+  --hero-border: rgba(133, 206, 209, 0.34);
+  --hero-shadow:
+    0 32px 78px rgba(2, 10, 16, 0.78),
+    0 0 0 1px rgba(133, 206, 209, 0.24),
+    inset 0 0 0 5px rgba(6, 19, 27, 0.42),
+    inset 0 0 0 6px rgba(133, 206, 209, 0.28);
+
+  /* Mission Control Closing Contact Banner */
+  --contact-bg: linear-gradient(135deg, #06131B 0%, #0D2939 54%, #12394A 100%);
+  --contact-border: rgba(133, 206, 209, 0.38);
+  --contact-shadow:
+    0 28px 70px rgba(2, 10, 16, 0.72),
+    0 0 0 1px rgba(133, 206, 209, 0.16),
+    inset 0 0 0 5px rgba(6, 19, 27, 0.34),
+    inset 0 0 0 6px rgba(133, 206, 209, 0.20);
+}
+
+/* --------------------------------------------------------------------------
+ * 2. GLOBAL MISSION CONTROL CANVAS (44px COORDINATE BLUEPRINT GRID)
+ * -------------------------------------------------------------------------- */
+body {
+  background:
+    radial-gradient(ellipse 80% 520px at 82% -4%, rgba(133, 206, 209, 0.14), transparent 62%),
+    radial-gradient(ellipse 64% 460px at 10% 22%, rgba(29, 140, 150, 0.12), transparent 62%),
+    radial-gradient(ellipse 46% 340px at 86% 86%, rgba(245, 196, 105, 0.055), transparent 64%),
+    repeating-linear-gradient(90deg, rgba(133, 206, 209, 0.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(133, 206, 209, 0.045) 0 1px, transparent 1px 44px),
+    var(--paper);
+  background-size: auto, auto, auto, auto, auto, auto;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. GRAND BI-DIRECTIONAL SCROLL & ALL-PAGE MOTION CHOREOGRAPHY
+ *    GPU-composited transform & opacity only. Strictly gated under no-preference.
+ *    Never leaves transform set permanently on .is-visible so :hover & sticky work cleanly.
+ * -------------------------------------------------------------------------- */
+@keyframes cosmicRevealUp {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 74px, -36px) rotateX(6deg) scale(0.92);
+  }
+  72% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, -4px, 4px) rotateX(-0.8deg) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes cosmicRevealDown {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, -74px, -36px) rotateX(-6deg) scale(0.92);
+  }
+  72% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 4px, 4px) rotateX(0.8deg) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes missionHeaderUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 46px, 0) scale(0.96);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.004);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes missionHeaderDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -46px, 0) scale(0.96);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.004);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes missionHeaderRuleSweep {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.78;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes missionCardPulse {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24%, 0, 0) scaleX(0.28);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+  74% {
+    opacity: 0.78;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(24%, 0, 0) scaleX(0.45);
+  }
+}
+
+@keyframes missionHeroLaunchUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes missionHeroLaunchDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes missionHeroFeatureUp {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(24px, 38px, -28px) rotateY(-4deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1);
+  }
+}
+
+@keyframes missionHeroFeatureDown {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(24px, -38px, -28px) rotateY(-4deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1);
+  }
+}
+
+@keyframes cosmicPageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Telemetry Edge-Sweep Glint Layer on Cards */
+.cert-card,
+.notes-index a,
+.step-card,
+.platform-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.stack-pipe-card::before,
+.stack-tile::before,
+.ops-shot-card::before,
+.cert-card::before,
+.notes-index a::before,
+.step-card::before,
+.platform-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2.5px;
+  background: var(--card-top-bar);
+  box-shadow:
+    0 0 18px rgba(133, 206, 209, 0.72),
+    0 0 34px rgba(133, 206, 209, 0.34);
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: left center;
+  transition: opacity 240ms ease;
+}
+
+.project-item::before {
+  background: var(--card-top-bar);
+  box-shadow:
+    0 0 16px rgba(133, 206, 209, 0.65),
+    0 0 28px rgba(133, 206, 209, 0.28);
+  transform-origin: left center;
+}
+
+/* Dedicated Section Header Telemetry Accent Rule */
+:is(
+  .section-line,
+  .catalog-group > header,
+  #stack > h1,
+  .stack-intro,
+  .stack-block-head,
+  .stack-group-head,
+  .ops-evidence-head,
+  .ops-evidence-block > h2,
+  .mh-flow-head,
+  .atlas-title,
+  .case-intro,
+  .system-map > h2,
+  .architecture > h2,
+  .chart-report > h2,
+  #engineering h1,
+  .note > h1,
+  #journey h1,
+  .journey-head,
+  .section-header,
+  #contact h1
+) {
+  position: relative;
+}
+
+:is(
+  .section-line,
+  #stack > h1,
+  .stack-block-head,
+  .ops-evidence-head,
+  .ops-evidence-block > h2,
+  .mh-flow-head,
+  .atlas-title,
+  .system-map > h2,
+  .architecture > h2,
+  .chart-report > h2,
+  #engineering h1,
+  .note > h1,
+  #journey h1,
+  .journey-head,
+  .section-header,
+  #contact h1
+) {
+  padding-bottom: 11px;
+}
+
+.case-intro {
+  padding-top: 16px;
+}
+
+:is(
+  .section-line,
+  .catalog-group > header,
+  #stack > h1,
+  .stack-intro,
+  .stack-block-head,
+  .stack-group-head,
+  .ops-evidence-head,
+  .ops-evidence-block > h2,
+  .mh-flow-head,
+  .atlas-title,
+  .case-intro,
+  .system-map > h2,
+  .architecture > h2,
+  .chart-report > h2,
+  #engineering h1,
+  .note > h1,
+  #journey h1,
+  .journey-head,
+  .section-header,
+  #contact h1
+)[data-reveal-kind="header"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: min(148px, 38%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #85CED1 0%, #D4E7EC 58%, rgba(245, 196, 105, 0.65) 100%);
+  box-shadow: 0 0 14px rgba(133, 206, 209, 0.56);
+  transform-origin: left center;
+  transform: scaleX(1);
+  opacity: 0.78;
+  pointer-events: none;
+  transition: opacity 320ms ease, box-shadow 320ms ease;
+}
+
+:is(.catalog-group > header, .stack-group-head)[data-reveal-kind="header"]::after {
+  bottom: -1px;
+  width: min(200px, 46%);
+}
+
+.stack-intro[data-reveal-kind="header"]::after {
+  bottom: -8px;
+  width: min(168px, 34%);
+}
+
+.case-intro[data-reveal-kind="header"]::after {
+  top: 0;
+  bottom: auto;
+  width: 76px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 3D Aerospace Card & Module Glide (Down & Up) */
+  html.js-motion .reveal-ready.is-entering[data-reveal-from="below"] {
+    animation: cosmicRevealUp 780ms var(--ease-aerospace) var(--reveal-delay, 0ms) both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion .reveal-ready.is-entering[data-reveal-from="above"] {
+    animation: cosmicRevealDown 780ms var(--ease-aerospace) var(--reveal-delay, 0ms) both;
+    will-change: opacity, transform;
+  }
+
+  /* Aqua Splash Telemetry Edge-Sweep Glint on Entering Cards */
+  html.js-motion :is(
+    .project-item,
+    .stack-pipe-card,
+    .stack-tile,
+    .ops-shot-card,
+    .cert-card,
+    .notes-index a,
+    .step-card,
+    .platform-card
+  ).is-entering::before {
+    animation: missionCardPulse 780ms var(--ease-aerospace) var(--reveal-delay, 0ms) both;
+    will-change: opacity, transform;
+  }
+
+  /* Dedicated Section Header Telemetry Choreography */
+  html.js-motion .reveal-ready[data-reveal-kind="header"]:not(.is-visible)::after {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  html.js-motion .reveal-ready.is-entering[data-reveal-kind="header"][data-reveal-from="below"] {
+    animation: missionHeaderUp 640ms var(--ease-aerospace) var(--reveal-delay, 0ms) both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion .reveal-ready.is-entering[data-reveal-kind="header"][data-reveal-from="above"] {
+    animation: missionHeaderDown 640ms var(--ease-aerospace) var(--reveal-delay, 0ms) both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion .reveal-ready.is-entering[data-reveal-kind="header"]::after {
+    animation: missionHeaderRuleSweep 640ms var(--ease-aerospace) var(--reveal-delay, 0ms) both;
+    will-change: opacity, transform;
+  }
+
+  /* Hero Launch Entrance (Staggered GPU-Only Launch Reveal) */
+  html.js-motion #cover.splash.is-entering[data-reveal-from="below"],
+  html.js-motion #cover.splash.is-entering[data-reveal-from="above"] {
+    animation-duration: 900ms;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="below"] .intro .location {
+    animation: missionHeroLaunchUp 640ms var(--ease-aerospace) 0ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="below"] .intro h1 {
+    animation: missionHeroLaunchUp 660ms var(--ease-aerospace) 80ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="below"] .intro .job {
+    animation: missionHeroLaunchUp 640ms var(--ease-aerospace) 160ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="below"] .origin-shortcuts {
+    animation: missionHeroLaunchUp 600ms var(--ease-aerospace) 230ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="below"] .intro .primary {
+    animation: missionHeroLaunchUp 560ms var(--ease-aerospace) 300ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="below"] .feature {
+    animation: missionHeroFeatureUp 680ms var(--ease-aerospace) 180ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="above"] .intro .location {
+    animation: missionHeroLaunchDown 640ms var(--ease-aerospace) 0ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="above"] .intro h1 {
+    animation: missionHeroLaunchDown 660ms var(--ease-aerospace) 80ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="above"] .intro .job {
+    animation: missionHeroLaunchDown 640ms var(--ease-aerospace) 160ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="above"] .origin-shortcuts {
+    animation: missionHeroLaunchDown 600ms var(--ease-aerospace) 230ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="above"] .intro .primary {
+    animation: missionHeroLaunchDown 560ms var(--ease-aerospace) 300ms both;
+    will-change: opacity, transform;
+  }
+
+  html.js-motion #cover.splash.is-entering[data-reveal-from="above"] .feature {
+    animation: missionHeroFeatureDown 680ms var(--ease-aerospace) 180ms both;
+    will-change: opacity, transform;
+  }
+
+  /* Continuous Scroll Depth Parallax (GPU Transform Only — Zero Layout Reflow) */
+  html.js-motion .splash .feature {
+    transform: translate3d(0, var(--hero-parallax, 0px), 0);
+    transition: transform 95ms linear;
+    will-change: transform;
+  }
+
+  html.js-motion #cover.splash::before {
+    transform: translate3d(0, var(--hero-bg-y, 0px), 0);
+    transition: transform 110ms linear;
+    will-change: transform;
+  }
+
+  /* Active Section Telemetry Highlight (Both Scrolling Down & Up) */
+  html.js-motion :is(
+    #cover,
+    .catalog-group,
+    .stack-pipelines,
+    .stack-group,
+    .ops-evidence-block,
+    .screen-atlas,
+    .system-map,
+    .architecture,
+    .mh-systemflow,
+    .chart-report,
+    #profile,
+    #engineering,
+    #journey,
+    #journey-timeline,
+    #journey-credentials,
+    #contact
+  ) {
+    transition:
+      border-color 460ms var(--ease-aerospace),
+      box-shadow 540ms var(--ease-aerospace);
+  }
+
+  html.js-motion :is(
+    .stack-group,
+    .ops-evidence-block,
+    #profile
+  ).is-section-active {
+    border-color: rgba(133, 206, 209, 0.58);
+    box-shadow:
+      var(--shadow-card),
+      0 0 38px rgba(133, 206, 209, 0.16),
+      inset 0 1px 0 rgba(133, 206, 209, 0.28);
+  }
+
+  html.js-motion #contact.is-section-active {
+    border-color: rgba(133, 206, 209, 0.62);
+    box-shadow:
+      var(--contact-shadow),
+      0 0 42px rgba(133, 206, 209, 0.20);
+  }
+
+  html.js-motion .stack-pipelines.is-section-active {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  html.js-motion .stack-pipelines.is-section-active .stack-pipe-card {
+    border-color: rgba(133, 206, 209, 0.34);
+  }
+
+  html.js-motion #cover.splash.is-section-active {
+    border-color: rgba(133, 206, 209, 0.48);
+  }
+
+  html.js-motion .catalog-group.is-section-active > header {
+    border-bottom-color: var(--line-strong);
+  }
+
+  html.js-motion .catalog-group.is-section-active h3::before {
+    box-shadow:
+      0 0 0 5px rgba(133, 206, 209, 0.22),
+      0 0 18px rgba(133, 206, 209, 0.72);
+  }
+
+  html.js-motion :is(
+    .catalog-group,
+    .stack-pipelines,
+    .stack-group,
+    .ops-evidence-block,
+    .screen-atlas,
+    .system-map,
+    .architecture,
+    .chart-report,
+    #engineering,
+    #journey,
+    #journey-timeline,
+    #journey-credentials
+  ).is-section-active [data-reveal-kind="header"]::after {
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(133, 206, 209, 0.76);
+  }
+
+  html.js-motion .mh-systemflow.is-section-active .mh-flow-board {
+    border-color: rgba(133, 206, 209, 0.68);
+    box-shadow:
+      var(--shadow-card),
+      0 0 38px rgba(133, 206, 209, 0.16);
+  }
+
+  /* Upgraded Route Page Transition */
+  html.js-motion .page-entering {
+    animation: cosmicPageEnter 460ms var(--ease-aerospace) both;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 4. HEADER, BRAND MARK, SCROLL LASER BEAM & ACTIVE NAVIGATION
+ * -------------------------------------------------------------------------- */
+.site-head {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+}
+
+.site-head::after {
+  background: var(--scroll-beam);
+  box-shadow: var(--scroll-beam-glow);
+}
+
+.site-head.is-scrolled {
+  background: var(--header-bg-scrolled);
+  border-bottom-color: var(--header-border-scrolled);
+}
+
+.brand-mark {
+  background: var(--brand-mark-bg);
+  border: 1px solid var(--brand-mark-border);
+  box-shadow: var(--brand-mark-shadow);
+  color: var(--brand-mark-ink);
+  border-radius: 8px 8px 8px 3px;
+}
+
+.site-head nav a:hover {
+  color: var(--ink);
+  background: var(--hover-tint);
+}
+
+.site-head nav a[aria-current="page"] {
+  color: var(--pill-active-ink);
+  background: var(--pill-active-bg);
+  border: 1px solid var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+.langs {
+  background: var(--langs-bg);
+  border-color: var(--line);
+}
+
+.langs button:hover:not([aria-pressed="true"]) {
+  color: var(--ink);
+  background: var(--hover-tint);
+}
+
+.langs [aria-pressed="true"] {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  box-shadow: var(--pill-active-shadow);
+}
+
+/* --------------------------------------------------------------------------
+ * 5. SPACEX DRAGON CUPOLA HERO BANNER (#cover.splash) & 3D SHOWCASE CAROUSEL
+ * -------------------------------------------------------------------------- */
+#cover.splash {
+  min-height: clamp(470px, 44vw, 620px);
+  scroll-margin-top: 112px;
+  border: 1px solid var(--hero-border);
+  border-radius: var(--radius-hero);
+  background-color: var(--hero-base-bg);
+  background-image: var(--hero-scrim-desktop), var(--hero-image);
+  background-size: cover, cover;
+  background-position: center, var(--hero-bg-pos);
+  background-repeat: no-repeat, no-repeat;
+  box-shadow: var(--hero-shadow);
+}
+
+#cover.splash::before {
+  background:
+    radial-gradient(ellipse 48% 54% at 84% 24%, rgba(133, 206, 209, 0.20), transparent 64%),
+    radial-gradient(ellipse 40% 44% at 14% 88%, rgba(29, 140, 150, 0.14), transparent 64%),
+    radial-gradient(ellipse 30% 34% at 62% 78%, rgba(245, 196, 105, 0.06), transparent 64%);
+  opacity: 0.78;
+  animation: none;
+}
+
+#cover.splash::after {
+  background:
+    radial-gradient(380px circle at var(--spot-x, 82%) var(--spot-y, 26%), rgba(133, 206, 209, 0.16), rgba(29, 140, 150, 0.06) 44%, transparent 72%),
+    repeating-linear-gradient(90deg, rgba(133, 206, 209, 0.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(133, 206, 209, 0.045) 0 1px, transparent 1px 44px);
+  background-size: auto;
+}
+
+.location,
+.intro .location {
+  color: var(--aqua-deep);
+}
+
+.splash .location,
+#contact .location {
+  color: var(--aurora-gold);
+}
+
+.location::before {
+  background: linear-gradient(90deg, var(--aqua-splash), var(--aqua-bright));
+}
+
+.intro h1 {
+  text-shadow: 0 4px 26px rgba(2, 8, 12, 0.62);
+}
+
+.intro h1 span {
+  color: var(--aqua-splash);
+  text-shadow:
+    0 0 28px rgba(133, 206, 209, 0.68),
+    0 0 54px rgba(133, 206, 209, 0.30);
+}
+
+.intro .job {
+  color: var(--muted-on-dark);
+  text-shadow: 0 2px 14px rgba(2, 8, 12, 0.56);
+}
+
+.origin-shortcuts a {
+  border: 1px solid rgba(133, 206, 209, 0.34);
+  background: rgba(6, 18, 25, 0.74);
+  color: var(--ink-on-dark);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.origin-shortcuts a:hover {
+  background: rgba(133, 206, 209, 0.22);
+  border-color: var(--aqua-splash);
+  box-shadow: 0 6px 20px rgba(133, 206, 209, 0.22);
+  color: #FFFFFF;
+}
+
+.primary {
+  border: 1px solid var(--cta-border);
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  box-shadow: var(--cta-shadow);
+}
+
+.primary:hover {
+  background: var(--cta-hover);
+  color: var(--cta-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 14px 36px rgba(133, 206, 209, 0.42);
+}
+
+/* Featured 3D Carousel inside Hero */
+.feature-window {
+  border: 1px solid rgba(133, 206, 209, 0.48);
+  border-radius: calc(var(--radius-card) + 2px);
+  background: linear-gradient(145deg, rgba(133, 206, 209, 0.30), rgba(8, 22, 32, 0.94) 18%, rgba(4, 12, 18, 0.98) 84%, rgba(133, 206, 209, 0.24));
+  box-shadow:
+    0 24px 54px rgba(2, 10, 16, 0.72),
+    0 0 38px rgba(133, 206, 209, 0.16);
+}
+
+.feature-window:has([data-depth]) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.feature-slide[data-depth] {
+  border: 1px solid rgba(133, 206, 209, 0.52);
+  border-radius: var(--radius-card);
+  background: linear-gradient(145deg, rgba(133, 206, 209, 0.32), rgba(8, 23, 33, 0.95) 18%, rgba(4, 12, 18, 0.98) 84%, rgba(29, 140, 150, 0.30));
+  box-shadow:
+    0 22px 50px rgba(2, 10, 16, 0.72),
+    0 0 32px rgba(133, 206, 209, 0.18);
+}
+
+.feature-slide[data-depth="front"]:hover {
+  border-color: var(--aqua-bright);
+}
+
+.feature-slide img,
+.feature-slide[data-depth] img {
+  background: #040D13;
+  border-radius: calc(var(--radius-card) - 4px);
+}
+
+.feature-switch {
+  border: 1px solid rgba(133, 206, 209, 0.30);
+  background: rgba(6, 19, 27, 0.82);
+}
+
+.feature-switch button:hover:not([aria-pressed="true"]) {
+  color: #FFFFFF;
+  background: rgba(133, 206, 209, 0.18);
+}
+
+.feature-switch button[aria-pressed="true"] {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border: 1px solid var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+.splash .feature-notes {
+  justify-self: center;
+  max-width: min(100%, 540px);
+  min-height: auto;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(133, 206, 209, 0.24);
+  background: rgba(6, 19, 27, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #EDF8FA;
+  box-shadow: 0 8px 22px rgba(2, 10, 16, 0.44);
+}
+
+/* --------------------------------------------------------------------------
+ * 6. SECTION RHYTHM, SCROLL-SPY BAR & FILTERS
+ * -------------------------------------------------------------------------- */
+.catalog,
+.collection,
+.about,
+.case-page {
+  padding-block: clamp(36px, 4.8vw, 72px);
+}
+
+.splash + .catalog {
+  padding-top: clamp(12px, 1.8vw, 24px);
+}
+
+.catalog-group + .catalog-group {
+  margin-top: clamp(36px, 4.6vw, 60px);
+}
+
+.project-total {
+  border: 1px solid var(--award-border);
+  background: var(--award-bg);
+  color: var(--award-ink);
+}
+
+.cosmic-section-spy {
+  border: 1px solid var(--spy-border);
+  background: var(--spy-bg);
+  box-shadow: var(--spy-shadow);
+}
+
+.cosmic-spy-pill:hover:not([aria-current="true"]) {
+  color: var(--ink);
+  background: var(--hover-tint);
+  border-color: var(--line-strong);
+}
+
+.cosmic-spy-pill[aria-current="true"] {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+.cosmic-spy-num {
+  color: var(--aurora-gold);
+}
+
+.cosmic-spy-pill[aria-current="true"] .cosmic-spy-num {
+  color: var(--pill-active-num);
+}
+
+.filters a {
+  background: var(--surface-glass);
+  border-color: var(--line);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.filters a:hover {
+  background: var(--hover-tint);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.filters a[aria-current] {
+  color: var(--pill-active-ink);
+  background: var(--pill-active-bg);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+.filters a[aria-current]:hover {
+  background: var(--pill-active-hover);
+  border-color: var(--pill-active-border);
+  color: var(--pill-active-ink);
+}
+
+/* --------------------------------------------------------------------------
+ * 7. PROJECT DIRECTORY CARDS (EQUAL-HEIGHT ALIGNMENT) & CATALOG HEADERS
+ * -------------------------------------------------------------------------- */
+.catalog-group h3::before {
+  background: linear-gradient(135deg, var(--aqua-splash), var(--accent-secondary));
+  box-shadow: 0 0 0 4px var(--aqua-wash), 0 0 12px var(--aqua-glow);
+  transition: box-shadow 360ms var(--ease-aerospace);
+}
+
+.project-list {
+  align-items: stretch;
+  gap: 20px;
+}
+
+.project-item {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card);
+  background: var(--surface-glass);
+  border-color: var(--line);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.project-item::after {
+  background: var(--card-spotlight);
+}
+
+.project-item:hover {
+  border-color: var(--line-hover);
+  background: var(--card-hover-bg);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.project-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  flex-shrink: 0;
+  background: var(--media-bg);
+}
+
+.item-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.project-kind,
+.case-intro .project-kind {
+  border-radius: var(--radius-badge);
+  border: 1px solid var(--badge-border);
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+}
+
+.project-item:hover .item-copy strong {
+  color: var(--aqua-deep);
+}
+
+.project-item i {
+  border-right-color: var(--aqua-deep);
+  border-top-color: var(--aqua-deep);
+}
+
+.project-item:hover i {
+  border-color: var(--aqua-splash);
+}
+
+/* --------------------------------------------------------------------------
+ * 8. CASE STUDIES, GALLERIES, EVIDENCE BLOCKS, PROFILE, ACCORDIONS & LINKS
+ * -------------------------------------------------------------------------- */
+.case-hero {
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.16fr);
+  gap: clamp(24px, 3.6vw, 48px);
+  align-items: start;
+}
+
+.one-fact {
+  border-radius: var(--radius-card);
+  border-left-color: var(--aurora-gold);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.module-link {
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+}
+
+.module-link:hover {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+.case-media {
+  border-radius: var(--radius-panel);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.shot-frame img {
+  border-color: var(--line);
+  background: var(--media-bg);
+  box-shadow: var(--shadow-card);
+}
+
+.gallery-chapters button {
+  background: var(--surface-tint);
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.gallery-chapters button:hover:not([aria-pressed="true"]) {
+  color: var(--ink);
+  background: var(--hover-tint);
+  border-color: var(--line-strong);
+}
+
+.gallery-chapters button[aria-pressed="true"] {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+.gallery-selector button {
+  background: var(--media-bg);
+}
+
+.gallery-selector button[aria-pressed="true"] {
+  border-color: var(--aqua-splash);
+  outline: 2px solid var(--aqua-deep);
+  box-shadow: 0 0 14px var(--aqua-glow);
+}
+
+.ops-evidence-block {
+  border-radius: var(--radius-panel);
+  border-color: var(--line);
+  background: var(--evidence-bg);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.ops-evidence-block::before {
+  background: var(--card-top-bar);
+}
+
+.ops-evidence-block .ops-eyebrow,
+.ops-evidence-block .ops-kicker {
+  border: 1px solid var(--award-border);
+  background: var(--award-bg);
+  color: var(--award-ink);
+  border-radius: var(--radius-badge);
+}
+
+.ops-evidence-block dl > div {
+  border-radius: var(--radius-card);
+  border-left-color: var(--aqua-splash);
+  background: var(--evidence-cell-bg);
+}
+
+.ops-evidence-block code,
+.deep-body code {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  color: var(--code-ink);
+}
+
+.ops-shot-card,
+.ops-shot-grid > figure,
+.ops-shot-grid > a,
+.guide-quad-card,
+.guide-quad-grid > figure,
+.guide-quad-grid > a {
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.ops-shot-card::after,
+.ops-shot-grid > figure::after,
+.ops-shot-grid > a::after,
+.guide-quad-card::after,
+.guide-quad-grid > figure::after,
+.guide-quad-grid > a::after {
+  background: var(--card-spotlight);
+}
+
+.ops-shot-card img,
+.ops-shot-grid img,
+.guide-quad-card img,
+.guide-quad-grid img {
+  background: var(--media-bg);
+}
+
+.guide-lang-badge {
+  border-radius: var(--radius-badge);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--badge-ink);
+}
+
+.case-flow,
+.deep,
+.study-note,
+.extra-certs-bar,
+.step-card,
+.case-row,
+.notes-index a,
+.cert-card,
+.platform-card,
+.atlas-tile,
+.film-player,
+.tm-phone {
+  border-radius: var(--radius-card);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.case-flow li::before {
+  color: var(--award-ink);
+  background: var(--award-bg);
+  border-color: var(--award-border);
+}
+
+.stack-pill,
+.stack-chip,
+.flow-node,
+.step-badge,
+.update-chip {
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+  border: 1px solid var(--badge-border);
+  border-radius: var(--radius-badge);
+}
+
+.stack-chip.core,
+.step-badge.Now {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+.system-map dl > div {
+  border-radius: var(--radius-card);
+  border-top-color: var(--aqua-splash);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.system-map dl > div:nth-child(even) {
+  border-top-color: var(--accent-secondary);
+}
+
+.work-origin,
+.step-card {
+  border-left-color: var(--aqua-splash);
+}
+
+.tech-grid {
+  border-radius: var(--radius-card);
+}
+
+.atlas-sort {
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+}
+
+.atlas-sort:hover,
+.atlas-sort:focus-visible {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+}
+
+/* Deep Space Orbital Blueprint Card (Workflow Model) */
+.workflow-model {
+  color: var(--ink-on-dark);
+  background:
+    radial-gradient(ellipse at 76% 24%, rgba(133, 206, 209, 0.24) 0%, transparent 58%),
+    radial-gradient(ellipse at 20% 82%, rgba(29, 140, 150, 0.18) 0%, transparent 58%),
+    linear-gradient(145deg, #0A2230, #05121B);
+}
+
+.workflow-model::before {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 28px, rgba(133, 206, 209, 0.12) 29px 30px),
+    repeating-linear-gradient(90deg, transparent 0 28px, rgba(133, 206, 209, 0.12) 29px 30px);
+}
+
+.workflow-caption {
+  color: var(--aurora-gold);
+}
+
+.workflow-model li {
+  border: 1px solid rgba(133, 206, 209, 0.28);
+  border-left: 3px solid #85CED1;
+  background: linear-gradient(105deg, rgba(12, 30, 43, 0.92), rgba(5, 16, 24, 0.96));
+}
+
+.workflow-model li:nth-child(2) {
+  border-left-color: #D4E7EC;
+}
+
+.workflow-model li:nth-child(3) {
+  border-left-color: #F5C469;
+}
+
+.workflow-hero {
+  border-color: rgba(133, 206, 209, 0.34);
+}
+
+.workflow-links a:is(:hover, :focus-visible) {
+  border-color: var(--line-hover);
+  background: var(--hover-tint);
+  color: var(--ink);
+}
+
+.film-choices a:hover {
+  background: var(--hover-tint);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.film-choices [aria-current] {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+/* Refined #profile.about Mission Control Glass Presentation Card */
+#profile.about {
+  margin-block: clamp(24px, 4vw, 52px);
+  padding: clamp(28px, 4vw, 54px);
+  gap: clamp(24px, 4vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-hero);
+  background:
+    radial-gradient(ellipse 62% 72% at 92% 14%, rgba(133, 206, 209, 0.12), transparent 62%),
+    radial-gradient(ellipse 46% 58% at 8% 88%, rgba(29, 140, 150, 0.10), transparent 64%),
+    linear-gradient(150deg, rgba(12, 30, 43, 0.88), rgba(6, 19, 27, 0.94));
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+  box-shadow: var(--shadow-card);
+}
+
+.about > img,
+#profile.about > img {
+  border-radius: 24px;
+  border: 1px solid rgba(133, 206, 209, 0.56);
+  box-shadow:
+    0 0 0 4px rgba(6, 19, 27, 0.60),
+    0 0 0 5px rgba(133, 206, 209, 0.28),
+    12px 12px 0 -4px var(--aqua-tint),
+    var(--shadow-card);
+}
+
+.about nav a {
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--badge-ink);
+}
+
+.about nav a:hover {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+.notes-index a:hover strong {
+  color: var(--aqua-deep);
+}
+
+.case-row .case-key {
+  background: var(--badge-bg);
+  border-color: var(--badge-border);
+  color: var(--badge-ink);
+}
+
+.case-row .case-key.res {
+  background: var(--award-bg);
+  border-color: var(--award-border);
+  color: var(--award-ink);
+}
+
+.cert-thumb img {
+  background: var(--media-bg);
+}
+
+.section-label {
+  color: var(--award-ink);
+}
+
+/* Tiger MALA Interactive LINE Bot Phone */
+.tm-langs button[aria-pressed="true"],
+.tm-send {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+}
+
+.tm-chips button {
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+  border-color: var(--badge-border);
+}
+
+.tm-chips button:hover {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+}
+
+.tm-log > div.me {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+}
+
+/* --------------------------------------------------------------------------
+ * 9. TECH STACK SHOWCASE (#stack — Overrides stack-showcase.css)
+ * -------------------------------------------------------------------------- */
+.stack-metric {
+  border-radius: var(--radius-card);
+  border-left-color: var(--aqua-splash);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.stack-metric:nth-child(2) {
+  border-left-color: var(--accent-secondary);
+}
+
+.stack-metric:nth-child(3) {
+  border-left-color: var(--aurora-gold);
+}
+
+.stack-eyebrow {
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--badge-ink);
+  border-radius: var(--radius-badge);
+}
+
+.stack-eyebrow::before {
+  background: linear-gradient(135deg, var(--aqua-splash), var(--aurora-gold));
+  box-shadow: 0 0 10px var(--aqua-glow);
+}
+
+.stack-pipe-card {
+  border-radius: var(--radius-panel);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.stack-pipe-card::after {
+  background: var(--card-spotlight);
+}
+
+.stack-pipe-num {
+  color: var(--award-ink);
+  border-color: var(--award-border);
+  background: var(--award-bg);
+  border-radius: var(--radius-badge);
+}
+
+.stack-pipe-step:not(:last-child)::after {
+  border-right-color: var(--aqua-deep);
+  border-top-color: var(--aqua-deep);
+}
+
+.stack-pipe-chip {
+  border-color: var(--line);
+  background: var(--surface-tint);
+}
+
+.stack-pipe-chip:hover {
+  border-color: var(--line-hover);
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-card);
+}
+
+.stack-pipe-icon,
+.stack-tile-badge {
+  background: var(--icon-well-bg);
+  border: 1px solid var(--icon-well-border);
+  box-shadow: var(--icon-well-shadow);
+}
+
+.stack-group {
+  border-radius: var(--radius-panel);
+  border-color: var(--line);
+  background: var(--stack-group-bg);
+  background-size: auto, auto, auto;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.stack-group-index {
+  color: var(--award-ink);
+}
+
+.stack-group-count {
+  color: var(--badge-ink);
+  border-color: var(--badge-border);
+  background: var(--badge-bg);
+}
+
+.stack-tile {
+  border-radius: var(--radius-card);
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.stack-tile::after {
+  background: var(--card-spotlight);
+}
+
+.stack-tile:hover {
+  border-color: var(--line-hover);
+  background: var(--card-hover-bg);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.stack-tile:hover .stack-tile-badge {
+  border-color: var(--aqua-splash);
+  box-shadow:
+    inset 0 1px 0 rgba(212, 231, 236, 0.24),
+    0 0 18px var(--aqua-glow);
+}
+
+/* --------------------------------------------------------------------------
+ * 10. MODULE STYLESHEET OVERRIDES (links.css, systemflow.css, internship-work.css, roster-links.css)
+ *     High specificity (`html ...`) guarantees override even when late-loaded.
+ * -------------------------------------------------------------------------- */
+html .design-links {
+  border-radius: var(--radius-card);
+  border-color: var(--line);
+  border-left: 4px solid var(--aqua-splash);
+  background: var(--surface-glass);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+html .design-links a {
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--badge-ink);
+}
+
+html .design-links a:hover {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+html .report-figures figure {
+  border-radius: var(--radius-card);
+  background: var(--surface-glass);
+  border-color: var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+html .report-figures a,
+html .refuss-sheets .shot-frame img,
+html .project-item[href="#case-refuss"] > img {
+  background: var(--media-bg);
+}
+
+html .iw-report {
+  --iw-border: var(--line);
+  --iw-highlight: var(--aqua-deep);
+  --iw-accent: var(--aqua-splash);
+}
+
+html .iw-report .iw-links a,
+html .iw-report .iw-links a:visited {
+  background: var(--badge-bg);
+  border-color: var(--badge-border);
+  color: var(--badge-ink);
+}
+
+html .iw-report .iw-links a:hover {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  border-color: var(--pill-active-border);
+  box-shadow: var(--pill-active-shadow);
+}
+
+html .iw-photo {
+  background: var(--media-bg);
+  border-radius: var(--radius-card);
+}
+
+html .iw-runbook {
+  border-radius: var(--radius-card);
+}
+
+html #case-ootd .ootd-tester-links a {
+  border-radius: var(--radius-card);
+}
+
+html #case-ootd .ootd-tester-links a:hover,
+html #case-ootd .ootd-tester-links a:focus-visible {
+  color: var(--aqua-deep);
+}
+
+html #case-ootd .ootd-tester-links img {
+  background: var(--media-bg);
+}
+
+/* Mustherd Systemflow Diagram — Mission Control Slate & Aqua Splash */
+html .mh-systemflow {
+  --mh-navy: #06141D;
+  --mh-panel: #0D2230;
+  --mh-fg: #EDF8FA;
+  --mh-text: #C0DCE4;
+  --mh-mute: #92B8C3;
+  --mh-wire: rgba(133, 206, 209, 0.62);
+}
+
+html .mh-flow-logo {
+  color: var(--aqua-splash);
+  background: var(--icon-well-bg);
+  border-color: var(--icon-well-border);
+}
+
+html .mh-flow-board {
+  border-color: var(--line-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+html .mh-controls {
+  background: var(--navy-900);
+  border-bottom-color: var(--line);
+}
+
+html .mh-controls label:hover {
+  background: var(--hover-tint);
+  color: var(--mh-fg);
+}
+
+html #mh-tab-campaign:checked ~ .mh-controls [for="mh-tab-campaign"],
+html #mh-tab-roles:checked ~ .mh-controls [for="mh-tab-roles"],
+html #mh-tab-data:checked ~ .mh-controls [for="mh-tab-data"] {
+  color: var(--pill-active-ink);
+  background: var(--pill-active-bg);
+  box-shadow: var(--pill-active-shadow);
+}
+
+html #mh-tab-campaign:focus-visible ~ .mh-controls [for="mh-tab-campaign"],
+html #mh-tab-roles:focus-visible ~ .mh-controls [for="mh-tab-roles"],
+html #mh-tab-data:focus-visible ~ .mh-controls [for="mh-tab-data"] {
+  outline: 2.5px solid var(--aqua-splash);
+}
+
+html .mh-panel {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(133, 206, 209, 0.04) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(0deg, rgba(133, 206, 209, 0.04) 0 1px, transparent 1px 36px);
+  background-size: auto;
+}
+
+html .mh-panel-title > .mh-symbol {
+  color: var(--aqua-deep);
+}
+
+html .mh-access {
+  --mh-accent: #85CED1;
+  --mh-tint: #0E2A36;
+}
+
+html .mh-discover {
+  --mh-accent: #62B7BC;
+  --mh-tint: #0B232D;
+}
+
+html .mh-campaign {
+  --mh-accent: #F5C469;
+  --mh-tint: #262216;
+}
+
+html .mh-step,
+html .mh-lane,
+html .mh-result,
+html .mh-feed {
+  border-color: var(--line);
+  border-radius: var(--radius-card);
+}
+
+html .mh-lane {
+  background: linear-gradient(180deg, var(--mh-tint), var(--mh-panel) 84px);
+}
+
+html .mh-lane > h4 {
+  border-bottom-color: var(--line);
+}
+
+html .mh-lane li {
+  border-left-color: var(--line-strong);
+}
+
+html .mh-feed {
+  --mh-accent: var(--aqua-deep);
+  --mh-tint: var(--aqua-wash);
+  background: var(--mh-panel);
+}
+
+html .mh-confluence {
+  border-top-color: var(--line);
+}
+
+html .mh-result {
+  border-color: var(--award-border);
+  background: linear-gradient(135deg, var(--award-bg), var(--mh-panel));
+}
+
+html .mh-result > .mh-symbol {
+  color: var(--award-ink);
+}
+
+/* --------------------------------------------------------------------------
+ * 11. CLOSING MISSION CONTROL CONTACT BANNER, FOOTER & LIGHTBOX VIEWER
+ * -------------------------------------------------------------------------- */
+#contact {
+  border: 1px solid var(--contact-border);
+  border-radius: var(--radius-hero);
+  background: var(--contact-bg);
+  box-shadow: var(--contact-shadow);
+}
+
+#contact::before {
+  background:
+    radial-gradient(ellipse 52% 60% at 84% 24%, rgba(133, 206, 209, 0.22), transparent 64%),
+    radial-gradient(ellipse 46% 52% at 14% 84%, rgba(29, 140, 150, 0.18), transparent 66%),
+    radial-gradient(ellipse 30% 34% at 52% 16%, rgba(245, 196, 105, 0.09), transparent 64%);
+}
+
+.contact-links a {
+  border: 1px solid rgba(133, 206, 209, 0.34);
+  background: rgba(6, 19, 27, 0.78);
+  color: var(--ink-on-dark);
+}
+
+.contact-links a:not(.primary)::after {
+  color: var(--aqua-splash);
+}
+
+.contact-links a:hover {
+  border-color: var(--aqua-splash);
+  background: rgba(133, 206, 209, 0.20);
+  box-shadow: 0 8px 22px rgba(133, 206, 209, 0.22);
+  color: #FFFFFF;
+}
+
+.contact-links a.primary {
+  color: var(--cta-ink);
+  background: var(--cta-bg);
+  border-color: var(--cta-border);
+}
+
+.contact-links a.primary:hover {
+  background: var(--cta-hover);
+  border-color: #D4E7EC;
+  color: var(--cta-ink);
+}
+
+footer {
+  padding: clamp(24px, 3.2vw, 34px) 0 clamp(28px, 4vw, 44px);
+}
+
+/* Lightbox Theater Viewer */
+.evidence-viewer {
+  border: 1px solid rgba(133, 206, 209, 0.42);
+  border-radius: var(--radius-panel);
+  background: #06131B;
+  box-shadow:
+    0 32px 90px rgba(2, 10, 16, 0.88),
+    0 0 38px rgba(133, 206, 209, 0.16);
+}
+
+.evidence-viewer::backdrop {
+  background: rgba(3, 10, 15, 0.88);
+}
+
+.evidence-viewer button,
+.viewer-note a {
+  border-color: rgba(133, 206, 209, 0.30);
+  background: #0C1E2B;
+  color: #EDF8FA;
+}
+
+.evidence-viewer button:hover,
+.viewer-note a:hover {
+  background: #153347;
+  border-color: var(--aqua-splash);
+}
+
+.viewer-screen {
+  background: #040D13;
+  border-color: rgba(133, 206, 209, 0.22);
+}
+
+.viewer-strip button {
+  background: #0C1E2B;
+  border-color: rgba(133, 206, 209, 0.24);
+}
+
+.viewer-strip button[aria-pressed="true"] {
+  outline: 2px solid var(--aqua-splash);
+  border-color: var(--aqua-bright);
+  box-shadow: 0 0 14px rgba(133, 206, 209, 0.44);
+}
+
+/* --------------------------------------------------------------------------
+ * 12. RESPONSIVE PERFECTION: DESKTOP, iPAD LANDSCAPE, iPAD PORTRAIT & MOBILE
+ * -------------------------------------------------------------------------- */
+
+/* iPad Landscape (<= 1080px, tested at 1024x768) */
+@media (max-width: 1080px) {
+  .container,
+  footer,
+  .splash {
+    width: min(1320px, calc(100% - 6vw));
+  }
+
+  .site-head {
+    padding-inline: max(3vw, 20px);
+    gap: 16px;
+  }
+
+  #cover.splash {
+    min-height: clamp(440px, 46vw, 540px);
+    padding: clamp(26px, 3.6vw, 44px);
+    gap: clamp(18px, 2.8vw, 34px);
+  }
+
+  .intro h1 {
+    font-size: clamp(2.85rem, 4.9vw, 4.4rem);
+  }
+
+  .case-hero {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    gap: clamp(20px, 3vw, 36px);
+  }
+}
+
+/* iPad Portrait & Narrow Tablets (<= 960px, tested at 768x1024 & 820x1180) */
+@media (max-width: 960px) {
+  #cover.splash {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: clamp(30px, 4.8vw, 46px) clamp(22px, 4.2vw, 40px);
+    gap: 26px;
+    background-image: var(--hero-scrim-tablet), var(--hero-image);
+    background-position: center, 72% 48%;
+    background-size: cover, cover;
+  }
+
+  .splash .intro {
+    max-width: 640px;
+  }
+
+  .splash .feature {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+    justify-self: center;
+    padding-top: 6px;
+  }
+
+  .project-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ops-shot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .system-map dl,
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stack-intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .stack-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .case-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #profile.about {
+    grid-template-columns: minmax(0, 0.56fr) minmax(0, 1fr);
+    padding: clamp(22px, 3.6vw, 36px);
+    gap: 28px;
+  }
+}
+
+/* Mobile (<= 640px, tested at 390x844 TH & EN) — Single-Row Header + Full-Width Top-Image Cards */
+@media (max-width: 640px) {
+  .container,
+  footer,
+  .splash {
+    width: calc(100% - 28px);
+  }
+
+  .catalog,
+  .collection,
+  .about,
+  .case-page {
+    padding-block: 28px 40px;
+  }
+
+  .catalog-group + .catalog-group {
+    margin-top: 32px;
+  }
+
+  /* Proven Single-Row Zero-Collision Sticky Header */
+  .site-head {
+    min-height: 54px;
+    padding-block: 6px;
+    padding-inline: 10px;
+    gap: 5px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .brand {
+    font-size: 0.84rem;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    margin-right: 3px;
+  }
+
+  .brand-surname {
+    display: none;
+  }
+
+  .site-head nav {
+    margin-left: auto;
+    flex-wrap: nowrap;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .site-head nav a {
+    padding: 4px 5px;
+    font-size: 0.71rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .langs {
+    padding: 2px;
+    gap: 1px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .langs button {
+    min-height: 24px;
+    padding: 2px 5px;
+    font-size: 0.66rem;
+    line-height: 1.2;
+  }
+
+  /* Mobile Hero: Luminous Dragon Cupola + Glowing Orbital Rings Behind Title & Carousel */
+  #cover.splash {
+    min-height: auto;
+    padding: 24px 16px 20px;
+    gap: 20px;
+    border-radius: calc(var(--radius-hero) - 4px);
+    background-image: var(--hero-scrim-mobile), var(--hero-image);
+    background-position: center, 76% 42%;
+    background-size: cover, cover;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.45rem, 10.6vw, 3.65rem);
+  }
+
+  .origin-shortcuts {
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .origin-shortcuts a {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+
+  .feature-window:has([data-depth]) {
+    width: 88%;
+  }
+
+  /* Upgraded Full-Width 16/10 Top-Image Mission Control Glass Cards */
+  .project-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .project-item,
+  .project-item:has(img) {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .project-item img,
+  .project-item:has(img) img {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-item:has(img[src*="yadee-"]) img,
+  .project-item:has(img[src*="/story-"]) img,
+  .project-item:has(img[src*="internship-film"]) img,
+  .project-item[href="#case-refuss"] > img {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .item-copy {
+    padding: 14px 36px 16px 16px;
+  }
+
+  .item-copy strong {
+    font-size: 1.06rem;
+  }
+
+  .item-copy small {
+    font-size: 0.87rem;
+  }
+
+  .project-item i {
+    right: 16px;
+    bottom: 18px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .workflow-cover {
+    padding: 14px 16px;
+  }
+
+  /* Reset Tablet 2-Column Grids Cleanly to 1-Column on Mobile */
+  .ops-shot-grid,
+  .system-map dl,
+  .tech-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .case-hero {
+    gap: 18px;
+  }
+
+  .case-intro {
+    padding-top: 12px;
+  }
+
+  html .design-links {
+    padding: 13px 14px;
+    gap: 10px;
+  }
+
+  html .design-links a {
+    max-width: 100%;
+  }
+
+  .tm-phone {
+    padding: 14px;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .tm-form {
+    flex-wrap: nowrap;
+  }
+
+  #profile.about {
+    grid-template-columns: 1fr;
+    padding: 22px 16px;
+    gap: 20px;
+    border-radius: 20px;
+    margin-block: 16px 32px;
+  }
+
+  #profile.about > img {
+    max-width: 210px;
+    border-radius: 20px;
+  }
+
+  .about nav {
+    gap: 8px;
+  }
+
+  #contact {
+    border-radius: 20px;
+    padding: 26px 16px;
+  }
+
+  .contact-links a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    padding: 24px 0 32px;
+  }
+}
+
+/* Compact Mobile Header Guard (<= 440px — guarantees zero EN 'Contact' vs '.langs' collision at 390px) */
+@media (max-width: 440px) {
+  .site-head {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+
+  .brand {
+    font-size: 0.78rem;
+  }
+
+  .brand-mark {
+    width: 20px;
+    height: 20px;
+    font-size: 13px;
+    margin-right: 2px;
+  }
+
+  .site-head nav {
+    gap: 1px;
+  }
+
+  .site-head nav a {
+    padding: 4px 4px;
+    font-size: 0.66rem;
+    letter-spacing: -0.015em;
+  }
+
+  .langs button {
+    padding: 2px 4px;
+    font-size: 0.63rem;
+  }
+}
+
+/* Narrow Mobile (<= 375px, tested at 320x780) — Zero Wrap & Zero Overflow */
+@media (max-width: 375px) {
+  .container,
+  footer,
+  .splash {
+    width: calc(100% - 20px);
+  }
+
+  .site-head {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+
+  .brand {
+    font-size: 0.76rem;
+  }
+
+  .brand-mark {
+    display: none;
+  }
+
+  .site-head nav {
+    gap: 1px;
+  }
+
+  .site-head nav a {
+    padding: 4px 2.5px;
+    font-size: 0.63rem;
+    letter-spacing: -0.02em;
+  }
+
+  .langs button {
+    min-height: 22px;
+    padding: 2px 4px;
+    font-size: 0.62rem;
+  }
+
+  .feature-switch button {
+    font-size: 0.72rem;
+  }
+
+  .tm-phone {
+    padding: 12px;
+  }
+
+  .tm-phone button,
+  .tm-phone input {
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+}
+
+/* Extra-Narrow Stack Metrics Guard (<= 349px, matches stack-showcase.css for 320px) */
+@media (max-width: 349px) {
+  .stack-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 13. STRICT REDUCED MOTION SAFETY GUARANTEE
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.js-motion .reveal-ready,
+  html.js-motion .reveal-ready:not(.is-visible),
+  html.js-motion .reveal-ready.is-entering,
+  html.js-motion .reveal-ready[data-reveal-from="above"],
+  html.js-motion .reveal-ready[data-reveal-from="below"],
+  html.js-motion .reveal-ready[data-reveal-kind="header"],
+  html.js-motion .reveal-ready[data-reveal-kind="header"]::after,
+  html.js-motion #cover.splash.is-entering .intro .location,
+  html.js-motion #cover.splash.is-entering .intro h1,
+  html.js-motion #cover.splash.is-entering .intro .job,
+  html.js-motion #cover.splash.is-entering .origin-shortcuts,
+  html.js-motion #cover.splash.is-entering .intro .primary,
+  html.js-motion #cover.splash.is-entering .feature,
+  html.js-motion .page-entering,
+  #cover.splash::before,
+  #cover.splash::after,
+  .splash .feature {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
