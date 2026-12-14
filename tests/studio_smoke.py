@@ -194,12 +194,13 @@ def check_pages(browser, url):
     expect(frames.nth(1)).to_have_attribute("href", "assets/projects/marketing-live/evidence/dashboard-role.webp")
     assert all(link.endswith("/work-samples/sign-in.jpg") or "/marketing-live/" in link or "/ai-visibility/" in link
                for link in frames.evaluate_all("items => items.map(item => item.href)"))
-    for key, count in (("campaign", 19), ("page", 22)):
+    for key, count in (("campaign", 17), ("page", 20)):
         anchor = "#case-marketing-" + key + "-charts"
         page.locator(f'.chart-jumps a[href="{anchor}"]').click()
         report = page.locator(anchor)
         expect(report.locator("h2")).to_be_in_viewport()
         expect(report.locator("figure")).to_have_count(count)
+        expect(report.locator('img[src*="hashtag"]')).to_have_count(0)
         report.locator('nav a').last.click()
         expect(report.locator("h3").last).to_be_in_viewport()
         report.locator("figure a").last.click()
@@ -338,6 +339,8 @@ def check_galleries(browser, url):
     page.goto(url + "#case-tiger")
     page.locator('#case-tiger a[href="#case-tiger-line"]').click()
     page.locator('[data-tm-lang="en"]').click()
+    page.locator('[data-tm-ask="booking"]').click()
+    expect(page.locator('[data-tm-log]')).to_contain_text("VIP booking")
     page.locator('[data-tm-ask="hours"]').click()
     expect(page.locator('[data-tm-log]')).to_contain_text("17:00")
     page.close()

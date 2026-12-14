@@ -137,8 +137,8 @@
       {
         "key": "content",
         "title": [
-          "Posts, language and content strategy",
-          "โพสต์ แฮชแท็ก และกลยุทธ์เนื้อหา"
+          "Post formats and content strategy",
+          "รูปแบบโพสต์และกลยุทธ์เนื้อหา"
         ],
         "figures": [
           {
@@ -172,21 +172,6 @@
             ]
           },
           {
-            "file": "campaign-hashtag-cloud.webp",
-            "size": [
-              1810,
-              803
-            ],
-            "title": [
-              "Hashtag cloud",
-              "กลุ่มแฮชแท็ก"
-            ],
-            "caption": [
-              "Larger tags occur more often. Colour distinguishes tags associated with higher or lower engagement.",
-              "ขนาดตัวอักษรบอกความถี่ของแฮชแท็ก ส่วนสีบอกระดับปฏิสัมพันธ์ของโพสต์ที่ใช้แท็กนั้น"
-            ]
-          },
-          {
             "file": "campaign-word-cloud.webp",
             "size": [
               1810,
@@ -199,21 +184,6 @@
             "caption": [
               "The word cloud highlights repeated words in post text across pages. Size shows frequency and colour reflects engagement.",
               "ดูคำที่หลายเพจใช้ซ้ำในแคปชัน ขนาดคำแสดงความถี่และสีสะท้อนปฏิสัมพันธ์ที่เกี่ยวข้อง"
-            ]
-          },
-          {
-            "file": "campaign-hashtag-rank.webp",
-            "size": [
-              662,
-              445
-            ],
-            "title": [
-              "Hashtags by interaction",
-              "อันดับแฮชแท็กตามปฏิสัมพันธ์"
-            ],
-            "caption": [
-              "The bars rank hashtags by total engagement across posts carrying each tag. #sunsu leads this campaign view.",
-              "กราฟเรียงแฮชแท็กตามยอดปฏิสัมพันธ์รวมของโพสต์ที่ใช้แท็กนั้น โดย #sunsu อยู่ในอันดับแรก"
             ]
           },
           {
@@ -532,25 +502,10 @@
       {
         "key": "content",
         "title": [
-          "Hashtags, formats and content strategy",
-          "แฮชแท็ก รูปแบบโพสต์ และกลยุทธ์เนื้อหา"
+          "Post formats and content strategy",
+          "รูปแบบโพสต์และกลยุทธ์เนื้อหา"
         ],
         "figures": [
-          {
-            "file": "page-hashtag-cloud.webp",
-            "size": [
-              819,
-              539
-            ],
-            "title": [
-              "Hashtag cloud",
-              "กลุ่มแฮชแท็กของเพจ"
-            ],
-            "caption": [
-              "Tag size shows frequency within this page’s posts. The largest tag is #ฮาร์ทบีทดีต่อใจได้ทุกวัน.",
-              "ขนาดตัวอักษรแสดงความถี่เฉพาะโพสต์ของเพจนี้ โดย #ฮาร์ทบีทดีต่อใจได้ทุกวัน ปรากฏเด่นที่สุด"
-            ]
-          },
           {
             "file": "page-word-cloud.webp",
             "size": [
@@ -564,21 +519,6 @@
             "caption": [
               "The cloud highlights vocabulary recurring in Hartbeat captions and colours the words by their associated engagement.",
               "กลุ่มคำแสดงคำที่พบซ้ำในแคปชันของฮาร์ทบีท สีสะท้อนระดับปฏิสัมพันธ์ของโพสต์ที่ใช้คำนั้น"
-            ]
-          },
-          {
-            "file": "page-hashtag-rank.webp",
-            "size": [
-              1810,
-              1003
-            ],
-            "title": [
-              "Hashtag frequency",
-              "อันดับความถี่ของแฮชแท็ก"
-            ],
-            "caption": [
-              "The bars compare how many times the leading tags occur in the page’s selected posts.",
-              "ความสูงของแท่งแสดงจำนวนครั้งที่พบแต่ละแฮชแท็กในโพสต์ของเพจช่วงที่เลือก"
             ]
           },
           {
