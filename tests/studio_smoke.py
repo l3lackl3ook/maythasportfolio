@@ -137,9 +137,13 @@ def check_pages(browser, url):
     page.goto(url + "#top")
     page.locator('#cover a[href="#services"]').click()
     expect(page.locator('#services a[href="https://fastwork.com/user/yiakcr"]')).to_be_visible()
-    cards = page.locator("#services li a")
-    expect(cards).to_have_count(6)
-    for target in cards.evaluate_all("links => links.map(a => a.hash)"):
+    expect(page.locator("#services li")).to_have_count(6)
+    expect(page.locator("#services .hire-row")).not_to_contain_text(re.compile(r"1 วัน|one day", re.I))
+    examples = page.locator("#services .dashboard-service a")
+    assert examples.evaluate_all("links => links.map(a => a.hash)") == [
+        "#case-marketing", "#case-mustherd", "#case-leave"
+    ]
+    for target in page.locator("#services li a").evaluate_all("links => links.map(a => a.hash)"):
         page.locator(f'#services a[href="{target}"]').click()
         expect(page.locator(target)).to_be_visible()
         page.go_back()

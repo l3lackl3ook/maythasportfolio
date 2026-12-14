@@ -8,7 +8,7 @@ Book Maythas builds web applications and marketing data systems. The bilingual p
 
 - At Growfox the company owner provided the briefs. Book researched the approach and built the systems from scratch, including Marketing.Growfox and AI Chat, Mustherd, DenCRM, Leave.Growfox, Cloudbar and Tiger MALA.
 - SnoopLens is an unreleased research prototype. The portfolio shows its design and sample screens.
-- The services page (`#services`) links to project examples and [Book on Fastwork](https://fastwork.com/user/yiakcr). Small jobs with minor edits can be ready in one day, subject to agreement on scope.
+- The services page (`#services`) links to project examples and [Book on Fastwork](https://fastwork.com/user/yiakcr).
 
 ## Local verification
 

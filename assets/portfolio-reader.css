@@ -3395,7 +3395,8 @@ html[lang="th"] :is(
   gap: 16px;
   padding: 0;
 }
-.services-grid a {
+.services-grid li > a,
+.dashboard-service {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -3408,10 +3409,25 @@ html[lang="th"] :is(
   line-height: 1.6;
   text-decoration: none;
 }
-.services-grid a:is(:hover, :focus-visible) {
+.services-grid li > a:is(:hover, :focus-visible),
+.dashboard-service:focus-within {
   background: var(--surface-hover);
   border-color: var(--aqua-splash);
 }
 .services-grid strong { font-size: 1.25rem; }
 .service-detail { color: var(--muted-on-dark); }
 .example-link { margin-top: auto; color: var(--aqua-bright); font-weight: 600; }
+
+.dashboard-service nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: auto;
+}
+.dashboard-service a {
+  font-weight: 600;
+  color: var(--aqua-bright);
+  text-decoration: none;
+  padding-block: 3px;
+}
+.dashboard-service a:is(:hover, :focus-visible) { text-decoration: underline; }
