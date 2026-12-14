@@ -42,12 +42,22 @@ def render():
     frames = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
-        page = browser.new_page()
+        page = browser.new_page(viewport=dict(width=512, height=512))
         for size in (16, 32, 48, 96, 180, 192, 512):
-            page.set_viewport_size(dict(width=size, height=size))
             page.set_content('<style>body{margin:0}</style>' + icon(size, size >= 192))
             name = 'apple-touch-icon' if size == 180 else f'icon-{size}' if size >= 192 else f'favicon-{size}'
-            data = page.screenshot(path=ASSETS / (name + '.png'), omit_background=True)
+            data = page.screenshot(clip=dict(x=0, y=0, width=size, height=size), omit_background=True)
+            # A partially composited favicon can have the right dimensions but no letter.
+            assert page.evaluate("""async bytes => {
+                const img = await createImageBitmap(new Blob([new Uint8Array(bytes)], {type:'image/png'}));
+                const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d');
+                ctx.drawImage(img, 0, 0);
+                const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
+                let lit = 0;
+                for (let i=0; i<pixels.length; i+=4) if (pixels[i+1]>120 && pixels[i+3]>128) lit++;
+                return lit > img.width * img.height * .08;
+            }""", list(data)), name
+            (ASSETS / (name + '.png')).write_bytes(data)
             if size <= 48:
                 frames[size] = data
         browser.close()
