@@ -60,11 +60,6 @@
     "file": "data/case-search.json"
   },
   {
-    "id": "case-growfox-web",
-    "title": "Growfox.co",
-    "file": "data/case-growfox-web.json"
-  },
-  {
     "id": "case-blog",
     "title": "Blog Everyday",
     "file": "data/case-blog.json"
@@ -91,7 +86,7 @@
   },
   {
     "id": "case-snooplens",
-    "title": "SnoopLens",
+    "title": "SnoopLens · ต้นแบบที่ยังไม่เปิดให้บริการ",
     "file": "data/case-snooplens.json"
   },
   {

@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"enterprise": 5, "commercial": 4, "ai-games": 12, "creative-tools": 4, "university": 8}
+CATEGORIES = {"enterprise": 5, "commercial": 4, "ai-games": 11, "creative-tools": 4, "university": 8}
 
 
 @contextmanager
@@ -127,9 +127,22 @@ def check_pages(browser, url):
             page.locator(f'.notes-index:visible a[href="{target}"]').click()
             expect(page.locator(target)).to_be_visible()
             page.go_back()
-    for path in ("mustherd","snooplens","dencrm","leave","growfox","marketing","blogeveryday"):
+    for path in ("mustherd","snooplens","dencrm","leave","marketing","blogeveryday"):
         response = page.request.get(url + f"assets/live/{path}-public.webp")
         assert response.ok and response.body()[8:12] == b"WEBP"
+    expect(page.locator('#case-growfox-web, [href="#case-growfox-web"], img[src$="growfox-public.webp"]')).to_have_count(0)
+    expect(page.locator('#case-snooplens a[href^="https://"]')).to_have_count(0)
+    expect(page.locator('#case-snooplens .case-intro')).to_contain_text("ยังไม่เปิดให้ใช้งาน")
+    expect(page.locator('article.case-page:not(:has(.project-credit))')).to_have_count(0)
+    page.goto(url + "#top")
+    page.locator('#cover a[href="#services"]').click()
+    expect(page.locator('#services a[href="https://fastwork.com/user/yiakcr"]')).to_be_visible()
+    cards = page.locator("#services li a")
+    expect(cards).to_have_count(6)
+    for target in cards.evaluate_all("links => links.map(a => a.hash)"):
+        page.locator(f'#services a[href="{target}"]').click()
+        expect(page.locator(target)).to_be_visible()
+        page.go_back()
     # AI Response production evidence
     page.goto(url + "#case-search")
     ai_case = page.locator("#case-search")
@@ -280,9 +293,9 @@ def check_galleries(browser, url):
         first_slide = page.locator(f"#case-{case} .shot-frame img").first
         expect(first_slide).to_have_attribute("src", cover)
     for key, count in [("case-mustherd",16), ("case-thaiwatsadu",6), ("case-dencrm",4), ("case-marketing",57),
-                       ("case-leave",4), ("case-snooplens",11), ("case-coins",2),
+                       ("case-leave",4), ("case-snooplens",5), ("case-coins",2),
                        ("case-nexus",3), ("case-smart-tv",2), ("case-aquaworld",3), ("case-webhooks",2),
-                       ("case-growfox-web",1), ("case-blog",1), ("case-tiger-floor",5),
+                       ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",7), ("case-cloudbar",18), ("case-tiny-world",4), ("case-marine-guardian",5), ("case-meshy-3d",3), ("case-health-research",4), ("case-tiger-booking",7),
                        ("case-search",18), ("case-arena",23), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
                        ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-antigravity-theme",5), ("case-claude-lofi",2), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
@@ -402,7 +415,7 @@ def check_mobile(browser, url):
     page.locator('[data-lang="en"]').tap()
     page.reload()
     expect(page.locator("html")).to_have_attribute("lang","en")
-    for target in ("directory","work","projects","university","stack","case-antigravity-theme","case-claude-lofi","case-marine-guardian","case-qoder","case-thaiwatsadu","case-mustherd-screens","case-sql-lab","case-dencrm","case-marketing","case-tiger-line","case-search","case-one-life","profile","contact"):
+    for target in ("directory","work","projects","university","stack","case-antigravity-theme","case-claude-lofi","case-marine-guardian","case-qoder","case-thaiwatsadu","case-mustherd-screens","case-sql-lab","case-dencrm","case-marketing","case-tiger-line","case-search","case-one-life","profile","services","contact"):
         page.goto(url+"#"+target,wait_until="domcontentloaded")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), target
     page.goto(url + "#stack", wait_until="networkidle")

@@ -4,14 +4,22 @@ Production portfolio website running on Railway at [maythas.tech](https://maytha
 
 ## Overview
 
-Portfolio of **Maythas Bodkennari** — **Marketing Data Specialist & Full-Stack Systems Engineer**. Showcases end-to-end organizational production platforms, multi-engine social & search data pipelines, automated CRM/HR workflows, Cloud FinOps cost governance, client analytics delivery, and interactive 3D WebGL pipelines.
+Book Maythas builds web applications and marketing data systems. The bilingual project directory includes company work, individual experiments, team projects and university submissions.
 
-- **Mustherd Influencer Intelligence Platform (`mustherd.com`):** 70,091 catalog creators (76,538 platform profiles across TikTok, YouTube, Instagram, Facebook, Lemon8, Twitter; scaling toward 200,000 people), built with Next.js 15, 92 API routes, 62 web views, 64 Prisma 6 data models, and a Python FastAPI worker. Includes Audience Quality Score (AQS) radar charts, Gemini Vision OCR rate-card parsing, e-commerce GMV tracking (TikTok Shop, Shopee, Lazada), internal Accounting/Tax Mode ledgers, Facebook Group Intelligence, and the My Office live AI agent dashboard.
-- **DenCRM Automated Lead Engine:** Next.js 16 & Prisma 7 sales CRM with real-time webhook intake, Phone/Email/LINE deduplication, ClickUp task handoff (genuine leads open as DenCRM Leads tasks for intake, then reassign in ClickUp when sales ownership is set), and Thai gov procurement listings via e-GP / Process5.
-- **Marketing.Growfox, AI Chat & Cloud FinOps (−73% Spend):** Central Django 5.2 marketing operations platform running 30+ Celery Beat/APScheduler scheduled jobs, 6-platform Page/Post analytics, comment Sentiment/Seeding intelligence, multi-channel Paid Ads dashboards with 00:00 ClickUp digests, company **AI Chat** for staff (multi-model chat, image create/edit, Veo/Omni/OpenRouter video, MobileSAM, local 4K upscale), monthly Competitor Analysis reports (4+ active brands), and Cloud FinOps controls cutting recurring Gemini API billing from ฿3,937.72 to ฿1,068.57 (−73%).
-- **Leave.Growfox HR & Attendance Microservice:** Standalone Django 5.2 service replacing legacy Slack leave workflows—combining office fingerprint door-scanner scraping, mobile WFH GPS radius check-ins, 8 leave types, Google Contacts sync, and real-time bi-directional ClickUp calendar task synchronization.
-- **Technical AI SEO Engine, `Growfox.co` & 13-Site WordPress Network:** Automated keyword intelligence (600+ keywords/day via Google Autocomplete + Google Ads Keyword Planner API across 5 regions + 1,000+ daily Google AI Overview probes via Serper.dev) and a Lighthouse DOM/JSON-LD Schema patch generator deployed for enterprise clients (including **UOB**), alongside a 13-site WordPress SEO network on Easy Blog Networks and client WooCommerce/GTM operations.
-- **Personal Engineering, Hackathons & Research:** **SnoopLens**, **Thai Coin Counter**, **OOTDwithU**, **NexusNote**, and **Cloudbar / Healthcare AI Chatbot (Thailand Research Expo 2024)**. Tiger MALA is a smaller client piece further down the page.
+- At Growfox the company owner provided the briefs. Book researched the approach and built the systems from scratch, including Marketing.Growfox and AI Chat, Mustherd, DenCRM, Leave.Growfox, Cloudbar and Tiger MALA.
+- SnoopLens is an unreleased research prototype. The portfolio shows its design and sample screens.
+- The services page (`#services`) links to project examples and [Book on Fastwork](https://fastwork.com/user/yiakcr). Small jobs with minor edits can be ready in one day, subject to agreement on scope.
+
+## Local verification
+
+The renderer composes the source HTML with reviewed fragments and versioned assets. Write its output outside the source tree. The browser test serves the rendered page on localhost.
+
+```sh
+python3 tools/render_portfolio.py /tmp/maythas-preview.html
+python3 -m pip install playwright==1.56.0
+python3 -m playwright install chromium
+python3 tests/studio_smoke.py
+```
 
 ## Search Engine Favicon & Site Icon Configuration
 

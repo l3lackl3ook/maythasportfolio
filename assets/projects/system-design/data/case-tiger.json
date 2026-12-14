@@ -64,7 +64,7 @@
     ["LINE Developers Webhook (tigermala-line-bot)", "WebCrypto HMAC-SHA256 + บอทกันพิมพ์ผิด ed1 + ริชเมนู 3 ภาษา", "LINE Flex Cards (จองใหม่ / สลิป / ยกเลิก / เช็คเอาต์ · รูปห้อง)"],
     ["Scoped LINE Push (notify.ts + booking-card.ts)", "OAuth2 client_credentials (14m cache) + ปุ่มสลับ 4 ภาษาพร้อม HMAC 60s", "ผู้จัดการสาขา & ผู้บริหาร (เต็มรูปแบบ) / ต่างสาขา (Zero-PII)"],
     ["Phase 2 HR & Fleet PWA (tigermala-hr Worker)", "LINE Login OAuth2 + Timemark GPS 900x1200 + validateOdometerLog", "SQLite Durable Object (HrStore) & Payroll CSV Export"],
-    ["Grokbot (Tiger MALA Content Team)", "ร่วมจัดทำคู่มือพนักงาน 4 ภาษา (32 โปสเตอร์) + LINE OA Basic Plan (15,000 msgs/mo)", "Staff PWA Guide (ไทย / EN / 中文 / မြန်မာ)"]
+    ["Grokbot (Tiger MALA Content Team)", "ร่วมจัดทำคู่มือพนักงาน 4 ภาษา (32 โปสเตอร์)", "Staff PWA Guide (ไทย / EN / 中文 / မြန်မာ)"]
   ],
   "flow": [
     ["เลือกสาขา วัน ห้อง และเวลา", "ส่งคำขอจองผ่าน React/Hono", "RoomLock ตรวจเวลาซ้อนแบบ atomic"],
@@ -117,8 +117,8 @@
       },
       {
         "id": "REQ-03",
-        "module": "Zero-LLM Trilingual LINE Bot & Basic Plan (15,000 msgs/mo)",
-        "detail": "บอทตอบอัตโนมัติแบบ deterministic พร้อมตรวจพิมพ์ผิดระยะ 1 ตัวอักษร (ed1), ริชเมนู 6 ปุ่ม 3 ภาษา (2500x1686), พักบอท 12 ชม. เมื่อส่งต่อแอดมิน และรองรับโควตา LINE OA Basic Plan 15,000 ข้อความ/เดือน",
+        "module": "Zero-LLM Trilingual LINE Bot",
+        "detail": "บอทตอบอัตโนมัติแบบ deterministic พร้อมตรวจพิมพ์ผิดระยะ 1 ตัวอักษร (ed1), ริชเมนู 6 ปุ่ม 3 ภาษา (2500x1686), พักบอท 12 ชม. เมื่อส่งต่อแอดมิน",
         "acceptance": "ตอบเมนู/ราคา/สาขาตรงภาษาโดยไม่หลอนราคา และสลับภาษาการ์ดจอง 4 ภาษาผ่านสะพาน HMAC ได้ในเวลา < 1 วินาที"
       },
       {
@@ -199,7 +199,7 @@
       {
         "title": "1. Atomic Branch Room Lock via Cloudflare Durable Objects",
         "language": "typescript",
-        "explanation": "ส่งทุกคำขอจองของสาขาเดียวกันผ่าน Durable Object ตัวเดียวที่ทำงานแบบ single-threaded SQLite transaction เพื่อตัด race condition การจองซ้ำออก 100%",
+        "explanation": "ส่งทุกคำขอจองของสาขาเดียวกันผ่าน Durable Object ตัวเดียวที่ทำงานแบบ single-threaded SQLite transaction เพื่อป้องกันการจองซ้ำในช่วงเวลาเดียวกัน",
         "steps": [
           "ลบ claim ที่ค้างชำระเกิน 5 นาทีออกก่อนตรวจ",
           "ตรวจช่วงเวลาซ้อนทับ (start_ms < end && end_ms > start)",

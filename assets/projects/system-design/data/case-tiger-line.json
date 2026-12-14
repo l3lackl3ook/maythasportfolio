@@ -77,12 +77,12 @@
         "id": "REQ-04",
         "module": "4-Language HMAC Flex Switcher & iOS PWA LIFF Login",
         "detail": "ปุ่มสลับภาษา ไทย/EN/中文/မြန်မာ บนการ์ดลงนาม HMAC-SHA256(secret, timestamp.body) ตรวจ skew 60 วินาทีและสิทธิ์ผู้ดู ส่วนข้อความ TM LOGIN ช่วยให้ iOS Home Screen PWA ยืนยันล็อกอินผ่าน LIFF ได้ราบรื่น",
-        "acceptance": "สลับภาษาการ์ดแบบสดในแชต LINE ได้ครบ 4 ภาษาบนแพ็กเกจ LINE OA Basic Plan (15,000 ข้อความ/เดือน)"
+        "acceptance": "สลับภาษาการ์ดแบบสดในแชต LINE ได้ครบ 4 ภาษา"
       }
     ],
     "nonFunctional": [
       "คืน HTTP 200 OK จาก /webhook ทันทีแล้วประมวลผลใน ctx.waitUntil() ป้องกัน LINE webhook timeout",
-      "รองรับปริมาณ push การจองและเช็คเอาต์รายเดือนบน LINE OA Basic Plan (15,000 ข้อความ/เดือน)"
+      "รองรับปริมาณ push การจองและเช็คเอาต์รายเดือนผ่าน LINE OA"
     ],
     "securityAndConstraints": [
       "ตรวจ x-line-signature ด้วย WebCrypto HMAC-SHA256 แบบ constant-time ทุกคำขอ",
