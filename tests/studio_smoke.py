@@ -136,14 +136,18 @@ def check_pages(browser, url):
     expect(page.locator('article.case-page:not(:has(.project-credit))')).to_have_count(0)
     page.goto(url + "#top")
     page.locator('#cover a[href="#services"]').click()
-    expect(page.locator('#services a[href="https://fastwork.com/user/yiakcr"]')).to_be_visible()
-    expect(page.locator("#services li")).to_have_count(6)
+    expect(page.locator('#services .hire-row a[href="https://fastwork.com/user/yiakcr"]')).to_be_visible()
+    expect(page.locator("#services .scope-grid a")).to_have_count(3)
+    expect(page.locator("#services li")).to_have_count(5)
+    expect(page.locator('#services a[href="#case-ai-chat"]')).to_contain_text("Slack")
+    expect(page.locator("#services img")).to_have_count(4)
+    expect(page.locator('#services [href*="dencrm"], #services [href*="snooplens"]')).to_have_count(0)
     expect(page.locator("#services .hire-row")).not_to_contain_text(re.compile(r"1 วัน|one day", re.I))
     examples = page.locator("#services .dashboard-service a")
     assert examples.evaluate_all("links => links.map(a => a.hash)") == [
-        "#case-marketing", "#case-mustherd", "#case-leave"
+        "#case-marketing", "#case-mustherd"
     ]
-    for target in page.locator("#services li a").evaluate_all("links => links.map(a => a.hash)"):
+    for target in page.locator('#services a[href^="#"]').evaluate_all("links => links.map(a => a.hash)"):
         page.locator(f'#services a[href="{target}"]').click()
         expect(page.locator(target)).to_be_visible()
         page.go_back()

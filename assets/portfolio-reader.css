@@ -3369,8 +3369,9 @@ html[lang="th"] :is(
   line-height: 1.65;
   color: var(--ink);
 }
-.origin-shortcuts a[href="#services"] {
-  color: var(--aqua-bright);
+#cover .origin-shortcuts a[href="#services"] {
+  color: #071922;
+  background: var(--aqua-bright);
   border-color: var(--aqua-splash);
 }
 .hire-row {
@@ -3388,13 +3389,15 @@ html[lang="th"] :is(
   line-height: 1.7;
 }
 .hire-row .primary { margin: 0; }
+.scope-grid,
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   list-style: none;
   gap: 16px;
   padding: 0;
 }
+.scope-grid > a,
 .services-grid li > a,
 .dashboard-service {
   display: flex;
@@ -3409,12 +3412,13 @@ html[lang="th"] :is(
   line-height: 1.6;
   text-decoration: none;
 }
+.scope-grid > a:is(:hover, :focus-visible),
 .services-grid li > a:is(:hover, :focus-visible),
 .dashboard-service:focus-within {
   background: var(--surface-hover);
   border-color: var(--aqua-splash);
 }
-.services-grid strong { font-size: 1.25rem; }
+.scope-grid strong, .services-grid strong { font-size: 1.25rem; }
 .service-detail { color: var(--muted-on-dark); }
 .example-link { margin-top: auto; color: var(--aqua-bright); font-weight: 600; }
 
@@ -3431,3 +3435,36 @@ html[lang="th"] :is(
   padding-block: 3px;
 }
 .dashboard-service a:is(:hover, :focus-visible) { text-decoration: underline; }
+
+#services h2 {
+  margin: 2em 0 .65em;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  letter-spacing: -.025em;
+}
+.scope-grid img, .dashboard-service img {
+  width: 100%;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 9px;
+  margin-bottom: 6px;
+}
+.scope-grid > a:last-child { border-color: var(--aqua-splash); }
+.dashboard-service { grid-row: span 2; }
+.dashboard-service img { aspect-ratio: auto; }
+.brief-guide {
+  margin: 38px 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+}
+#services .brief-guide h2 { margin: 0; }
+.brief-guide p { max-width: 62ch; color: var(--muted-on-dark); line-height: 1.75; margin-block: 12px; }
+@media (max-width: 920px) {
+  .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-service { grid-column: 1 / -1; grid-row: auto; }
+  .dashboard-service img { max-width: 520px; }
+  .scope-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
