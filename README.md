@@ -32,3 +32,7 @@ Configured according to [Google Search Favicon Guidelines](https://developers.go
 
 - **Frontend:** Semantic HTML5 / Modern CSS (responsive EN/TH project index, product screenshots and expandable implementation notes)
 - **Web Server:** Caddy Server (`Caddyfile` with auto port binding, gzip compression, static file server on Railway)
+
+## Brand assets
+
+The header uses the original Afterglow lettering in `assets/afterglow.svg`. Run `python3 tools/render_icons.py` with the same Playwright setup to regenerate site icons and the social image. Bump icon URLs together in `index.html` and `assets/site.webmanifest` when the artwork changes.
