@@ -1,9 +1,9 @@
 {
   "screens": {
     "login": [
-      "assets/projects/marketing-live/login.webp",
-      "Sign in with a Growfox account to open the staff workspace.",
-      "เข้าสู่ระบบด้วยบัญชี Growfox เพื่อเปิดพื้นที่ทำงานของทีม"
+      "assets/projects/work-samples/sign-in.jpg",
+      "Sign in with a staff account to open the staff workspace.",
+      "เข้าสู่ระบบด้วยบัญชีพนักงาน เพื่อเปิดพื้นที่ทำงานของทีม"
     ],
     "home": [
       "assets/projects/marketing-live/home.webp",
@@ -35,10 +35,10 @@
       "The selected Baking Club post opens with the original photo and separate counts for reactions, comments and shares.",
       "เมื่อเปิดโพสต์ของ Baking Club จะเห็นภาพจากโพสต์ต้นทาง พร้อมยอดปฏิกิริยา คอมเมนต์ และแชร์แยกกัน"
     ],
-    "hashtag": [
-      "assets/projects/marketing-live/hashtag.webp",
-      "Hashtag Analysis compares activity by brand and shows monthly post volume and the share of positive posts.",
-      "หน้า Hashtag Analysis เปรียบเทียบกิจกรรมรายแบรนด์ พร้อมกราฟจำนวนโพสต์รายเดือนและสัดส่วนโพสต์เชิงบวก"
+    "posting-times": [
+      "assets/projects/marketing-live/hartbeat/campaign-best-times.webp",
+      "Compare posting times by day and hour.",
+      "ดูช่วงเวลาโพสต์แยกตามวันและชั่วโมง"
     ],
     "paid": [
       "assets/projects/marketing-live/paid.webp",
@@ -355,6 +355,7 @@
     "case-marketing": [
       "login",
       "dashboard-role",
+      "posting-times",
       "campaign",
       "add",
       "page",
@@ -367,7 +368,6 @@
       "post-template",
       "comment-record",
       "campaign-sentiment",
-      "hashtag",
       "paid",
       "tiktok",
       "ga4",

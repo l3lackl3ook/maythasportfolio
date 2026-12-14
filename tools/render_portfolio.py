@@ -195,7 +195,7 @@ def add_design_links(source, registry):
           + '</span>')
     marketing_card = one("a", "project-item", href="#case-marketing")
     replace(one("img", parent=marketing_card),
-            '<img loading="lazy" src="assets/projects/marketing-live/login.webp" alt="Growfox staff sign-in">')
+            '<img loading="lazy" src="assets/projects/marketing-live/hartbeat/page-weekly-trends.webp" alt="Weekly audience trends">')
     marketing_tech = one("section", "architecture", case_pages["case-marketing"])
     replace(one("p", "source-line", marketing_tech), '<p class="source-line">' + bilingual(
         'Sanitized screens from the internal marketing platform. Routes and tools verified against the Django codebase.',

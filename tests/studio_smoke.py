@@ -98,7 +98,7 @@ def check_pages(browser, url):
     expect(page.locator(".project-item:visible")).to_have_count(2)
     page.locator('.project-item[href="#case-thaiwatsadu"]').click()
     thai = page.locator("#case-thaiwatsadu")
-    expect(thai.locator(".case-intro")).to_contain_text("through Growfox")
+    expect(thai.locator(".case-intro")).not_to_contain_text("Growfox")
     expect(thai.locator("a[href*='thaivassaduweb-production']")).to_have_count(0)
     expect(thai.locator(".architecture")).to_contain_text("Facebook Login")
     expect(thai.locator(".system-map dt")).to_have_count(5)
@@ -147,6 +147,9 @@ def check_pages(browser, url):
     expect(page.locator("#services img")).to_have_count(4)
     expect(page.locator('#services [href*="dencrm"], #services [href*="snooplens"]')).to_have_count(0)
     expect(page.locator("#services .hire-row")).not_to_contain_text(re.compile(r"1 วัน|one day", re.I))
+    expect(page.locator("#services")).to_contain_text("เริ่มต้น 15,000 บาท")
+    expect(page.locator("#services")).not_to_contain_text(re.compile("Growfox|Tiger MALA|Hashtag", re.I))
+    expect(page.locator("#services .dashboard-service img")).to_have_attribute("src", "assets/projects/marketing-live/hartbeat/page-weekly-trends.webp")
     examples = page.locator("#services .dashboard-service a")
     assert examples.evaluate_all("links => links.map(a => a.hash)") == [
         "#case-marketing", "#case-mustherd"
@@ -187,9 +190,9 @@ def check_pages(browser, url):
     # End AI Response production evidence
     page.goto(url + "#case-marketing")
     frames = page.locator("#case-marketing .gallery-slides .shot-frame")
-    expect(frames.first).to_have_attribute("href", "assets/projects/marketing-live/login.webp")
+    expect(frames.first).to_have_attribute("href", "assets/projects/work-samples/sign-in.jpg")
     expect(frames.nth(1)).to_have_attribute("href", "assets/projects/marketing-live/evidence/dashboard-role.webp")
-    assert all("/marketing-live/" in link or "/ai-visibility/" in link
+    assert all(link.endswith("/work-samples/sign-in.jpg") or "/marketing-live/" in link or "/ai-visibility/" in link
                for link in frames.evaluate_all("items => items.map(item => item.href)"))
     for key, count in (("campaign", 19), ("page", 22)):
         anchor = "#case-marketing-" + key + "-charts"
@@ -240,7 +243,7 @@ def check_pages(browser, url):
 def check_featured_projects(browser, url):
     expected = [
         ("mustherd", "Mustherd", "assets/projects/mustherd-live/discovery-all-64952d06bd15.webp"),
-        ("marketing", "Marketing", "assets/projects/ai-visibility/four-engine-visibility-0056d9a677c7.webp"),
+        ("marketing", "Marketing", "assets/projects/marketing-live/hartbeat/page-weekly-trends.webp"),
         ("leave", "Leave", "assets/story/leave-attendance.webp"),
         ("dencrm", "DenCRM", "assets/story/dencrm-dashboard.webp"),
         ("snooplens", "SnoopLens", "assets/story/snooplens-search.webp"),
@@ -310,7 +313,7 @@ def check_galleries(browser, url):
                        ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",7), ("case-cloudbar",18), ("case-tiny-world",4), ("case-marine-guardian",5), ("case-meshy-3d",3), ("case-health-research",4), ("case-tiger-booking",7),
                        ("case-search",18), ("case-arena",23), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
-                       ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-antigravity-theme",5), ("case-claude-lofi",2), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",7), ("journey-credentials",13)]:
+                       ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-antigravity-theme",5), ("case-claude-lofi",2), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",5), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
         entry = page.locator("#" + key)
         if count > 1 and key not in {"journey-credentials", "case-intern-film"}:
