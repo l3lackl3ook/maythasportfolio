@@ -144,7 +144,8 @@ def check_pages(browser, url):
     expect(page.locator("#services .scope-grid a")).to_have_count(3)
     expect(page.locator("#services li")).to_have_count(5)
     expect(page.locator('#services a[href="#case-ai-chat"]')).to_contain_text("Slack")
-    expect(page.locator("#services img")).to_have_count(4)
+    expect(page.locator("#services img")).to_have_count(5)
+    expect(page.locator("#services .rich-menu-preview")).to_have_attribute("src", "assets/projects/work-samples/line-rich-menu.jpg")
     expect(page.locator('#services [href*="dencrm"], #services [href*="snooplens"]')).to_have_count(0)
     expect(page.locator("#services .hire-row")).not_to_contain_text(re.compile(r"1 วัน|one day", re.I))
     expect(page.locator("#services")).to_contain_text("เริ่มต้น 15,000 บาท")
@@ -314,7 +315,7 @@ def check_galleries(browser, url):
                        ("case-blog",1), ("case-tiger-floor",5),
                        ("case-ootd",7), ("case-cloudbar",18), ("case-tiny-world",4), ("case-marine-guardian",5), ("case-meshy-3d",3), ("case-health-research",4), ("case-tiger-booking",7),
                        ("case-search",18), ("case-arena",23), ("case-media",2), ("case-graphics",6), ("case-lychee",3), ("case-lychee-orders",3), ("case-sql-lab",2),
-                       ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-antigravity-theme",5), ("case-claude-lofi",2), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",5), ("journey-credentials",13)]:
+                       ("case-storytelling",5), ("case-iot",5), ("case-qoder",5), ("case-antigravity-theme",5), ("case-claude-lofi",2), ("case-intern-film",17), ("case-tiger-film",2), ("case-tiger-line",6), ("journey-credentials",13)]:
         page.goto(url + "#" + key, wait_until="domcontentloaded")
         entry = page.locator("#" + key)
         if count > 1 and key not in {"journey-credentials", "case-intern-film"}:
@@ -338,6 +339,9 @@ def check_galleries(browser, url):
         expect(opener).to_be_focused()
     page.goto(url + "#case-tiger")
     page.locator('#case-tiger a[href="#case-tiger-line"]').click()
+    line_shots = page.locator("#case-tiger-line .gallery-slides .shot-frame")
+    expect(line_shots.first).to_have_attribute("href", "assets/projects/work-samples/line-rich-chat.jpg")
+    expect(line_shots.nth(1)).to_have_attribute("href", "assets/projects/work-samples/line-rich-menu.jpg")
     page.locator('[data-tm-lang="en"]').click()
     page.locator('[data-tm-ask="booking"]').click()
     expect(page.locator('[data-tm-log]')).to_contain_text("VIP booking")

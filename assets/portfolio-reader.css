@@ -3452,6 +3452,7 @@ html[lang="th"] :is(
 .scope-grid > a:last-child { border-color: var(--aqua-splash); }
 .dashboard-service { grid-row: span 2; }
 .dashboard-service img { aspect-ratio: auto; }
+.services-grid .rich-menu-preview { width: 100%; height: auto; border-radius: 9px; }
 .brief-guide {
   margin: 38px 0;
   padding-top: 24px;
